@@ -286,6 +286,9 @@ nav button .l{white-space:nowrap}
 /* 逾期展延 */
 .tr{display:flex;align-items:center;background:#fff}.tr .ti{flex:1;min-width:0;width:auto;padding-right:10px}.tr .late{flex:none;margin-right:14px}.tr+.ti,.ti+.tr,.tr+.tr{border-top:1px solid var(--line)}
 .exts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 8px}.exts button:only-child{grid-column:1/-1}.exts button{display:grid;gap:2px;padding:12px;text-align:center}.exts button[aria-pressed=true]{border-color:var(--blue);background:var(--blue-soft);box-shadow:inset 0 0 0 1px var(--blue)}.exts+.sub{margin-bottom:14px}
+/* 一般筆電寬度：Windows 的字比較寬，選單縮緊一點，免得底下多出一條捲軸 */
+nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+@media(min-width:1271px) and (max-width:1420px){nav button{padding-inline:9px}.top{gap:14px}.top .find{width:170px;min-width:0}}
 </style>
 </head>
 <body>
@@ -1132,7 +1135,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
 </script>
 <script>(() => {
   /* 網站版：每個 Google 帳號在這台裝置上各有一份副本，互不混用。正式上線時把 TEST 改成 false */
-  const VERSION = '3.2', VERSION_DATE = '2026-12-29';
+  const VERSION = '3.2.1', VERSION_DATE = '2026-12-29';
   const TEST = true, CLIENT_ID = window.CLIENT_ID || '';
   let WHO = null; try { WHO = JSON.parse(localStorage.getItem('wtw-who')); } catch (e) { /* 尚未登入 */ }
   if (window.PREVIEW) WHO = { id: 'preview-' + window.PREVIEW, email: 'demo@example.com' };   // 試看版：不連雲端，只有假資料
@@ -2818,6 +2821,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
      寫法：[[按鈕名稱]] 是畫面上真的有的字，build 時會檢查；對不上、漏了功能或沒寫改版紀錄，就不會產生網站。
      手機系統或別的程式上的字，寫一般的「」，並加到 help-check.mjs 的 OUTSIDE。 */
   const CHANGES = [
+    ['3.2.1', '2026-12-29', ['修好電腦上選單底下多出來的捲軸。']],
     ['3.2', '2026-12-29', ['逾期的工作旁邊多了展延按鈕，可以直接延 1 天、延 1 週或自己選日期，也能寫原因。']],
     ['3.1', '2026-12-29', ['加上使用說明。右上角的問號隨時可以打開，沒有網路也能看。', '國定假日會自動扣掉，不算進空檔，也不會叫你勾每天的例行工作。公司的放假日可以自己改。', '可以把自己也加成一位人員，打「我」就會記給自己。', '修好幾個可能弄丟資料的狀況：這台的資料壞掉時，會從雲端拿回來，不會把雲端也清空；裝置空間滿時，先前輸入的還在，並提醒你備份。', '年度評語打到一半就關掉，字會留著。', '斷線後再連上，不會誤報兩台寫得不一樣。', '有一筆資料不完整時，網站照樣打得開。']],
     ['3.0', '2026-12-29', ['第一次打開可以選資料要存在 Google 雲端硬碟，或只存在這台裝置。', '加上週會重點、月報和一次貼上多件工作。', '回報問題按送出就會傳給做網站的人。', '設定裡可以關掉用不到的功能。', '帶進備份檔時會和原本的資料合在一起，舊備份不會蓋掉新資料。', '完成的工作可以改回進行中。停用人員時，可以選誰接手例行工作。', '期限撞到請假，或前一個上班日漏勾例行工作，總覽會提醒。']]
