@@ -4,7 +4,7 @@ self.addEventListener('install', e => { e.waitUntil(caches.open(NAME).then(c => 
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.endsWith('/privacy.html')) return;   // 說明頁不能蓋掉存好的主網頁
   const key = e.request.mode === 'navigate' ? './' : e.request;
   e.respondWith((async () => {
     const c = await caches.open(NAME), old = await c.match(key);

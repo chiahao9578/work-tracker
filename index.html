@@ -1135,7 +1135,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
 </script>
 <script>(() => {
   /* 網站版：每個 Google 帳號在這台裝置上各有一份副本，互不混用。正式上線時把 TEST 改成 false */
-  const VERSION = '3.2.1', VERSION_DATE = '2026-12-29';
+  const VERSION = '3.2.2', VERSION_DATE = '2026-12-29';
   const TEST = true, CLIENT_ID = window.CLIENT_ID || '';
   let WHO = null; try { WHO = JSON.parse(localStorage.getItem('wtw-who')); } catch (e) { /* 尚未登入 */ }
   if (window.PREVIEW) WHO = { id: 'preview-' + window.PREVIEW, email: 'demo@example.com' };   // 試看版：不連雲端，只有假資料
@@ -1674,7 +1674,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
       <section class="feats"><h2>功能開關</h2><p>用不到的可以關掉，畫面會比較簡單。只是收起來，資料都還在，再打開就回來了。${isLocal() ? '' : '同一個帳號的每台裝置會一起改。'}</p>
         ${FEATURES.map(([k, l, d]) => `<label class="feat"><input type="checkbox" role="switch" data-c="feat" data-v="${k}"${on(k) ? ' checked' : ''}><span><b>${l}</b><span class="sub">${d}</span></span></label>`).join('')}
         ${FEATURES.some(([k]) => !on(k)) ? '<div class="row"><button data-a="featAll">全部打開</button></div>' : ''}<p class="sub">總覽、更新進度、人員、備份和問題回報是基本功能，一直都在。</p></section>
-      <section><h2>使用說明</h2><p>想做什麼、按哪裡，都寫在這裡。沒有網路也能看。</p><div class="row"><button data-a="help">看使用說明</button><button data-a="helpVer">看改了什麼</button></div><p class="sub">版本 ${VERSION}，${VERSION_DATE} 更新</p></section>
+      <section><h2>使用說明</h2><p>想做什麼、按哪裡，都寫在這裡。沒有網路也能看。</p><div class="row"><button data-a="help">看使用說明</button><button data-a="helpVer">看改了什麼</button></div><p><a href="privacy.html" target="_blank" rel="noopener">隱私權說明</a></p><p class="sub">版本 ${VERSION}，${VERSION_DATE} 更新</p></section>
       <section><h2>清除資料</h2><p>刪除所有人員、工作和紀錄。清除前會先下載一份備份檔。</p><button class="danger" data-a="wipe">清除全部資料</button></section></div>`;
     }
   };
@@ -2527,7 +2527,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
       gate(`<h1>工作追蹤</h1>${TEST ? '<p class="note warn">這是測試網站，請只放假資料，不要輸入真的同仁姓名和工作。</p>' : ''}<p>先選資料要存在哪裡。</p>
         <button class="way" data-a="signIn"><b>存在我的 Google 雲端硬碟</b><span>用 Google 帳號登入。手機、平板和電腦會自動同步，看到同一份。</span></button>
         <button class="way" data-a="pickLocal"><b>只存在這台裝置</b><span>不用登入，資料不會上傳。別台看不到，要自己用檔案帶過去。</span></button>
-        <ul class="sub"><li>兩種都一樣，做網站的人看不到你的資料。只有你自己按「送出」的問題回報，會傳給做網站的人。</li><li>之後可以從「只存在這台」改成雲端。</li></ul><button class="link" data-a="gateHelp">先看使用說明</button>`);
+        <ul class="sub"><li>兩種都一樣，做網站的人看不到你的資料。只有你自己按「送出」的問題回報，會傳給做網站的人。</li><li>之後可以從「只存在這台」改成雲端。</li></ul><div class="row"><button class="link" data-a="gateHelp">先看使用說明</button><a href="privacy.html" target="_blank" rel="noopener">隱私權說明</a></div>`);
     }
     function askLocal() {
       gate(`<h1>只存在這台裝置</h1><ul><li>資料只在這台的這個瀏覽器裡，不會上傳。</li><li>清除瀏覽資料、換手機或裝置壞掉，<b>資料就會不見</b>。每 7 天會提醒你下載備份檔。</li><li>另一台不會自動更新，要用備份檔帶過去。</li></ul>${homeTip()}
@@ -2821,6 +2821,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
      寫法：[[按鈕名稱]] 是畫面上真的有的字，build 時會檢查；對不上、漏了功能或沒寫改版紀錄，就不會產生網站。
      手機系統或別的程式上的字，寫一般的「」，並加到 help-check.mjs 的 OUTSIDE。 */
   const CHANGES = [
+    ['3.2.2', '2026-12-29', ['加上隱私權說明，在第一次打開的畫面和「設定」最下面。']],
     ['3.2.1', '2026-12-29', ['修好電腦上選單底下多出來的捲軸。']],
     ['3.2', '2026-12-29', ['逾期的工作旁邊多了展延按鈕，可以直接延 1 天、延 1 週或自己選日期，也能寫原因。']],
     ['3.1', '2026-12-29', ['加上使用說明。右上角的問號隨時可以打開，沒有網路也能看。', '國定假日會自動扣掉，不算進空檔，也不會叫你勾每天的例行工作。公司的放假日可以自己改。', '可以把自己也加成一位人員，打「我」就會記給自己。', '修好幾個可能弄丟資料的狀況：這台的資料壞掉時，會從雲端拿回來，不會把雲端也清空；裝置空間滿時，先前輸入的還在，並提醒你備份。', '年度評語打到一半就關掉，字會留著。', '斷線後再連上，不會誤報兩台寫得不一樣。', '有一筆資料不完整時，網站照樣打得開。']],
