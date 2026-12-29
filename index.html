@@ -282,6 +282,10 @@ nav button .l{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.hp summary::after{transition:none}}
 .hgrp.hgrp{padding:14px 0 4px}.hgrp>header{padding-inline:20px;border-bottom:0}@media(max-width:700px){.hgrp>header{padding-inline:16px}}
 .hol{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding:6px 0;min-height:44px}.hol .sub{margin-left:8px}
+
+/* 逾期展延 */
+.tr{display:flex;align-items:center;background:#fff}.tr .ti{flex:1;min-width:0;width:auto;padding-right:10px}.tr .late{flex:none;margin-right:14px}.tr+.ti,.ti+.tr,.tr+.tr{border-top:1px solid var(--line)}
+.exts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 8px}.exts button:only-child{grid-column:1/-1}.exts button{display:grid;gap:2px;padding:12px;text-align:center}.exts button[aria-pressed=true]{border-color:var(--blue);background:var(--blue-soft);box-shadow:inset 0 0 0 1px var(--blue)}.exts+.sub{margin-bottom:14px}
 </style>
 </head>
 <body>
@@ -560,6 +564,16 @@ const Core = (() => {
     const p = isOpen(t) && t.due && t.personId ? st.people.find(x => x.id === t.personId) : null;
     return !!p && isWorkday(t.due) && onLeave(p, t.due);
   };
+
+  /* 逾期的工作往後延：從今天算，不從原本的期限算，免得延完還是逾期。遇到放假日或負責人整天請假就再往後 */
+  function extendDays(today, p) {
+    const free = d => isWorkday(d) && !(p && onLeave(p, d));
+    return [['延 1 天', 1], ['延 1 週', 7]].map(([label, n]) => {
+      const want = add(today, n); let d = want;
+      for (let i = 0; i < 366 && !free(d); i++) d = add(d, 1);
+      return { label, want, due: free(d) ? d : want };
+    });
+  }
 
   /* 誤標完成時改回進行中：留下紀錄，進度回到完成前的數字 */
   const beforeDone = t => t.logs.filter(l => l.progress != null && l.progress < 100).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0)).map(l => l.progress).pop() || 0;
@@ -1034,7 +1048,7 @@ const Core = (() => {
     return `${rep.y} 年 ${rep.m} 月工作月報${when}\n共完成 ${len('done')} 件，準時 ${n('onTime')} 件、逾期 ${n('late')} 件；還沒做完 ${len('open')} 件。\n\n${rows.map(x => `■ ${x.p.name}\n${one(x)}`).join('\n')}`.trimEnd();
   }
 
-  return { parseQuick, nameHint, quickDays, outcome, stateAt, dueMoves, monthReport, monthText, months, parseTasks, weekly, weeklyText, dueOnLeave, beforeDone, handOver, dueDates, dayLoads, conflicts, projected, monthly, highlights, isWorkday, holiday, official, HOLIDAYS, setCalendar, leaveShare, FREQ, WEEK, DEFAULT_DAY, add, diff, dow, localToday, validDate, occursOn, occurrences, dayLabel, parseFreq, parseDay, parseDate, parseRoutineRows, parseLeaveRows, parseCSV, recompute, isOpen, lastUpdate, digest, onLeave, workdays, capacity, suggest, annual, years, round };
+  return { extendDays, parseQuick, nameHint, quickDays, outcome, stateAt, dueMoves, monthReport, monthText, months, parseTasks, weekly, weeklyText, dueOnLeave, beforeDone, handOver, dueDates, dayLoads, conflicts, projected, monthly, highlights, isWorkday, holiday, official, HOLIDAYS, setCalendar, leaveShare, FREQ, WEEK, DEFAULT_DAY, add, diff, dow, localToday, validDate, occursOn, occurrences, dayLabel, parseFreq, parseDay, parseDate, parseRoutineRows, parseLeaveRows, parseCSV, recompute, isOpen, lastUpdate, digest, onLeave, workdays, capacity, suggest, annual, years, round };
 })();
 if (typeof module !== 'undefined') module.exports = Core;
 </script>
@@ -1118,7 +1132,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
 </script>
 <script>(() => {
   /* 網站版：每個 Google 帳號在這台裝置上各有一份副本，互不混用。正式上線時把 TEST 改成 false */
-  const VERSION = '3.1', VERSION_DATE = '2026-12-29';
+  const VERSION = '3.2', VERSION_DATE = '2026-12-29';
   const TEST = true, CLIENT_ID = window.CLIENT_ID || '';
   let WHO = null; try { WHO = JSON.parse(localStorage.getItem('wtw-who')); } catch (e) { /* 尚未登入 */ }
   if (window.PREVIEW) WHO = { id: 'preview-' + window.PREVIEW, email: 'demo@example.com' };   // 試看版：不連雲端，只有假資料
@@ -1500,7 +1514,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
     const last = t.logs.filter(l => l.progress != null).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0)).pop(), gap = Core.diff(Core.lastUpdate(t), today);
     const shown = ui.openRow[t.id] || isDirty(t.id);
     return `<div class="sr${isDirty(t.id) ? ' dirty' : ''}${shown ? ' open' : ''}" data-row="${t.id}">
-      <div class="sr-t" data-a="openRow" data-id="${t.id}"><button class="link t" data-a="editTask" data-id="${t.id}">${esc(t.title)}</button> ${t.priority === '高' ? '<span class="tag red">高優先</span>' : ''}<div class="m">${t.due ? md(t.due) + ' ' : ''}${dueTag(t)}${t.due ? '' : ` <button class="sm" data-a="dueForm" data-id="${t.id}">定期限</button>`} ${leaveTag(t)}</div><div class="m">${last ? `上次 ${md(last.date)}：${esc(last.note || last.progress + '%')}` : '還沒更新過'}${gap >= S.settings.staleDays ? `　<span class="tag amber">${gap} 天沒更新</span>` : ''}${t.hours || !on('hours') ? '' : '　<span class="tag">沒填時數</span>'}</div></div>
+      <div class="sr-t" data-a="openRow" data-id="${t.id}"><button class="link t" data-a="editTask" data-id="${t.id}">${esc(t.title)}</button> ${t.priority === '高' ? '<span class="tag red">高優先</span>' : ''}<div class="m">${t.due ? md(t.due) + ' ' : ''}${dueTag(t)}${t.due ? '' : ` <button class="sm" data-a="dueForm" data-id="${t.id}">定期限</button>`} ${lateBtn(t)} ${leaveTag(t)}</div><div class="m">${last ? `上次 ${md(last.date)}：${esc(last.note || last.progress + '%')}` : '還沒更新過'}${gap >= S.settings.staleDays ? `　<span class="tag amber">${gap} 天沒更新</span>` : ''}${t.hours || !on('hours') ? '' : '　<span class="tag">沒填時數</span>'}</div></div>
       <button class="sr-x" data-a="openRow" data-id="${t.id}" aria-expanded="${!!shown}" aria-label="更新${esc(t.title)}"><b>${p}%</b><i class="chev"></i></button><div class="pb"><i style="width:${p}%"></i></div>
       <div class="sr-p"><input type="range" min="0" max="100" step="5" value="${p}" data-d="p" data-id="${t.id}" aria-label="${esc(t.title)} 的進度"><output>${p}%</output><button class="sm" data-a="draftDone" data-id="${t.id}">完成</button></div>
       <div class="sr-n"><input value="${esc(d.n || '')}" data-d="n" data-id="${t.id}" data-voice placeholder="做了什麼，例如 完成初稿" aria-label="${esc(t.title)} 做了什麼"><input value="${esc(bv)}" data-d="b" data-id="${t.id}" data-voice placeholder="在等什麼，例如 等廠商回覆報價" aria-label="${esc(t.title)} 卡住原因"${bOn ? '' : ' hidden'}>
@@ -1542,7 +1556,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
       const none = S.tasks.filter(t => !t.personId), stats = [['over', '逾期', [...g.overdue, ...none.filter(t => t.due && t.due < today)]], ['now', '今天到期', [...g.today, ...none.filter(t => t.due === today)]], ['stuck', '卡住', S.tasks.filter(t => t.personId && Core.isOpen(t) && t.blocked)], ['none', '沒分配', none]];
       const f = stats.find(x => x[0] === ui.pickf && x[2].length); if (!f) ui.pickf = '';
       const show = f ? f[2] : first, rtN = rts.reduce((n, x) => n + x[1].length, 0);
-      const item = t => `<button class="ti" data-a="${!t.personId ? 'pickAssign' : g.leaveDue.includes(t) ? 'editTask' : 'progress'}" data-id="${t.id}">${t.personId ? ring(t) : '<span class="ring"><span class="mag none" aria-hidden="true">?</span></span>'}<span class="tx"><b>${esc(t.title)}</b><span class="sub">${t.personId ? `<span class="nw">${esc(pname(t.personId))}</span>・<span class="nw">${t.blocked ? esc(t.blocked) : `做到 ${t.progress}%`}</span>` : '點一下選人'}</span></span>${t.personId ? (leaveTag(t) ? '<span class="tag amber">撞到請假</span>' : tag(t)) : dueTag(t) || `<span class="tag">${md(t.due)}</span>`}</button>`;
+      const row = t => `<button class="ti" data-a="${!t.personId ? 'pickAssign' : g.leaveDue.includes(t) ? 'editTask' : 'progress'}" data-id="${t.id}">${t.personId ? ring(t) : '<span class="ring"><span class="mag none" aria-hidden="true">?</span></span>'}<span class="tx"><b>${esc(t.title)}</b><span class="sub">${t.personId ? `<span class="nw">${esc(pname(t.personId))}</span>・<span class="nw">${t.blocked ? esc(t.blocked) : `做到 ${t.progress}%`}</span>` : '點一下選人'}</span></span>${t.personId ? (leaveTag(t) ? '<span class="tag amber">撞到請假</span>' : tag(t)) : dueTag(t) || `<span class="tag">${md(t.due)}</span>`}</button>`, item = t => (isLate(t) ? `<div class="tr">${row(t)}${lateBtn(t)}</div>` : row(t));
       /* 6 人以內：手機上人員排成一排，和待辦、例行放在同一頁，不用切頁 */
       const small = act.length <= 6;
       const chipOf = p => { const ts = openOf(p.id), n = f => ts.filter(f).length, o = n(t => t.due && t.due < today), w = n(t => t.due === today), b = n(t => t.blocked), c = capOf(p, windowEnd()), lv = leaveNow(p);
@@ -2402,6 +2416,36 @@ if (typeof module !== 'undefined') module.exports = Merge;
   if (typeof pasteForm === 'function') $('#qf label').insertAdjacentHTML('afterend', '<button type="button" class="link qpaste x-paste" data-a="paste">一次貼上多件</button>');
   dressVoice($('#qa'));
 
+  /* ---------- 逾期展延 ---------- */
+  const isLate = t => Core.isOpen(t) && !!t.due && t.due < today;
+  const lateBtn = t => (isLate(t) ? `<button type="button" class="sm late" data-a="extend" data-id="${t.id}" aria-label="展延${esc(t.title)}">展延</button>` : '');
+  let extWho = null;
+  function dayWarn(d) {
+    if (!Core.validDate(d)) return '';
+    if (extWho && Core.leaveShare(extWho, d) >= 1) return `${md(d)}${extWho.name}請假。`;
+    return Core.isWorkday(d) ? '' : `${md(d)}是${Core.holiday(d) || '假日'}。`;
+  }
+  function paintExtend() {
+    const v = dlg.querySelector('[name=due]').value, w = dayWarn(v), h = dlg.querySelector('#extWarn');
+    dlg.querySelectorAll('.exts button').forEach(b => b.setAttribute('aria-pressed', b.dataset.n === v));
+    h.textContent = w && `${w}還是可以定在這天。`; h.hidden = !w;
+  }
+  function extendForm(id) {
+    const t = task(id), p = t.personId && person(t.personId), n = dueChanges(t).length; extWho = p ? vp(p) : null;
+    let xs = Core.extendDays(today, extWho); const moved = xs.filter(x => x.due !== x.want).map(x => dayWarn(x.want));
+    if (xs[0].due === xs[1].due) xs = [{ ...xs[0], label: '延 1 天或 1 週' }];   // 中間都請假或放假，算出來是同一天
+    open(`<h2>展延「${esc(t.title)}」</h2><p class="sub">${p ? `${esc(p.name)}・` : ''}原本 ${md(t.due)}，已逾期 ${Core.diff(t.due, today)} 天${n ? `，之前改過 ${n} 次日期` : ''}。</p>
+      <div class="exts">${xs.map(x => `<button type="button" data-a="setDue" data-n="${x.due}"><b>${x.label}</b><span>${md(x.due)}</span></button>`).join('')}</div>
+      <p class="sub">從今天開始算。${moved.length ? `${esc(moved.join(''))}已經幫你往後排。` : ''}</p>
+      <div class="f">${field('新的應完成日期（也可以自己選） *', `<input name="due" type="date" min="${today}" value="${xs[0].due}">`, 1)}<p class="w note warn" id="extWarn" role="status" hidden></p>
+      ${field('展延原因（可留空）', '<input name="why" data-voice placeholder="例如 材料晚到，會留在紀錄裡">', 1)}</div>${acts('確定展延')}`, d => {
+      if (!Core.validDate(d.due)) return '請選新的日期。';
+      if (d.due < today) return '新的日期要在今天以後，不然還是逾期。';
+      log(t, `${DUE_LOG}${t.due} 改為 ${d.due}${d.why ? `，原因：${d.why}` : ''}`); t.due = d.due; save(`已展延到 ${md(d.due)}`);
+    });
+    paintExtend();
+  }
+
   /* ---------- 補定期限 ---------- */
   function setDueLog(t, due) { if (!t.due && due) log(t, `定出應完成日期：${due}`); }
   function dueForm(id) {
@@ -2774,6 +2818,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
      寫法：[[按鈕名稱]] 是畫面上真的有的字，build 時會檢查；對不上、漏了功能或沒寫改版紀錄，就不會產生網站。
      手機系統或別的程式上的字，寫一般的「」，並加到 help-check.mjs 的 OUTSIDE。 */
   const CHANGES = [
+    ['3.2', '2026-12-29', ['逾期的工作旁邊多了展延按鈕，可以直接延 1 天、延 1 週或自己選日期，也能寫原因。']],
     ['3.1', '2026-12-29', ['加上使用說明。右上角的問號隨時可以打開，沒有網路也能看。', '國定假日會自動扣掉，不算進空檔，也不會叫你勾每天的例行工作。公司的放假日可以自己改。', '可以把自己也加成一位人員，打「我」就會記給自己。', '修好幾個可能弄丟資料的狀況：這台的資料壞掉時，會從雲端拿回來，不會把雲端也清空；裝置空間滿時，先前輸入的還在，並提醒你備份。', '年度評語打到一半就關掉，字會留著。', '斷線後再連上，不會誤報兩台寫得不一樣。', '有一筆資料不完整時，網站照樣打得開。']],
     ['3.0', '2026-12-29', ['第一次打開可以選資料要存在 Google 雲端硬碟，或只存在這台裝置。', '加上週會重點、月報和一次貼上多件工作。', '回報問題按送出就會傳給做網站的人。', '設定裡可以關掉用不到的功能。', '帶進備份檔時會和原本的資料合在一起，舊備份不會蓋掉新資料。', '完成的工作可以改回進行中。停用人員時，可以選誰接手例行工作。', '期限撞到請假，或前一個上班日漏勾例行工作，總覽會提醒。']]
   ];
@@ -2799,6 +2844,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
     ['update', '記工作', '更新進度', () => ol(`到${where('update')}。${PHONE.matches ? '點一件工作打開。' : ''}`, '拉進度，寫一句做了什麼。做完了就按 [[完成]]。', '全部改好後，按最下面的 [[全部儲存]]。') + para('今天沒有變化的，勾 [[確認過，沒變化]]。忘了更新，打開 [[篩選、補登以前的日期]]，選日期就能補。'), 'update'],
     ['stuck', '記工作', '工作卡住了', () => para('更新進度時勾 [[卡住]]，寫下在等誰或等什麼。總覽會一直提醒你，等問題解決，把勾拿掉再儲存就好。'), 'update'],
     ['due', '記工作', '改期限、改內容或刪除', () => ol(`${openTask()}。`, '改好後按 [[儲存]]。改日期時可以寫原因，之後查得到改過幾次。') + para('不要這件工作了，按 [[刪除工作]]，進度紀錄會一起刪掉。做完的工作不用刪，年度統計才算得到。')],
+    ['extend', '記工作', '工作逾期了，要往後延', () => ol(`在總覽的 [[先處理]]，或到${where('update')}，按逾期工作旁邊的 [[展延]]。`, '選延 1 天、延 1 週，或自己選日期。原因可以寫，也可以留空。', '按 [[確定展延]]。') + para(`天數從今天開始算。遇到週末、${on('holiday') ? '國定假日' : '假日'}${on('leave') ? '或負責人請假' : ''}，會自動再往後排。`) + para(`原本的日期和原因都會留在這件工作的紀錄裡${on('month') ? '，月報也會算進當月延期' : ''}。按錯了，馬上按 [[復原]] 就好。`)],
     ['reopen', '記工作', '按錯完成了', () => para('剛按完的話，直接按畫面下方跳出來的 [[復原]]。') + para('已經過了一段時間，就到總覽點那位同仁，在最下面的已完成裡找到工作，按 [[改回進行中]]。'), 'home'],
     ['routine', '記工作', '例行工作', () => ul(`一項一項加：到${where('routines')}，按 [[新增]]，選每天、每週或每月。`, '很多項一起加：按 [[下載範本]]，用 Excel 填好，再按 [[上傳 Excel]]。', '輪到的那天會出現在總覽，做完打勾。漏勾的可以按那一項的 [[紀錄]] 補。', '不再做了就按 [[編輯]] 填結束日期，不要刪除，以前的紀錄才會留著。') + para(`每天要做的會排在週一到週五${on('holiday') ? '，國定假日會跳過' : '，國定假日也照排'}。`), 'routines', ['routine']],
     ['leave', '記工作', '登記請假', () => ul('一筆一筆加：在總覽點同仁，按 [[請假]]，填日期後按 [[加入請假]]。', `很多筆一起加：到${where('settings')}，按 [[下載請假表範本]]，填好後按 [[上傳請假表]]。`) + para(`工作的期限撞到請假，總覽會提醒。${on('hours') ? '請假的時間也會從空檔裡扣掉。' : ''}`), 'home', ['leave']],
@@ -2857,7 +2903,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
   const A = {
     rawFile: () => download(`工作追蹤-原本的資料檔-${today}.json`, readKey(DAMAGED) || readKey(KEY) || '', 'application/json'), dropRaw: () => ask('刪除讀不到的那份？', '刪掉就拿不回來了。已經用備份檔或雲端把資料救回來，再刪。', '刪除', () => { LS.del(DAMAGED); render(); }),
     ...issueActs, ...helpActs, ...dayActs,
-    voice: (d, b) => voice(b), voiceYes: (d, b) => voiceYes(b), qWho: d => qWho(d.v), qName: d => qName(d.v, d.n), qDue: d => qDue(d.v), dueForm: d => dueForm(d.id), setDue: d => { dlg.querySelector('[name=due]').value = d.n; },
+    voice: (d, b) => voice(b), voiceYes: (d, b) => voiceYes(b), qWho: d => qWho(d.v), qName: d => qName(d.v, d.n), qDue: d => qDue(d.v), dueForm: d => dueForm(d.id), setDue: d => { dlg.querySelector('[name=due]').value = d.n; if (dlg.querySelector('.exts')) paintExtend(); }, extend: d => extendForm(d.id),
     paste: () => pasteForm(), copyMeet, exportMonth, mode: d => { ui.mode = d.v; render(); top(); }, month: d => { ui.month = d.v; render(); }, meet: d => { ui.view = 'meet'; ui.meet = d.id; render(); top(); },
     more: () => { hush(); const on = document.body.classList.toggle('more'); $('.morebtn').setAttribute('aria-expanded', on); }, tip: d => { if (d.t) toast(d.t); },
     go: d => { hush(); quickClose(); ui.view = d.v; ui.sel = ''; render(); top(); }, person: d => { quickClose(); ui.view = 'person'; ui.person = d.id; close(); render(); top(); }, close,
@@ -2891,6 +2937,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
     const x = e.target, k = x.dataset.d, id = x.dataset.id;
     if (x.id === 'q') return paintHits();
     if (x.name === 'progress') { $('#pv').textContent = x.value + '%'; return; }
+    if (x.name === 'due' && dlg.querySelector('.exts')) return paintExtend();
     if (x.dataset.review) { S.reviews[x.dataset.review] = x.value; return; }
     if (k === 'p') { x.parentNode.querySelector('output').textContent = x.value + '%'; const r = x.closest('.sr'); r.querySelector('.sr-x b').textContent = x.value + '%'; r.querySelector('.pb i').style.width = x.value + '%'; setDraft(id, { p: +x.value }); }
     else if (k === 'n') setDraft(id, { n: x.value });
