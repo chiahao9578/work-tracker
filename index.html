@@ -6,7 +6,7 @@
 <!-- 只能連到 Google 登入與 Google 雲端硬碟 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="format-detection" content="telephone=no,date=no,address=no">
-<meta name="theme-color" content="#1f3fc4">
+<meta name="theme-color" content="#1553B7">
 <meta name="robots" content="noindex">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="工作追蹤">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
@@ -46,14 +46,6 @@ main{padding:30px 28px 90px;max-width:1440px;margin:auto}.has-bar main{padding-b
 .s1{background:var(--s1)}.s2{background:var(--s2)}.s3{background:repeating-linear-gradient(135deg,var(--s2) 0 4px,#fff 4px 7px)}
 .legend{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:14px;color:var(--ink2);margin:12px 0}.legend i,.dot{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 /* 總覽 */
-.board{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:32px;align-items:start}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-.pc{position:relative;background:var(--plane);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}.pc:hover{background:#e2e4e2}
-.pc header{display:flex;gap:12px;align-items:center}.pc h2 button{border:0;background:none;padding:0;font-weight:700;font-size:19px;text-align:left;white-space:normal}.pc h2 button::after{content:"";position:absolute;inset:0;border-radius:10px}
-.say{font-size:25px;font-weight:800;line-height:1.25;margin-top:4px}.say.red{color:var(--red)}.say.amber{color:var(--amber)}.say.green{color:var(--green)}.also{color:var(--ink2);margin-top:-4px}
-.pc ul{list-style:none;padding:0;flex:1}.pc li{display:flex;gap:9px;align-items:center;padding:5px 0;border-top:1px solid #d3d6d4}.pc li .ell{flex:1}.pc .pct{font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums}.pc .tag:not(.red):not(.amber):not(.green){background:#fff}
-.pc footer{display:grid;gap:6px;font-size:15px}.pc .load{background:#fff}
-aside{display:grid;gap:26px}.todo h2{margin-bottom:8px}.ti{display:grid;grid-template-columns:28px 1fr auto;gap:11px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.ti b{display:block;line-height:1.35}
 .rg{padding:8px 0;border-top:1px solid var(--line)}.tick{display:inline-flex;gap:8px;align-items:center;padding:4px 12px 4px 0;cursor:pointer}.rg .tick{display:flex}
 /* 更新表 */
 .jump{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:62px;background:#fff;padding:10px 0;z-index:3;margin-top:-14px}.jump button{display:flex;gap:8px;align-items:center;padding:5px 13px 5px 6px;border-radius:20px}
@@ -110,7 +102,7 @@ dialog .in{padding:24px 26px}dialog h2{font-size:22px;margin-bottom:14px}.f{disp
 .send{gap:10px;background:var(--plane);border-radius:10px;padding:18px 20px;position:sticky;top:130px}.jump button[aria-current]{background:var(--ink);color:#fff}
 #toast{position:fixed;left:24px;bottom:22px;background:var(--ink);color:#fff;border-radius:8px;padding:10px 18px;z-index:9;max-width:calc(100vw - 48px)}#toast button{margin-left:14px;background:none;color:#fff;padding:3px 12px}
 ol{padding-left:22px}
-@media(max-width:1270px){.cal:not(.long){min-width:calc(var(--n)*30px + 170px)}.top{flex-wrap:wrap;height:auto;padding:8px 16px 0;gap:6px 12px;position:static}nav{order:5;flex-basis:100%;height:44px}.find{margin-left:auto}.jump{top:0}.pool{top:12px}.board{grid-template-columns:minmax(0,1fr) 310px;gap:22px}}
+@media(max-width:1180px){.cal:not(.long){min-width:calc(var(--n)*30px + 170px)}.top{flex-wrap:wrap;height:auto;padding:8px 16px 0;gap:6px 12px;position:static}nav{order:5;flex-basis:100%;height:44px}.find{margin-left:auto}.jump{top:0}.pool{top:12px}.board{grid-template-columns:minmax(0,1fr) 310px;gap:22px}}
 .morebtn{display:none}.dc,.mc>div{cursor:default}
 /* 手指操作：至少 44px 高 */
 @media(pointer:coarse){button,button.sm,input:not([type=checkbox]):not([type=range]),select{min-height:44px}button.sm{padding-inline:14px;font-size:15px}button.link{min-height:44px;padding-inline:4px}input[type=checkbox]{width:24px;height:24px}.tick,.rg .tick,.sr-n .tick{min-height:44px;padding-block:0;font-size:16px}.ticks label{min-height:44px}
@@ -149,14 +141,9 @@ nav button{color:var(--ink2);border-radius:0}nav button:hover{background:none;co
 #qa,.list,.sheet,.pc,.seat,.rep,.sets>*,.pinfo,.year,.week-card{background:#fff;border:0;border-radius:var(--r);box-shadow:var(--sh)}
 .note{background:#fff;border-radius:12px;box-shadow:var(--sh);margin-bottom:14px}.note.warn,.warn{background:var(--amber-bg);box-shadow:none}.note.bad{background:var(--red-bg);box-shadow:none}
 #qa{padding:16px 20px}
-.hero{background:var(--blue);color:#fff;border-radius:20px;padding:26px 30px;margin-bottom:26px;display:flex;justify-content:space-between;align-items:center;gap:20px 40px;flex-wrap:wrap}.hero p{opacity:.85}.hero h1{font-size:36px}
-.stats{display:flex;gap:10px}.stats button{border:0;background:#ffffff1f;color:#fff;border-radius:14px;padding:10px 6px;width:96px;font-size:14px;line-height:1.3;white-space:nowrap}.stats b{display:block;font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}.stats button:hover:enabled{background:#ffffff38}.stats button:disabled{color:#ffffffb0;cursor:default}.stats [aria-pressed=true],.stats [aria-pressed=true]:hover:enabled{background:#fff;color:var(--blue)}
 .bh{min-height:40px;margin-bottom:10px}.todo h2{margin:0}
-.board{gap:28px}aside{gap:28px}
 .list{overflow:hidden}.ti{width:100%;border:0;border-radius:0;text-align:left;white-space:normal;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;padding:12px 16px;background:#fff}.ti+.ti{border-top:1px solid var(--line)}.ti:hover{background:#f8f9fe}.ti b{overflow-wrap:anywhere}.ti .sub{display:block;font-size:14px}.ti .tag{max-width:120px;overflow:hidden;text-overflow:ellipsis}.go{color:var(--blue);font-weight:600}
-.ring{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,#fff 0 85%,#0000 87%),conic-gradient(var(--c) var(--p),#e3e5e3 0)}.ring .mag{width:32px;height:32px;font-size:15px}
 .rg{padding:12px 16px}.rg+.rg{border-top:1px solid var(--line)}.rg:first-child{border:0}.rg .tick{margin-left:38px}
-.pc{padding:18px 20px}.pc:hover{background:#fff;box-shadow:0 2px 4px #16181d14,0 10px 26px #16181d1a}.pc .chev{display:none}.pc li{border-color:var(--line)}.pc .load,.pinfo .load{background:#e9ebe9}.pc .tag:not(.red):not(.amber):not(.green){background:var(--plane)}.say{font-size:22px}
 .sheet{padding:14px 20px 6px;margin-bottom:20px}.sheet>header{border-bottom:1px solid var(--line)}.sr{padding-inline:0}.sr.dirty{margin-inline:-20px;padding-inline:20px}.sr:last-child,.line:last-child{border-bottom:0}.line{padding-inline:0}.line.rt{grid-template-columns:minmax(0,1fr) auto}.jump{background:var(--ground)}.link.t{text-decoration:none}.link.t:hover{text-decoration:underline}
 .seat{padding:16px 20px;border:2px solid transparent}.pool{background:none;padding:0}.pool.hover{background:var(--blue-soft)}.chip{border-radius:14px;box-shadow:var(--sh)}.chip.sm{box-shadow:none;background:var(--plane);border-radius:10px}.mini{margin-top:6px}.mini>div{display:flex;flex-wrap:wrap;gap:7px;padding-top:4px}.mini{display:block}.mini summary{color:var(--ink2);font-size:14px}
 .cal{background:#fff}.scroll:has(.cal){background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:12px 20px}.cr:last-child{border-bottom:0}.cal.one{min-width:0}
@@ -173,8 +160,6 @@ dialog{border-radius:20px}#toast,#savebar{border-radius:14px}form.in:focus{outli
 .nw{white-space:nowrap}.ti .sub .nw{white-space:normal}
 #cloud svg{display:none;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 .top>.main{background:none;color:var(--blue);border-color:var(--blue)}.top>.main:hover{background:var(--blue-soft)}
-@media(min-width:701px){#qa:not(.open) #qp{display:none}#qa:not(.open){padding-block:12px 10px}}
-@media(max-width:1270px){.hero h1{font-size:30px}.stats button{width:84px}.top>.main{display:none}}
 @media(max-width:860px){.pool{padding:0}}
 /* ===== 手機：一次只看一件事 ===== */
 @media screen and (max-width:700px){
@@ -186,7 +171,6 @@ h1{font-size:26px}.start h1{font-size:32px}
 .find{width:44px;margin:0}.find input{width:44px;height:44px;padding:0;border:0;border-radius:12px;font-size:16px;color:transparent;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316181d' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E") center/24px no-repeat}.find input::placeholder{color:transparent}
 .find:focus-within{position:absolute;inset:6px 8px;width:auto;z-index:2}.find:focus-within input{width:100%;padding:0 12px 0 42px;color:var(--ink);background-color:var(--plane);background-position:12px center;cursor:text}.find:focus-within input::placeholder{color:#5f666d}#hits{left:0;right:0;width:auto;max-width:none;top:50px}
 #cloud{width:44px;height:44px;padding:0;justify-content:center}#cloud span{display:none}#cloud{position:relative}#cloud svg{display:block}#cloud i{position:absolute;right:7px;bottom:9px;width:11px;height:11px;border:2px solid #fff;box-sizing:content-box;width:8px;height:8px}
-.dup{display:none}.bh:has(.dup){justify-content:flex-end}
 /* 底部選單 */
 nav{position:fixed;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom));padding:0 4px env(safe-area-inset-bottom);background:#fff;box-shadow:0 -1px 0 var(--line);display:grid;grid-template-columns:repeat(5,1fr);overflow:visible;z-index:7}
 nav button,nav button[aria-current=page]{flex-direction:column;justify-content:center;gap:2px;padding:0;font-size:12px;line-height:1.3;min-height:64px;position:relative;box-shadow:none}nav button[aria-current=page]{color:var(--blue)}nav .ic{display:block}nav .l,nav .x{display:none}nav .s{display:block}nav .n{position:absolute;top:5px;left:calc(50% + 5px);font-size:12px;min-width:19px;padding:0 5px;border:2px solid #fff;box-sizing:content-box;line-height:17px;min-width:9px}
@@ -200,16 +184,7 @@ nav .plus{display:grid;place-items:center;align-self:center;justify-self:center;
 #qp{margin:12px 0}#qm{gap:18px;margin-top:6px}.ql{grid-template-columns:minmax(0,1fr);gap:8px}.ql>span{color:var(--ink);font-weight:700}.qc{padding-inline:16px;border-radius:22px}
 /* 總覽 */
 [data-view=home] main{padding-top:0}[data-view=home] .testbar{margin-top:0;margin-bottom:0}
-.hero{margin:0 -16px;border-radius:0;padding:18px 16px 46px;display:grid;justify-content:stretch;gap:16px}#alerts .note:last-child{margin-bottom:14px}[data-view=home] #alerts .note,[data-view=home] #sync .note{margin-top:14px}.hero h1{font-size:28px;margin-top:2px}.hero p{font-size:15px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stats button{width:auto;padding:9px 0;font-size:13px}.stats b{font-size:26px}
-.say1{display:flex;margin:-28px 0 18px;background:#fff;border-radius:18px;box-shadow:0 6px 22px #16181d2b;position:relative}.say1 button{border:0;background:none;min-height:56px;border-radius:18px}.say1 button:first-child{flex:1;text-align:left;color:#5f666d;font-size:17px;padding-left:18px}.mic1{width:56px;padding:0;color:var(--blue);display:grid;place-items:center}.mic1 svg{width:24px;height:24px}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:#e6e8e5;border-radius:14px;padding:4px;margin-bottom:14px}.tabs button{border:0;background:none;min-height:42px;border-radius:11px;padding:0;color:var(--ink2);font-weight:600}.tabs [aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px #0002}.tabs .c{margin-left:5px;font-weight:400;font-size:14px}
-.board,.board aside{display:block}.board [data-t]{display:none}.board[data-tab=todo] [data-t=todo],.board[data-tab=people] [data-t=people],.board[data-tab=routine] [data-t=routine]{display:block}.board [data-t]+[data-t]{margin-top:22px}.bh{margin-bottom:6px}.bh:has(.dup):not(:has(button)){min-height:0;font-size:14px;margin-top:-6px}.bh .sub{font-size:14px}.people .bh h2{font-size:16px}
-.cards{grid-template-columns:minmax(0,1fr);gap:10px}.pc{padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px;align-items:center}.pc ul,.pc .also{display:none}.pc .mag.big{width:40px;height:40px;font-size:18px}.pc header .sub{font-size:14px}.pc .say{font-size:16px;margin:0}.pc .chev{display:block;color:#8b9197}.pc footer{grid-column:1/-1;font-size:14px;margin-top:6px}
 .ti{padding:13px 14px}.ti .tag{max-width:104px}
-/* 人少時：一頁看完，不用切頁 */
-.team{display:block;margin-bottom:20px}.tm{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:8px}.tm button{display:grid;justify-items:center;gap:6px;border:0;border-radius:16px;box-shadow:var(--sh);padding:10px 2px 9px;text-align:center}.tm span{max-width:100%}.tm b{display:block;font-size:14px;line-height:1.35}.tm .mag.big{width:40px;height:40px;font-size:18px}.st{font-size:13px;font-weight:600;color:var(--ink2)}.st.red{color:var(--red)}.st.amber{color:var(--amber)}.st.green{color:var(--green)}
-.tm[style*=":2"] button{grid-template-columns:auto minmax(0,1fr);justify-items:start;align-items:center;gap:10px;padding:12px 14px;text-align:left}.tm[style*=":2"] b{font-size:16px}
-.board.all [data-t=todo],.board.all [data-t=routine]{display:block}.board.all [data-t=people]{display:none}.board.all .dup{display:block}.board.all .bh:has(.dup){justify-content:space-between;margin-top:0;min-height:36px}.board.all .bh .sub{font-size:14px}
 .opts{width:100%}.opts>summary{display:block;color:var(--blue);padding:0;min-height:36px;line-height:36px}.opts>summary::after{content:" ▾"}.head .sub:empty{display:none}.deal.picking{gap:0}main:has(.deal.picking) .head{display:none}
 dialog.wide th:first-child,dialog.wide td:first-child{display:none}dialog.wide table{font-size:13px}dialog.wide td,dialog.wide th{padding-right:8px}
 /* 頁首：頁名已在頂列，這裡只留說明與控制 */
@@ -236,14 +211,12 @@ dialog,dialog.wide{width:100vw;max-width:none;margin:auto 0 0;border-radius:22px
 @media print{body{background:#fff}#cloud,#sync,.testbar{display:none!important}.rep,.year{box-shadow:none;padding-inline:0}}
 
 /* ===== 問題回報 ===== */
-.top .ireport{border-color:transparent;background:none;color:var(--ink2);padding-inline:8px;flex:none}.top .ireport:hover{color:var(--ink);background:var(--plane)}
 .drop{border:2px dashed #b9c0c5;border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center}.drop button{grid-column:2;grid-row:1/3}.drop.hover{border-color:var(--blue);background:var(--blue-soft)}
 .att{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.att img{width:64px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}.att .sub{display:block;font-size:14px}.att b{display:block}
 .ext{display:inline-grid;place-items:center;min-width:44px;height:44px;padding:0 6px;border-radius:8px;background:var(--plane);font-weight:700;color:var(--ink2)}
 .env{margin-top:14px}.env pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:14px;background:var(--plane);border-radius:10px;padding:10px 14px;margin:6px 0 0}dialog .note{background:var(--blue-soft);box-shadow:none;margin:10px 0 14px}dialog .note.warn{background:var(--amber-bg)}
 .issue{padding-bottom:16px}.say2{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}.atts{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.atts button{display:grid;justify-items:center;gap:4px;padding:6px;font-size:14px}.atts img{height:84px;max-width:150px;object-fit:cover;border-radius:6px}.bigpic{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:10px;margin-top:10px}.bigpic img{display:block;max-width:none}
-@media(max-width:1500px){.top>.main{display:none}}
-@media screen and (max-width:700px){.top .ireport{display:none}.ibtn .main{flex:1}.bigpic img{max-width:200%}}
+@media screen and (max-width:700px){.ibtn .main{flex:1}.bigpic img{max-width:200%}}
 /* ===== 自用版：週會／月報、貼上多件 ===== */
 .meet{gap:28px}.meet>div:has(>section),.mrep{background:#fff;border:0;border-radius:var(--r);box-shadow:var(--sh);padding:16px 20px;margin-bottom:16px}.meet h2{margin:0}.meet>div>section:last-of-type{padding-bottom:0}.mrep{margin-top:0}.meet>div>section,.mrep section{border-top:1px solid var(--line);padding:14px 0 6px}.meet section h3{margin:0}
 .meet>div>table.msum{background:#fff;border-radius:var(--r);box-shadow:var(--sh);margin-bottom:20px}.msum th,.msum td{padding-block:10px}.msum th:first-child,.msum td:first-child{padding-left:20px}.msum th:last-child,.msum td:last-child{padding-right:20px}.msum tr:last-child td{border-bottom:0}
@@ -268,17 +241,14 @@ dialog,dialog.wide{width:100vw;max-width:none;margin:auto 0 0;border-radius:22px
 .feat{width:100%}.sets>.feats{grid-column:1/-1}
 @media(min-width:900px){.feats{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}.feats>:not(.feat){grid-column:1/-1}}
 nav button .l{white-space:nowrap}
-@media(min-width:1271px) and (max-width:1320px){#cloud:not(.bad) span{display:none}}
 
 /* 使用說明 */
-.top .ihelp{flex:none;width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;background:none;border:2px solid var(--line);color:var(--ink2);font-weight:700;font-size:17px}.top .ihelp:hover{border-color:var(--blue);color:var(--blue)}
-[data-view=help] .ihelp{border-color:var(--blue);color:var(--blue)}
 .help{max-width:820px;width:100%}.hgrp{margin-bottom:18px}.hp{margin:0;border-top:1px solid var(--line)}
 .hp summary{padding:14px 20px;font-weight:700;font-size:17px;min-height:52px;list-style:none;display:flex;align-items:center;gap:12px}.hp summary::-webkit-details-marker{display:none}
 .hp summary::after{content:"";margin-left:auto;flex:none;width:9px;height:9px;border:solid var(--ink2);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}.hp[open] summary::after{transform:rotate(225deg)}.hp[open] summary{color:var(--blue)}.hp summary .sub{font-weight:400}
 .hp>div{padding:0 20px 20px;display:grid;gap:10px;justify-items:start;line-height:1.75}.hp p,.hp ol,.hp ul{margin:0}.hp ol,.hp ul{padding-left:24px;display:grid;gap:8px}.hp .lb{font-weight:700}
 #gate:has(.help){max-width:720px;padding-top:6vh}
-@media(max-width:700px){.top .ihelp{width:32px;height:32px;min-height:32px;margin:0 6px}.hp summary{padding:13px 16px}.hp>div{padding:0 16px 18px}}
+@media(max-width:700px){.hp summary{padding:13px 16px}.hp>div{padding:0 16px 18px}}
 @media(prefers-reduced-motion:reduce){.hp summary::after{transition:none}}
 .hgrp.hgrp{padding:14px 0 4px}.hgrp>header{padding-inline:20px;border-bottom:0}@media(max-width:700px){.hgrp>header{padding-inline:16px}}
 .hol{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding:6px 0;min-height:44px}.hol .sub{margin-left:8px}
@@ -289,10 +259,134 @@ nav button .l{white-space:nowrap}
 /* 一般筆電寬度：Windows 的字比較寬，選單縮緊一點，免得底下多出一條捲軸 */
 nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
 @media(min-width:1271px) and (max-width:1420px){nav button{padding-inline:9px}.top{gap:14px}.top .find{width:170px;min-width:0}}
+
+/* ===== 3.1 整理過的版面：一頁一個重點，顏色只留給要注意的事 ===== */
+main{max-width:860px;padding:28px 28px 90px}[data-view=week] main{max-width:1280px}[data-view=assign] main,[data-view=home] main{max-width:1060px}
+h1{font-size:28px}h2{font-size:17px}
+.tag{background:none!important;padding:0;font-weight:400;font-size:inherit;color:var(--ink2);white-space:normal}.tag.red{color:var(--red);font-weight:700}.tag.amber{color:#8a5200;font-weight:700}.tag.green{color:var(--ink2)}
+.mag,.mag.none{background:#e4e7ea;color:#464d55;font-weight:600}
+.load .s1,.load .s2{background:#9aa7c7}.load{gap:0}.load .s3{background:repeating-linear-gradient(135deg,var(--blue) 0 4px,#fff 4px 7px)}
+.zero{color:#a5abb1}
+/* 頂列：三個常用的加「更多」 */
+.top{height:62px;flex-wrap:nowrap;padding:0 28px;gap:16px;position:sticky}nav{order:0;flex:1;height:auto;overflow:visible}nav button,nav button[aria-current=page]{padding-inline:14px;font-size:16px}nav .x{display:none}
+nav .morebtn{display:flex;gap:9px}.morebtn .ic{display:none}.morebtn .chev{width:7px;height:7px;transform:rotate(135deg);margin-top:-4px}
+.top>.main{display:block;background:var(--blue);color:#fff;border-color:var(--blue);flex:none}.top>.main:hover{background:var(--blue-d)}
+.find{width:190px;margin:0}
+#cloud{position:relative;padding:6px;flex:none}#cloud svg{display:block}#cloud span{display:none}#cloud.bad span{display:inline}#cloud i{position:absolute;left:21px;top:23px;border:2px solid #fff;box-sizing:content-box;width:8px;height:8px}
+.more #more{display:grid;position:fixed;top:64px;width:220px;background:#fff;border-radius:14px;padding:8px;z-index:8;box-shadow:0 12px 40px #0003,0 0 0 1px var(--line)}#more button{display:flex;gap:14px;align-items:center;border:0;min-height:44px;font-size:16px;padding:0 12px;border-radius:9px}#more button .ic{width:20px;height:20px;color:var(--ink2)}#more [aria-current=page]{color:var(--blue);background:var(--blue-soft)}#more [data-v=settings]{border-top:1px solid var(--line);border-radius:0 0 9px 9px;margin-top:4px}
+/* 新增工作：需要時才打開 */
+#qa{display:none}.adding::before{content:"";position:fixed;inset:0;z-index:19;background:#16181d73}.adding #qa{display:block;position:fixed;top:72px;left:50%;transform:translateX(-50%);width:min(680px,calc(100vw - 32px));max-height:calc(100vh - 90px);overflow:auto;z-index:20;margin:0;padding:20px 24px;border-radius:20px}.adding #toast{z-index:21}
+.qx{display:grid;place-items:center;float:right;width:40px;height:40px;border:0;padding:0;margin:-8px -10px 0 10px;background:none}.qx svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#qf>.qpaste{float:none;margin-left:14px}
+/* 清單列 */
+.list{padding:4px 0}.ti{display:flex;align-items:center;gap:16px;padding:12px 20px;min-height:52px}.ti+.ti{border-top:1px solid var(--line)}.tx{flex:1;min-width:0}.ti b{font-weight:600;font-size:17px}.ti .sub{font-size:15px}.when{color:var(--ink2);font-size:15px;text-align:right;flex:none;max-width:55%}
+.home{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:44px;align-items:start}.home .day{color:var(--ink2)}.home h1{font-size:32px;margin:2px 0 18px}
+.gh{padding:14px 20px 0;font-size:15px;color:var(--ink2)}.gh+.ti{padding-top:6px}#qp .tag+.tag::before{content:"，";font-weight:400;color:var(--ink2)}.gh.red{color:var(--red)}.gh~.gh{border-top:1px solid var(--line);margin-top:4px}
+.list.first{margin-bottom:16px}.list.lone{padding:0;border-radius:14px}.chev{color:#8b9197}
+.mates{margin-top:26px}.mates .list{background:none;box-shadow:none;padding:0;border-top:1px solid var(--line);margin-top:4px}.mates .ti{background:none;padding-inline:0;min-height:46px;padding-block:9px}.mates .ti b{font-size:16px}.mates .when{font-size:14px}.pad2{padding:12px 0}.allset{padding:8px 20px}
+.testbar{max-width:none;margin-bottom:12px}
+/* 收起來的區塊 */
+.fold{background:#fff;border-radius:14px;box-shadow:var(--sh);margin:0 0 12px}.fold>summary{display:flex;align-items:center;gap:12px;padding:14px 20px;min-height:52px;list-style:none}.fold>summary::-webkit-details-marker{display:none}.fold>summary b{font-weight:600;font-size:17px}.fold>summary .sub{margin-left:auto;text-align:right}
+.fold>summary::after{content:"";flex:none;width:8px;height:8px;border:solid #8b9197;border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-4px}.fold>summary:not(:has(.sub))::after{margin-left:auto}.fold[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+.fb{padding:2px 20px 18px;display:grid;gap:12px;justify-items:start}.fb>*{max-width:100%}.fb>.line,.fb>.scroll,.fb>textarea,.fb>.load,.fb>section,.fb>form,.fb>.mc,.fb>details,.fb>.rg{width:100%}.fb details{margin-top:0}.flush .fb{padding:0 0 6px;display:block}.flush .ti:first-child{border-top:1px solid var(--line)}
+.rg,.rg+.rg{padding:0;border:0}.rg .tick,.rg:first-child .tick{margin-left:0;display:flex}.rg .tag{margin-left:6px}
+/* 更新進度：一件一行 */
+.sheet{padding:10px 20px 4px;margin-bottom:16px}.sheet>header{border:0;padding-bottom:2px}.plink{font-size:16px}.plink .mag{display:none}#view section.sheet:not(:has(>header)):not(.issue){padding-top:4px}
+.sr,.sr.dirty{display:block;padding:0;margin:0 -20px;border-top:1px solid var(--line);border-bottom:0}.sr.dirty{background:var(--blue-soft)}
+.sr-x{display:flex;width:100%;align-items:center;gap:14px;border:0;border-radius:0;background:none;padding:12px 20px;text-align:left;white-space:normal;min-height:56px}.sr-x:hover{background:#f8f9fe}.sr-t{flex:1}.sr-t b{display:block;font-weight:600;font-size:17px;overflow-wrap:anywhere}.sr-t .m{font-size:15px}.pct{font-size:17px;font-variant-numeric:tabular-nums;color:var(--ink2)}.sr-x .chev{transform:rotate(135deg);margin:-4px 4px 0 0}.sr.open .sr-x .chev{transform:rotate(-45deg);margin-top:4px}
+.sr:not(.open) .sr-e{display:none}.sr-e{display:grid;gap:12px;padding:0 20px 18px}.sr-p{grid-template-columns:minmax(0,1fr) 52px auto;gap:14px;max-width:520px}.sr-n .row{gap:4px 20px}.sr-n .link{margin-left:auto}
+.opts{margin:18px 0 0}.opts>summary{display:block;color:var(--blue)}.opts .row{margin-top:8px}
+.line,.line.rt{grid-template-columns:minmax(0,1fr) auto;border-top:1px solid var(--line);border-bottom:0;padding:11px 0}.fb>.line:first-child,.sheet>header+.line{border-top:0}.line .link{color:var(--blue)}.line .link.t{color:var(--ink);font-weight:600}.line .link:not(.t){text-decoration:none}.line .row{gap:16px}
+.phead{align-items:flex-end;margin-bottom:18px}.head{margin-bottom:18px}
+/* 分配 */
+.deal{gap:36px}.pool h2{margin-bottom:4px}.pool .sub{margin-bottom:12px}.chip{padding-right:14px}.chip .pick b,.seat .plink{font-weight:600}.seat{padding:14px 20px;margin-bottom:10px}.mini{margin-top:4px}.mini summary{padding:4px 0}.who{padding-top:2px}#selinfo:empty{display:none}
+/* 週曆 */
+.clash{background:#fff;box-shadow:var(--sh);border-radius:14px}.clash summary{color:#8a5200}.dc.over{background:none;color:var(--red)}.tb{background:#d9dee8}.tb i{background:#c3cbda}.tb.done,.tb.done i{background:#e9ebee}.dots button{border-color:#7b8494}.dots .ok{background:#7b8494}.cal .plink{font-size:15px}.scroll:has(.cal){margin-bottom:16px}
+/* 週會、月報、年報 */
+.meet{display:block}.meet>div:has(>section),.mrep:not(.fold){padding:6px 20px 12px;margin-bottom:14px}.mrep:not(.fold){padding-top:16px}.meet>div>section:first-of-type,.fb>section:first-child{border-top:0}.fb>section+section,.mrep:not(.fold) section{border-top:1px solid var(--line)}.mrep section{padding:12px 0 4px}.meet section h2,.meet section h3{font-size:15px;color:var(--ink2)}.meet li{border:0;padding:6px 0}.meet .link.t,.rep .link{font-weight:600;color:var(--ink);text-decoration:none}.meet li .tag+.tag{margin-left:8px}
+.send{position:static;padding:0}.send .fb{display:grid}.jump{position:static;margin:0 0 14px;padding:0;background:none}.jump button{padding:6px 16px;background:#fff}.jump .mag{display:none}
+.year{grid-template-columns:150px minmax(0,1fr);gap:36px}.nums b{font-size:34px;font-weight:700}.rep{padding:20px 20px 16px}.rep .fold{box-shadow:none;border:1px solid var(--line);margin:12px 0 0}.hl{font-size:16px;margin:10px 0}.mc .s1,.year .legend .s1{background:#8d9dc6}.mc .s2,.year .legend .s2{background:var(--late)}.rl{font-size:15px}
+/* 設定 */
+.sets{display:block}.sets>*{padding:0;border:0;display:block}.sets .pl{width:100%}.sets .feats{display:block}.sets .feats>*{grid-column:auto}
+.hgrp.hgrp{padding-top:14px}
+@media(min-width:900px){.feats .fb{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}.feats .fb>:not(.feat){grid-column:1/-1}}
+@media(pointer:coarse){.sheet .line .link,.sr-n .link{min-height:44px}.when .tag{pointer-events:none}}
+@media screen and (max-width:1000px){.home{grid-template-columns:minmax(0,1fr) 260px;gap:28px}.top{padding-inline:20px;gap:10px}nav button,nav button[aria-current=page]{padding-inline:10px}.find{width:130px}}
+@media screen and (min-width:701px) and (max-width:860px){.home{display:block}.top strong{display:none}}
+@media screen and (max-width:700px){
+main,[data-view=home] main{padding:14px 16px calc(96px + env(safe-area-inset-bottom));max-width:none}.has-bar main{padding-bottom:calc(168px + env(safe-area-inset-bottom))}
+.top{height:56px;padding:0 8px 0 16px;gap:2px}.top>.main{display:none}.find{width:44px;margin:0}#cloud{padding:0}#cloud.bad span{display:none}#cloud i{left:auto;top:auto;right:7px;bottom:9px}
+nav{height:calc(64px + env(safe-area-inset-bottom))}nav button,nav button[aria-current=page]{padding:0;font-size:12px}nav .morebtn{gap:2px}.morebtn .ic{display:block}.morebtn .chev{display:none}
+.more::before{content:"";position:fixed;inset:0;z-index:7;background:#16181d73}.more #more{top:auto;left:auto;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));box-shadow:0 12px 40px #0005;border-radius:18px;z-index:8}#more button{min-height:50px;font-size:17px}
+.adding #qa{inset:0;transform:none;width:auto;max-height:none;border-radius:0;padding:10px 16px calc(20px + env(safe-area-inset-bottom))}.qx{float:none;width:44px;height:44px;margin:0 0 6px -10px}#qf>.qpaste{margin-left:0}
+.home{display:block}.home h1{font-size:28px;margin-bottom:14px}[data-view=home] .testbar{margin:-14px -16px 14px}.ti{padding:12px 16px;gap:12px}.gh{padding:14px 16px 0}.mates .ti{padding-inline:0}.allset{padding-inline:0}.when{max-width:50%}
+.fold>summary{padding:12px 16px}.fb{padding:2px 16px 16px}.flush .fb{padding:0 0 6px}.sheet{padding:8px 16px 4px}.sr,.sr.dirty{margin:0 -16px}.sr-x{padding:12px 16px}.sr-e{padding:0 16px 16px}.sr-p output{display:block}
+.phead>.row button{padding-inline:4px}.line:not(.rt)>.link{grid-column:auto}.line .row{flex-wrap:nowrap}.jump{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 10px;padding:4px 16px}.year{grid-template-columns:minmax(0,1fr);gap:18px}.mc.small{display:none}.hl{font-size:16px}
+.head:not(:has(button,select,.sub)){display:none}}
+.sets.sets .fold,.sets.sets>.fold{padding:0}details.fold.mrep{padding:0}.fold.fold>summary .sub{margin-left:auto}.fold.fold>summary b{flex:none}.fold.fold>summary:not(:has(.sub))::after{margin-left:auto}.chip .tag{font-size:inherit}.ponly{display:none}@media(max-width:640px){.ponly{display:block}.stack.msum.msum td.xc{display:none}}
+@media print{.fold{box-shadow:none;border:0;margin:0}.fold>summary::after{display:none}.fold>summary,.fb{padding-inline:0}.send{display:none}main,[data-view] main{max-width:none}}
+
+/* ===== 4.0 外觀：清單排法，白底、深藍字、藍色主色，插圖只放在頁首和空白畫面 ===== */
+:root{--ink:#14263a;--ink2:#506378;--line:#dde5ec;--plane:#eef4f9;--ground:#fff;--blue:#1553b7;--blue-d:#114596;--blue-soft:#eaf3fa;--navy:#17324d;--red:#b3261e;--red-bg:#fde8e5;--amber:#7f4a00;--amber-bg:#fff0cf;--green:#14663a;--s1:#1553b7;--s2:#7fb0e0;--late:#e4572e;--r:12px;--sh:none}
+body{background:#fff}button{border-color:#c5d1dc;border-radius:8px;background:#fff}button:hover{background:var(--blue-soft)}button.main:hover{background:var(--blue-d)}button.sm{border-radius:8px;min-height:36px;font-size:15px}input,select,textarea{border-color:#b9c7d3;border-radius:8px}
+:focus-visible{outline-color:#5b93e6}h1,h2,b{color:inherit}a{color:var(--blue)}
+main,[data-view=home] main,[data-view=assign] main{max-width:1160px;padding:0 32px 100px}[data-view=week] main{max-width:1320px}
+#sync:not(:empty),#alerts:not(:empty){padding-top:14px}#sync .note:last-child,#alerts .note:last-child{margin-bottom:14px}.testbar{margin:0 0 12px}
+/* 頂列 */
+.top{border-bottom:1px solid var(--line);box-shadow:none;padding:0 32px}.top strong{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:19px}.top strong::before{content:"";width:30px;height:30px;border-radius:8px;flex:none;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.6'%3E%3Cpath d='M15 10h8M15 20h8' stroke='%23fff'/%3E%3Cpath d='M7 10l1.700 1.700L12 8' stroke='%23fff'/%3E%3Cpath d='M7 20l1.700 1.700L12 18' stroke='%23ff8a65'/%3E%3C/svg%3E")}
+nav{align-items:center;gap:4px}nav button,nav button[aria-current=page]{min-height:40px;border-radius:8px;padding-inline:16px}nav button:hover{background:var(--blue-soft)}nav button[aria-current=page]{background:var(--blue);color:#fff;box-shadow:none;font-weight:700}
+.find input,.find input:focus{background-color:#fff;border:1px solid #c5d1dc}
+/* 總覽的橫幅 */
+.hi{position:relative;height:232px;background:linear-gradient(#a9d7f2,#e6f5fc);box-shadow:0 0 0 100vmax #0000;margin:0 calc(50% - 50vw) 30px;overflow:hidden}.hi::after{content:"";position:absolute;inset:auto 0 0;height:10.4%;background:#cbdce8;z-index:0}.scene{position:absolute;z-index:1;bottom:0;right:max(0px,calc(50% - 700px));height:100%;aspect-ratio:4.8;overflow:visible}
+.hi-t{position:relative;z-index:2;max-width:1160px;margin:auto;padding:38px 32px 0;display:grid;justify-items:start}.hi h1{font-size:40px}.hi p{font-size:17px;margin:4px 0 18px;color:#274059}.hi .main{padding:10px 24px;font-weight:700}
+/* 其他頁的頁首：左邊頁名，右邊插圖 */
+.head{position:relative;align-items:center;flex-wrap:nowrap;background:var(--blue-soft);box-shadow:0 0 0 100vmax var(--blue-soft);clip-path:inset(0 -100vmax);min-height:132px;margin:0 0 22px;padding:0}.head h1{font-size:34px}.head .sub{font-size:16px;margin-top:4px}.head .art{height:120px;width:192px;flex:none;align-self:flex-end;margin:12px 24px 0 0}
+.tools{margin:0 0 20px}.tools:has(+.tools){margin-bottom:10px}
+/* 清單 */
+.home{display:block;max-width:none}.jobs{margin-bottom:30px}.jobs h2,.mates h2{font-size:18px}.jobs>h2{padding-bottom:9px;border-bottom:2px solid var(--navy)}
+.jr{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(0,1fr) 150px minmax(0,1.5fr) 84px;gap:20px;align-items:center;min-height:62px;padding:7px 0;border-bottom:1px solid var(--line)}
+.jr .ti{display:block;min-height:44px;padding:0;background:none;border-radius:6px}.jr .ti:hover{background:none}.jr .ti:hover b{text-decoration:underline;text-underline-offset:3px}.jr .ti b{display:block;font-weight:700;font-size:17px;line-height:1.4}.jr .ti .sub{font-size:15px}.jr .tag{max-width:none!important;overflow:visible;white-space:normal}
+.jw{color:var(--ink2)}.jd{white-space:nowrap}.late-day{color:var(--red);background:var(--red-bg);border-radius:6px;padding:4px 9px;margin-left:-9px}.now-day{color:var(--amber);background:var(--amber-bg);border-radius:6px;padding:4px 9px;margin-left:-9px}
+.jp{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums}.pbar{flex:1;max-width:190px;height:8px;border-radius:4px;background:#dce6ef;overflow:hidden}.pbar i{display:block;height:100%;border-radius:4px;background:var(--blue)}.ja{justify-self:end}.ja button{min-width:76px;padding-inline:8px}.late{margin:0!important}
+.seeall{margin-top:12px;min-height:44px}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:10px}.mate{display:flex;gap:14px;align-items:center;text-align:left;border:0;background:var(--blue-soft);border-radius:12px;padding:12px 16px;white-space:normal}.mate:hover{background:#dcebf7}.mate b,.mate .sub{display:block}.mates{margin-top:0}
+.mag,.mag.none{background:#fff;color:var(--navy);font-weight:700}.mag.big{background:var(--navy);color:#fff;width:42px;height:42px;font-size:18px}.plink .mag{background:var(--navy);color:#fff}
+.blank{display:flex;align-items:center;gap:22px;padding:8px 0 22px}.blank .art{width:200px;flex:none}.blank h2{font-size:20px}.pool .blank{display:block}.pool .blank .art{width:150px}
+/* 更新進度：一件一行 */
+.sheet,#view section.sheet:not(:has(>header)):not(.issue){padding:0;border-radius:0;margin-bottom:30px;background:none}.sheet>header{padding:0 0 9px;border-bottom:2px solid var(--navy)}.sheet>header .plink{font-size:18px;font-weight:700;color:var(--ink)}
+.sr,.sr.dirty{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(330px,1.15fr) minmax(0,1.1fr) 40px;gap:10px 20px;align-items:center;margin:0;padding:11px 0;border-top:0;border-bottom:1px solid var(--line);background:none}.sr.dirty{background:linear-gradient(90deg,var(--blue-soft),var(--blue-soft));box-shadow:0 0 0 0 #fff;border-radius:0}
+.sr-t .t{display:block;font-size:17px;font-weight:700;color:var(--ink);text-decoration:none;min-height:0;padding:0}.sr-t .t:hover{text-decoration:underline}.sr-t .m{display:block;font-size:15px}.sr .pct{font-size:15px;color:var(--ink2)}.sr .pct::before{content:"，"}
+.steps5{gap:0}.steps5 button{border-radius:0;margin-left:-1px;min-height:44px;font-size:15px;font-variant-numeric:tabular-nums}.steps5 button:first-child{border-radius:8px 0 0 8px;margin-left:0}.steps5 button:last-child{border-radius:0 8px 8px 0}.steps5 [aria-pressed=true],.steps5 [aria-pressed=true]:hover{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700;position:relative}
+.nt{min-height:44px}.sr-x,.sr-x:hover{display:grid;place-items:center;width:40px;min-height:44px;padding:0;border:0;background:none}.sr-x .chev{margin:-4px 0 0}.sr-e{grid-column:1/-1;background:var(--plane);border-radius:10px;padding:14px 16px}.sr.open .sr-x .chev{margin-top:4px}.sr-p{grid-template-columns:minmax(0,1fr) 52px}
+#savebar{border-top:1px solid var(--line)}
+/* 收合、卡片：用細線，不用陰影 */
+.fold{border:1px solid var(--line);border-radius:10px;margin-bottom:12px}.home .fold{margin-bottom:28px}.fold.fold>summary{display:flex;width:100%}.sets .fold>summary{min-height:58px}.sets .fold>summary .sub{margin:0 0 0 auto!important}.load .s1{background:var(--navy)}.load .s2{background:#5b93d6}.note{background:var(--plane)}.seat,.rep,.meet>div:has(>section),.mrep:not(.fold),.pinfo,.year,.clash,.scroll:has(.cal){border:1px solid var(--line);border-radius:12px}.issue.issue{border:1px solid var(--line);border-radius:12px;padding:14px 18px}.year{border:0;background:var(--blue-soft)}.hp{border-color:var(--line)}
+.rep .fold{border-radius:10px}.line .link:not(.t){min-height:40px}.jump button[aria-pressed=true],.seg [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+/* 視窗、第一次打開 */
+dialog h2{font-size:22px}#gate .art{display:block;width:240px;margin:0 0 6px -14px}.start .art{width:260px;margin:0 0 8px -14px}.start{padding-top:26px}
+.way:hover{border-color:var(--blue)}
+@media screen and (max-width:1000px){.jr{grid-template-columns:minmax(0,2fr) 92px 138px minmax(0,1fr) 78px;gap:14px}.sr,.sr.dirty{grid-template-columns:minmax(0,1fr) minmax(320px,1fr) 40px}.sr>.vo,.sr>.nt{grid-column:1/3;grid-row:2}.sr-x{grid-column:3;grid-row:1}.hi-t{padding-top:34px}}
+@media screen and (min-width:701px) and (max-width:900px){.top strong{font-size:0;gap:0}}
+@media screen and (max-width:700px){
+main,[data-view=home] main,[data-view=assign] main{padding:0 16px calc(96px + env(safe-area-inset-bottom));max-width:none}.has-bar main{padding-bottom:calc(168px + env(safe-area-inset-bottom))}
+.top{padding:0 8px 0 16px}.find input,.find input:focus{border:0;background-color:transparent}nav{gap:0;border-top:1px solid var(--line)}nav button,nav button[aria-current=page],nav button:hover{background:none;border-radius:0;padding:0;color:var(--ink2);min-height:0}nav button[aria-current=page]{color:var(--blue)}.plus,.plus:hover{background:var(--blue)!important;color:#fff!important}
+[data-view=home] .testbar{margin:0 0 10px;padding:0}
+.hi{height:auto;margin:0 -16px 20px}.hi-t{padding:18px 16px 118px}.hi h1{font-size:29px}.hi p{margin:2px 0 0;font-size:16px}.hi .main{display:none}.scene{inset:auto 0 0;width:100%;height:128px;aspect-ratio:auto;overflow:hidden}.hi::after{height:13px}
+.head{min-height:92px;margin-bottom:16px}.head h1{font-size:26px}.head .sub{font-size:15px}.head .art{height:84px;width:126px;margin:8px -6px 0 0}.head:not(:has(button,select,.sub)){display:flex}.tools{margin-bottom:16px}
+.jr{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 0}.jr .ti{grid-column:1;min-height:0}.jr .ti b{font-size:17px}.jp{justify-self:end;grid-column:2;grid-row:1;align-self:start;font-weight:700;line-height:1.4}.pbar{display:none}.jw{grid-column:1;grid-row:2;display:inline}.jd{grid-column:1;grid-row:2}.jr{--w:auto}.jw,.jd{align-self:center}.jd{margin-left:4.6em}.late-day,.now-day{margin-left:0;padding:2px 8px}.ja{grid-column:2;grid-row:2}.ja button{min-height:44px}
+.jobs{margin-bottom:26px}.mg{grid-template-columns:minmax(0,1fr);gap:8px}
+.sr,.sr.dirty{grid-template-columns:minmax(0,1fr) 40px;gap:8px 6px;padding:12px 0}.sr .steps5{grid-column:1/-1}.sr>.vo,.sr>.nt{display:none;grid-column:1/-1;grid-row:auto}.sr.dirty>.vo,.sr.open>.vo,.sr.dirty>.nt,.sr.open>.nt{display:block}.sr-x{grid-column:2;grid-row:1}.sr-e{padding:12px 14px}.steps5 button{padding:0}
+.blank{gap:12px}.blank .art{width:130px}#gate .art{width:200px}}
+@media print{.scene,.art{display:none}.hi,.head{background:none;height:auto;min-height:0;box-shadow:none}}
+@media(pointer:coarse){button.sm,.ja button{min-height:44px}}
+.head .ht h1{display:block}
+.scene{overflow:visible}.pick .tag{font-size:13px}
+@media screen and (min-width:721px) and (max-width:1000px){.scene{inset:auto 0 0 auto;height:172px;width:826px}.hi h1{font-size:35px}}
+@media screen and (max-width:720px){body:not([data-view=home]) .head h1{display:block}.testbar{background:none}.head{padding:10px 0}.head .sub{font-size:14px;text-wrap:balance}}
 </style>
 </head>
 <body>
-<header class="top"><strong id="ttl">工作追蹤</strong><nav id="nav" aria-label="主選單"></nav><div class="find"><input id="q" type="search" placeholder="搜尋人或工作" aria-label="搜尋人、工作或紀錄" autocomplete="off"><div id="hits" hidden></div></div><button id="cloud" data-a="cloudInfo"></button><button class="ihelp" data-a="help" aria-label="使用說明" title="使用說明">?</button><button class="ireport" data-a="issue">回報問題</button><button class="main" data-a="addTask">新增工作</button></header>
+<header class="top"><strong id="ttl">工作追蹤</strong><nav id="nav" aria-label="主選單"></nav><div class="find"><input id="q" type="search" placeholder="搜尋人或工作" aria-label="搜尋人、工作或紀錄" autocomplete="off"><div id="hits" hidden></div></div><button id="cloud" data-a="cloudInfo"></button><button class="main" data-a="addTask">新增工作</button></header>
 <div id="gate" hidden></div>
 <main><div id="sync" class="noprint" role="status"></div><section id="qa" class="noprint" aria-label="新增工作"></section><div id="alerts" class="noprint"></div><div id="view"></div></main>
 <div id="more" role="menu"></div>
@@ -1135,7 +1229,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
 </script>
 <script>(() => {
   /* 網站版：每個 Google 帳號在這台裝置上各有一份副本，互不混用。正式上線時把 TEST 改成 false */
-  const VERSION = '3.2.2', VERSION_DATE = '2026-12-29';
+  const VERSION = '4.0', VERSION_DATE = '2026-12-29';
   const TEST = true, CLIENT_ID = window.CLIENT_ID || '';
   let WHO = null; try { WHO = JSON.parse(localStorage.getItem('wtw-who')); } catch (e) { /* 尚未登入 */ }
   if (window.PREVIEW) WHO = { id: 'preview-' + window.PREVIEW, email: 'demo@example.com' };   // 試看版：不連雲端，只有假資料
@@ -1263,7 +1357,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
   /* 還沒有官方假日表的年度要講清楚 */
   const noDays = to => (on('holiday') && !Core.HOLIDAYS[to.slice(0, 4)] ? `${to.slice(0, 4)} 年的國定假日還沒有放進來，那一年先只扣週六、週日。可以到「設定」自己加。` : '');
   const active = () => S.people.filter(p => p.active);
-  const md = d => (d ? `${d.slice(0, 4) === today.slice(0, 4) ? '' : d.slice(0, 4) + '/'}${+d.slice(5, 7)}/${+d.slice(8, 10)}（${Core.WEEK[Core.dow(d)]}）` : '未定');
+  const md = d => (d ? `${d.slice(0, 4) === today.slice(0, 4) || Math.abs(Core.diff(today, d)) < 120 ? '' : d.slice(0, 4) + '/'}${+d.slice(5, 7)}/${+d.slice(8, 10)}（${Core.WEEK[Core.dow(d)]}）` : '未定');
   const opt = (v, l, cur) => `<option value="${esc(v)}"${String(v) === String(cur) ? ' selected' : ''}>${esc(l)}</option>`;
   const field = (label, html, wide) => `<label${wide ? ' class="w"' : ''}><span>${label.replace(/ \*/, ' <b class="star">*</b>')}</span>${html}</label>`;
   function dueTag(t) {
@@ -1460,6 +1554,43 @@ if (typeof module !== 'undefined') module.exports = Merge;
   }
 
 
+  /* ---------- 插圖：全部用程式畫，不用下載，沒有網路也看得到 ---------- */
+  const C = { w: '#fff', s: '#DCE6EF', t: '#C3D1DE', b: '#1553B7', d: '#24435F', k: '#17273A', o: '#E4572E', g: '#B7C8D7', l: '#B9D4EC', y: '#F6C453', n: '#2FA57C', skin: '#F0C3A0', skin2: '#DFA982' };
+  const rect = (x, y, w, h, f, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${r ? ` rx="${r}"` : ''}/>`, circ = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`, shape = (d, f) => `<path d="${d}" fill="${f}"/>`;
+  const line2 = (d, c, w = 5) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const shade = (x, w) => `<ellipse cx="${x}" cy="137" rx="${w}" ry="6" fill="#0c1f33" opacity=".13"/>`, okay = (x, y, r = 17) => circ(x, y, r, C.o) + line2(`M${x - r * .42} ${y + r * .02}l${r * .3} ${r * .32} ${r * .55} ${-r * .62}`, '#fff', r * .24);
+  /* 一張紙：右邊一條暗面當厚度 */
+  const sheetOf = (x, y, w, h) => rect(x, y, w, h, C.t, 8) + rect(x, y, w - 9, h, C.w, 8);
+  const barOf = (x, y, w, p, c = C.b) => rect(x, y, w, 8, C.s, 4) + rect(x, y, w * p, 8, c, 4);
+  /* 站著的人，腳底在 y。shirt 上衣、hair 頭髮，arm 是手的線 */
+  const man = (x, y, shirt, dark, hair, arm, bun) => `<g transform="translate(${x} ${y})">${rect(-13, -46, 11, 44, C.k)}${rect(2, -46, 11, 44, '#0f1c2b')}${rect(-17, -6, 16, 6, C.d, 3)}${rect(1, -6, 16, 6, C.d, 3)}
+    ${shape('M-19-88q0-14 14-14h10q14 0 14 14v46h-38z', shirt)}${shape('M7-102q12 1 12 14v46h-11z', dark)}${rect(-5, -110, 10, 12, C.skin2)}${shape('M-6-102l6 9 6-9z', '#fff')}${bun ? circ(12, -132, 7, hair) : ''}${circ(0, -120, 14, C.skin)}${shape('M-15-119q-2-18 15-18t15 18q-4-9-12-10-10 1-18 10z', hair)}${line2(arm, shirt, 9)}</g>`;
+  const ART = {
+    update: shade(120, 88) + rect(62, 14, 100, 122, C.d, 10) + rect(62, 14, 90, 122, '#2F587C', 10) + sheetOf(72, 26, 80, 100) + rect(92, 8, 40, 16, C.o, 6) + [[46, .9], [68, .6], [90, .3]].map(([y, p]) => circ(86, y + 4, 5, p > .8 ? C.n : C.l) + barOf(98, y, 40, p)).join('') + rect(82, 110, 40, 5, C.s, 2) + `<g transform="rotate(28 188 90)">${rect(180, 44, 16, 66, C.y)}${rect(190, 44, 6, 66, '#D9A53A')}${rect(180, 34, 16, 12, C.o, 4)}${shape('M180 110h16l-8 20z', '#F3DDC3')}${shape('M185 122h6l-3 8z', C.k)}</g>`,
+    week: shade(120, 92) + rect(44, 26, 142, 110, C.t, 10) + rect(44, 26, 132, 110, C.w, 10) + shape('M54 26h112q10 0 10 10v18H44V36q0-10 10-10z', C.b) + [70, 110, 150].map(x => rect(x - 4, 16, 8, 20, C.k, 4)).join('') + [0, 1, 2, 3, 4].map(i => rect(55 + i * 23, 64, 16, 5, C.g, 2)).join('') + rect(55, 78, 62, 10, C.l, 5) + rect(78, 94, 85, 10, '#7FB0E0', 5) + rect(55, 110, 39, 10, C.n, 5) + rect(101, 110, 62, 10, C.o, 5) + okay(188, 118, 18),
+    assign: shade(120, 104) + `<g transform="translate(0 12)">${[[48, C.b, '#0F3F8E', '#3A2A22'], [192, C.n, '#22805F', '#1d2633']].map(([x, a, b, h]) => shape(`M${x - 30} 124q0-38 30-38t30 38z`, a) + shape(`M${x + 6} 86q24 6 24 38h-14z`, b) + rect(x - 6, 74, 12, 16, C.skin2) + circ(x, 62, 19, C.skin) + shape(`M${x - 20} 63q-3-24 20-24t20 24q-5-12-16-13-14 1-24 13z`, h)).join('')}</g>` + sheetOf(92, 18, 58, 70) + rect(102, 30, 24, 7, C.b, 3) + rect(102, 44, 34, 5, C.g, 2) + rect(102, 55, 34, 5, C.g, 2) + rect(102, 66, 22, 5, C.g, 2) + line2('M96 108H84m6-7-7 7 7 7M144 108h12m-6-7 7 7-7 7', C.o, 5),
+    meet: shade(122, 90) + sheetOf(34, 46, 78, 90) + rect(46, 60, 34, 8, C.b, 4) + [78, 92, 106, 118].map((y, i) => rect(46, y, [46, 40, 46, 26][i], 5, C.g, 2)).join('') + shape('M104 14h92q12 0 12 12v38q0 12-12 12h-62l-20 18V76h-10q-12 0-12-12V26q0-12 12-12z', C.b) + [128, 150, 172].map(x => circ(x, 45, 6, '#fff')).join('') + shape('M150 88h50q10 0 10 10v20q0 10-10 10h-6v12l-14-12h-30q-10 0-10-10V98q0-10 10-10z', C.l) + line2('M152 104h46M152 114h28', '#6E9CC9', 5),
+    routines: shade(118, 82) + line2('M68 128l-10 9M130 128l10 9', C.k, 9) + circ(62, 38, 15, C.o) + circ(136, 38, 15, C.o) + circ(99, 82, 53, C.d) + circ(99, 82, 43, C.w) + [0, 90, 180, 270].map(a => `<rect x="97" y="44" width="4" height="9" rx="2" fill="${C.g}" transform="rotate(${a} 99 82)"/>`).join('') + line2('M99 82V58M99 82l18 10', C.b, 6) + circ(99, 82, 5, C.k) + sheetOf(158, 60, 58, 76) + [74, 92, 110].map((y, i) => rect(168, y, 10, 10, i < 2 ? C.n : C.s, 3) + (i < 2 ? line2(`M170 ${y + 5}l2 3 4-5`, '#fff', 2) : '') + rect(183, y + 2, 20, 5, C.g, 2)).join(''),
+    report: shade(120, 92) + sheetOf(44, 16, 112, 120) + rect(58, 30, 44, 9, C.b, 4) + rect(58, 46, 70, 5, C.s, 2) + [[60, 30], [78, 46], [96, 38], [114, 60]].map(([x, h], i) => rect(x, 122 - h, 12, h, i === 3 ? C.o : i % 2 ? C.b : '#7FB0E0', 3)).join('') + circ(182, 98, 38, C.t) + circ(178, 98, 38, C.l) + shape('M178 98V60a38 38 0 0 1 33 57z', C.b) + shape('M178 98l33 19a38 38 0 0 1-20 17z', C.n),
+    settings: shade(120, 90) + rect(40, 22, 160, 114, C.t, 12) + rect(40, 22, 148, 114, C.w, 12) + [[44, 1], [74, 0], [104, 1]].map(([y, a]) => rect(56, y + 3, 58, 7, C.g, 3) + rect(56, y + 15, 36, 5, C.s, 2) + rect(136, y, 38, 20, a ? C.b : C.g, 10) + circ(a ? 164 : 146, y + 10, 7, '#fff')).join('') + okay(196, 126, 15),
+    help: shade(120, 92) + shape('M120 46q-34-18-84-8v90q50-10 84 8z', C.w) + shape('M120 46q34-18 84-8v90q-50-10-84 8z', C.s) + shape('M36 128q50-10 84 8 34-18 84-8v7q-50-10-84 8-34-18-84-8z', C.b) + [58, 74, 90].map(y => line2(`M52 ${y}q28-4 52 5`, C.g, 5)).join('') + line2('M150 68q2-14 16-12t12 15q-2 8-11 11v8', C.b, 7) + circ(167, 105, 5, C.b) + shape('M186 32h16v40l-8-8-8 8z', C.o),
+    issues: shade(118, 92) + rect(34, 22, 150, 106, C.t, 10) + rect(34, 22, 140, 106, C.w, 10) + shape('M44 22h120q10 0 10 10v12H34V32q0-10 10-10z', C.d) + [46, 58, 70].map(x => circ(x, 33, 4, '#7FA3C2')).join('') + rect(48, 58, 50, 8, C.b, 4) + [74, 88, 102].map(y => rect(48, y, 60, 6, C.s, 3)).join('') + line2('M186 118l22 20', C.k, 12) + circ(164, 94, 34, C.d) + circ(164, 94, 26, '#DDF0FB') + line2('M164 80v16', C.o, 7) + circ(164, 108, 4, C.o),
+    person: shade(120, 62) + line2('M92 4l28 32 28-32', C.b, 9) + rect(66, 34, 108, 102, C.t, 12) + rect(66, 34, 98, 102, C.w, 12) + rect(102, 40, 28, 7, C.g, 3) + circ(115, 74, 15, C.skin) + shape('M99 74q-2-19 16-19t16 19q-5-9-13-10-10 1-19 10z', C.k) + shape('M91 110q0-20 24-20t24 20z', C.b) + rect(84, 117, 40, 6, C.g, 3) + okay(168, 122, 15),
+    done: shade(116, 78) + line2('M88 42q-8-10 0-20M112 38q-8-10 0-20M136 42q-8-10 0-20', C.l, 6) + line2('M156 74h12q16 0 16 17t-16 17h-14', C.t, 11) + shape('M62 56h100v50q0 30-30 30H92q-30 0-30-30z', C.w) + shape('M140 56h22v50q0 30-30 30 8-10 8-30z', C.s) + rect(62, 52, 100, 10, C.b, 5) + okay(108, 98, 21),
+    empty: shade(120, 90) + rect(84, 8, 60, 66, C.w, 6) + rect(96, 22, 34, 6, C.g, 3) + rect(96, 36, 26, 6, C.s, 3) + shape('M56 70h128v66H56z', '#D9A06B') + shape('M136 70h48v66h-48z', '#BF8450') + shape('M56 70l-22 18h70l24-18z', '#EDBE8E') + shape('M184 70l22 18h-62l-16-18z', '#EDBE8E') + rect(68, 108, 36, 18, C.w, 3) + rect(74, 114, 18, 4, C.b, 2) + `<g opacity=".95">${circ(176, 34, 15, C.o)}${line2('M176 27v14M169 34h14', '#fff', 4)}</g>`,
+    gate: shade(120, 100) + shape('M78 74q-26 0-26-23t24-24q8-23 34-21 22 2 28 20 26-2 28 22 1 26-26 26z', C.l) + rect(56, 56, 116, 80, C.k, 10) + rect(64, 64, 100, 64, C.w, 4) + [76, 92, 108].map((y, i) => circ(78, y + 4, 5, i ? C.l : C.n) + barOf(90, y, 60, [.9, .55, .3][i])).join('') + rect(166, 78, 38, 60, C.d, 8) + rect(171, 85, 28, 44, C.w, 3) + okay(185, 107, 10)
+  };
+  const art = (k, cls = 'art') => `<svg class="${cls}" viewBox="0 0 240 150" aria-hidden="true">${ART[k] || ART.update}</svg>`;
+  /* 總覽上面的場景。靠右下對齊，左邊留白放字 */
+  function scene() {
+    const town = (x, w, h) => rect(x, 226 - h, w, h, '#A9CCE4') + rect(x + w - 16, 226 - h, 16, h, '#97BEDA') + Array.from({ length: Math.floor((h - 14) / 24) }, (_, r) => Array.from({ length: Math.floor((w - 24) / 20) }, (_, c) => rect(x + 9 + c * 20, 238 - h + r * 24, 10, 13, '#D2E7F4')).join('')).join('');
+    const tree = (x, s) => rect(x - 3, 226 - 30 * s, 6, 30 * s, '#5B6B62') + `<ellipse cx="${x}" cy="${226 - 52 * s}" rx="${22 * s}" ry="${28 * s}" fill="#4E9C82"/>` + shape(`M${x} ${226 - 80 * s}a${22 * s} ${28 * s} 0 0 1 0 ${56 * s}q${10 * s}-${28 * s} 0-${56 * s}z`, '#37806A'), cloud = (x, y) => shape(`M${x} ${y}q2-14 17-14 5-17 24-15 17 1 21 15 18 0 18 14z`, '#ffffffd9');
+    return `<svg class="scene" viewBox="0 0 1200 250" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${circ(1120, 46, 27, '#FFF3C9')}${cloud(560, 62)}${cloud(960, 40)}${shape('M-3000 224C-1500 214-900 206-300 212Q-120 214 0 200q170-34 380-8t420-20 400 10v50H-3000z', '#C2E0F0')}${town(470, 70, 104)}${town(552, 84, 146)}${town(1010, 72, 128)}${town(1096, 88, 92)}${rect(-3000, 224, 4200, 26, '#CBDCE8')}${rect(-3000, 224, 4200, 4, '#fff')}${tree(520, 1)}${tree(1160, 1.25)}
+      ${rect(712, 60, 8, 168, C.k)}${rect(930, 60, 8, 168, C.k)}${rect(690, 34, 270, 150, C.d, 8)}${rect(698, 42, 254, 134, C.w, 4)}${rect(714, 56, 84, 11, C.b, 5)}${[[80, .95, C.n], [104, .62, C.b], [128, .4, C.b], [152, .2, C.b]].map(([y, p, c], i) => (i ? rect(716, y - 2, 13, 13, C.s, 3) : rect(716, y - 2, 13, 13, C.n, 3) + line2(`M719 ${y + 5}l3 3 5-6`, '#fff', 2.5)) + rect(738, y + 1, [66, 80, 58, 72][i], 7, C.g, 3) + barOf(834, y, 100, p, c)).join('')}${okay(950, 44, 19)}
+      ${rect(1000, 188, 62, 40, '#D9A06B')}${rect(1044, 188, 18, 40, '#BF8450')}${rect(1022, 188, 10, 14, '#EDBE8E')}${rect(1010, 156, 44, 32, '#E3B07D')}${rect(1042, 156, 12, 32, '#C98F5B')}
+      ${man(652, 234, C.b, '#0F3F8E', '#2A2320', 'M14-90l20 4 22-20')}${man(596, 236, C.w, C.s, '#3A2A22', 'M-14-88l4 24 22 2', 1)}${rect(598, 160, 26, 32, C.d, 3)}${rect(601, 163, 20, 26, '#EAF3FA', 2)}</svg>`;
+  }
+
   /* ---------- 更新草稿：改了還沒存的進度，關掉網頁也會留著 ---------- */
   let drafts = {};
   function keepDrafts() { try { localStorage.setItem(DRAFT, JSON.stringify(drafts)); } catch (e) { /* 存不了就只留在畫面上 */ } }
@@ -1486,15 +1617,14 @@ if (typeof module !== 'undefined') module.exports = Merge;
   let undoDrafts = null;
 
   /* ---------- 共用元件 ---------- */
-  const COLORS = ['#2b50b8', '#0f766e', '#7a3fa0', '#a2416b', '#3d6b1f', '#5b5f97', '#8a5a2b', '#28707f'];
-  const color = id => COLORS[Math.max(0, S.people.findIndex(p => p.id === id)) % COLORS.length];
-  const mag = (id, big) => `<span class="mag${big ? ' big' : ''}" style="background:${color(id)}" aria-hidden="true">${esc([...pname(id)].pop())}</span>`;
-  /* 頭像外圈就是進度 */
-  const ring = t => `<span class="ring" style="--p:${t.progress}%;--c:${color(t.personId)}">${mag(t.personId)}</span>`;
+  /* 顏色只留給逾期、卡住這類要注意的事，名字和標籤都用灰階 */
+  const mag = (id, big) => `<span class="mag${big ? ' big' : ''}" aria-hidden="true">${esc([...pname(id)].pop())}</span>`;
+  /* 收起來的區塊。打開過的，換頁回來還是開著 */
+  const fold = (k, title, note, body, cls = '') => `<details class="fold ${cls}" data-f="${k}"${(ui.f || {})[k] ? ' open' : ''}><summary><b>${title}</b>${note ? `<span class="sub">${note}</span>` : ''}</summary><div class="fb">${body}</div></details>`;
   const ICON = { flag: 'M6 21V4h11l-2 4 2 4H6', home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', update: 'M4 7h9M4 12h6M4 17h5M13 17l2.5 2.5L21 13', week: 'M4 6h16v14H4zM4 10.5h16M8.5 3.5v4M15.5 3.5v4', assign: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.5 2.5-5.5 6-5.5s6 2 6 5.5M18 8v6M15 11h6', meet: 'M4 5h16v11h-8l-4 4v-4H4zM8 9h8M8 12h5', routines: 'M5 12a7 7 0 0 1 12-5l2 2M19 4v5h-5M19 12a7 7 0 0 1-12 5l-2-2M5 20v-5h5', report: 'M5 20V11M12 20V4M19 20v-6', settings: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5', help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.8h.01', more: 'M5 12h.01M12 12h.01M19 12h.01', plus: 'M12 5v14M5 12h14' };
   const icon = k => `<svg class="ic ic-${k}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
   const plink = id => `<button class="plink" data-a="person" data-id="${id}">${mag(id)}${esc(pname(id))}</button>`;
-  const head = (t, sub, btn = '') => `<div class="head"><div><h1>${t}</h1>${sub ? `<p class="sub">${sub}</p>` : ''}</div><div class="row noprint">${btn}</div></div>`;
+  const head = (t, sub, btn = '') => `<div class="head"><div class="ht"><h1>${t}</h1>${sub ? `<p class="sub">${sub}</p>` : ''}</div>${art(ui.view)}</div>${btn ? `<div class="tools row noprint">${btn}</div>` : ''}`;
   const windowEnd = () => Core.add(today, ui.weeks * 7 - 1);
   const LEVEL = { free: ['有餘裕，可以多接', 'green'], some: ['還有一點空檔', ''], full: ['已排滿', 'amber'], over: ['超出負荷', 'red'], away: ['這段期間不在', ''] };
   const freeText = c => (c.level === 'away' ? '不在' : 'count' in c ? `手上 ${c.count} 件` : c.free < 0 ? `超出 ${-c.free} 小時` : `空 ${c.free} 小時`);
@@ -1511,78 +1641,78 @@ if (typeof module !== 'undefined') module.exports = Merge;
   function lateRoutine(p) { const g = Core.digest({ ...V(), routines: V().routines.filter(r => r.personId === p.id), tasks: [] }, today); return [...g.routineToday, ...g.routineLate]; }
   const tickBox = x => `<label class="tick"><input type="checkbox" data-c="tick" data-id="${x.r.id}" data-d="${x.date}">${esc(x.r.title)}${x.date === today ? '' : `<span class="tag amber">${md(x.date)}</span>`}</label>`;
 
-  /* 直接在表上改進度的一列 */
+  /* 一件工作現在最該知道的一件事，只說一件 */
+  function why(t) {
+    const d = t.due ? Core.diff(today, t.due) : null, gap = Core.diff(Core.lastUpdate(t), today);
+    if (d < 0 && t.due) return `<span class="tag red">逾期 ${-d} 天</span>`;
+    if (d === 0) return '<span class="tag amber">今天到期</span>';
+    if (t.blocked) return `<span class="tag amber">卡住：${esc(t.blocked)}</span>`;
+    if (Core.dueOnLeave(V(), t)) return '<span class="tag amber">到期那天請假</span>';
+    return gap >= S.settings.staleDays ? `<span class="tag">${gap} 天沒更新</span>` : '';
+  }
+  /* 更新進度的一列：點現在做到哪裡、寫一句。其他的打開「⌄」才看得到 */
+  const STEPS = [0, 25, 50, 75, 100];
+  const stepBtns = (id, p, a) => `<div class="steps5" role="group" aria-label="做到哪裡">${STEPS.map(n => `<button type="button" data-a="${a}" data-id="${id}" data-n="${n}" aria-pressed="${n === +p}">${n === 100 ? '完成' : n + '%'}</button>`).join('')}</div>`;
   function sheetRow(t) {
     const d = drafts[t.id] || {}, p = 'p' in d ? d.p : t.progress, bOn = 'b' in d ? d.b !== null : !!t.blocked, bv = 'b' in d ? d.b || '' : t.blocked || '';
-    const last = t.logs.filter(l => l.progress != null).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0)).pop(), gap = Core.diff(Core.lastUpdate(t), today);
-    const shown = ui.openRow[t.id] || isDirty(t.id);
+    const last = t.logs.filter(l => l.progress != null).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0)).pop();
+    const shown = ui.openRow[t.id];
     return `<div class="sr${isDirty(t.id) ? ' dirty' : ''}${shown ? ' open' : ''}" data-row="${t.id}">
-      <div class="sr-t" data-a="openRow" data-id="${t.id}"><button class="link t" data-a="editTask" data-id="${t.id}">${esc(t.title)}</button> ${t.priority === '高' ? '<span class="tag red">高優先</span>' : ''}<div class="m">${t.due ? md(t.due) + ' ' : ''}${dueTag(t)}${t.due ? '' : ` <button class="sm" data-a="dueForm" data-id="${t.id}">定期限</button>`} ${lateBtn(t)} ${leaveTag(t)}</div><div class="m">${last ? `上次 ${md(last.date)}：${esc(last.note || last.progress + '%')}` : '還沒更新過'}${gap >= S.settings.staleDays ? `　<span class="tag amber">${gap} 天沒更新</span>` : ''}${t.hours || !on('hours') ? '' : '　<span class="tag">沒填時數</span>'}</div></div>
-      <button class="sr-x" data-a="openRow" data-id="${t.id}" aria-expanded="${!!shown}" aria-label="更新${esc(t.title)}"><b>${p}%</b><i class="chev"></i></button><div class="pb"><i style="width:${p}%"></i></div>
-      <div class="sr-p"><input type="range" min="0" max="100" step="5" value="${p}" data-d="p" data-id="${t.id}" aria-label="${esc(t.title)} 的進度"><output>${p}%</output><button class="sm" data-a="draftDone" data-id="${t.id}">完成</button></div>
-      <div class="sr-n"><input value="${esc(d.n || '')}" data-d="n" data-id="${t.id}" data-voice placeholder="做了什麼，例如 完成初稿" aria-label="${esc(t.title)} 做了什麼"><input value="${esc(bv)}" data-d="b" data-id="${t.id}" data-voice placeholder="在等什麼，例如 等廠商回覆報價" aria-label="${esc(t.title)} 卡住原因"${bOn ? '' : ' hidden'}>
-        <div class="row"><label class="tick"><input type="checkbox" data-d="bo" data-id="${t.id}"${bOn ? ' checked' : ''}>卡住</label><label class="tick"><input type="checkbox" data-d="same" data-id="${t.id}"${d.same ? ' checked' : ''}>確認過，沒變化</label><button class="link phonly" data-a="editFull" data-id="${t.id}">改期限或內容</button></div></div></div>`;
+      <div class="sr-t"><button class="link t" data-a="editTask" data-id="${t.id}">${esc(t.title)}</button><span class="m">${[why(t), t.due && t.due <= today ? '' : t.due ? `${md(t.due)}到期` : '沒定期限'].filter(Boolean).join('，')}<span class="pct"${STEPS.includes(p) ? ' hidden' : ''}>做到 ${p}%</span></span></div>
+      ${stepBtns(t.id, p, 'setRow')}
+      <input class="nt" value="${esc(d.n || '')}" data-d="n" data-id="${t.id}" data-voice placeholder="做了什麼，例如 完成初稿" aria-label="${esc(t.title)} 做了什麼">
+      <button class="sr-x" data-a="openRow" data-id="${t.id}" aria-expanded="${!!shown}" aria-label="${esc(t.title)}，更多選項"><i class="chev"></i></button>
+      <div class="sr-e"><p class="sub">${last ? `上次 ${md(last.date)}：${esc(last.note || last.progress + '%')}` : '還沒更新過'}${t.priority === '高' ? '　高優先' : ''}${t.hours || !on('hours') ? '' : '　沒填時數'}</p>
+      <div class="sr-p"><input type="range" min="0" max="100" step="5" value="${p}" data-d="p" data-id="${t.id}" aria-label="${esc(t.title)} 的進度"><output>${p}%</output></div>
+      <div class="sr-n"><input value="${esc(bv)}" data-d="b" data-id="${t.id}" data-voice placeholder="在等什麼，例如 等廠商回覆報價" aria-label="${esc(t.title)} 卡住原因"${bOn ? '' : ' hidden'}>
+        <div class="row"><label class="tick"><input type="checkbox" data-d="bo" data-id="${t.id}"${bOn ? ' checked' : ''}>卡住</label><label class="tick"><input type="checkbox" data-d="same" data-id="${t.id}"${d.same ? ' checked' : ''}>確認過，沒變化</label><button class="link" data-a="editTask" data-id="${t.id}">改期限或內容</button>${lateBtn(t)}</div></div></div></div>`;
   }
   const byDue = (a, b) => ((a.due || '9') < (b.due || '9') ? -1 : (a.due || '9') > (b.due || '9') ? 1 : 0);
   const openOf = id => S.tasks.filter(t => t.personId === id && Core.isOpen(t)).sort(byDue);
   const reviewKey = pid => `${pid}:${ui.year}`;
 
-  /* ---------- 首頁 ---------- */
-  function personCard(p) {
-    const ts = openOf(p.id), n = f => ts.filter(f).length, soonEnd = Core.add(today, S.settings.soonDays);
-    const over = n(t => t.due && t.due < today), nod = n(t => !t.due), now = n(t => t.due === today), stuck = n(t => t.blocked), soon = n(t => t.due > today && t.due <= soonEnd);
-    const c = capOf(p, windowEnd()), lv = leaveNow(p), rt = lateRoutine(p).length;
-    const parts = [over && ['red', `${over} 件逾期`], now && ['amber', `${now} 件今天到期`], stuck && ['amber', `${stuck} 件卡住`], soon && ['', `${soon} 件快到期`], nod && ['', `${nod} 件沒定期限`]].filter(Boolean);
-    const score = over * 1000 + now * 100 + stuck * 10 + soon + (c.level === 'over' ? 50 : 0);
-    const main = parts[0] || ['green', ts.length ? '都在進度上' : '手上沒有交辦工作'];
-    const key = t => (t.due && t.due < today ? 0 : t.due === today ? 1 : t.blocked ? 2 : 3);
-    return { score, html: `<article class="pc"><header>${mag(p.id, 1)}<div><h2><button data-a="person" data-id="${p.id}">${esc(p.name)}</button></h2><p class="sub">${esc(p.title)}${lv ? `${p.title ? '・' : ''}請假到 ${md(lv.to)}` : ''}</p></div></header>
-      <p class="say ${main[0]}">${main[1]}</p><i class="chev" aria-hidden="true"></i>${parts.length > 1 ? `<p class="also">${parts.slice(1).map(x => x[1]).join('、')}</p>` : ''}
-      <ul>${ts.slice().sort((a, b) => key(a) - key(b)).slice(0, 3).map(t => `<li><span class="ell">${esc(t.title)}</span><span class="pct">${t.progress}%</span>${t.due <= soonEnd ? dueTag(t) : t.blocked ? '<span class="tag amber">卡住</span>' : `<span class="tag">${md(t.due)}</span>`}</li>`).join('')}${ts.length > 3 ? `<li class="sub">還有 ${ts.length - 3} 件</li>` : ''}</ul>
-      <footer>${loadBar(c)}<div class="row between"><span>${on('hours') ? `未來 ${ui.weeks} 週` : ''}<b> ${freeText(c)}</b></span>${rt ? `<span class="sub">例行 ${rt} 項未勾</span>` : ''}</div>${missTag(c)}</footer></article>` };
+  /* ---------- 首頁：今天要先處理什麼 ---------- */
+  /* 每件工作只會出現在一組。先處理的分四組，其他要留意的收在下面 */
+  function todo() {
+    const g = Core.digest(V(), today), ids = new Set(active().map(p => p.id)), open = S.tasks.filter(t => Core.isOpen(t) && (!t.personId || ids.has(t.personId))).sort(byDue), used = new Set();
+    const take = xs => xs.filter(t => !used.has(t.id) && used.add(t.id)), loose = open.filter(t => !t.personId);
+    const over = take(open.filter(t => t.due && t.due < today)), now = take(open.filter(t => t.due === today)), stuck = take(open.filter(t => t.personId && t.blocked)), none = take(on('assign') ? g.pending : loose);
+    const soon = take(g.soon), leave = take(g.leaveDue), stale = take(g.stale), nodue = take(g.nodue);
+    return { g, over, now, stuck, none, soon, leave, stale, nodue, wait: take(loose).length, urgent: over.length + now.length + stuck.length + none.length };
   }
 
   const views = {
     home() {
-      if (empty()) return `<div class="start"><h1>把每個人手上的事<br>放到同一面板上</h1><p class="sub">照順序做一次，之後每天打開就會看到誰要先關心。</p>
+      if (empty()) return `<div class="start">${art('gate')}<h1>把每個人手上的事<br>放到同一面板上</h1><p class="sub">照順序做一次，之後每天打開就會看到誰要先關心。</p>
         <ol class="steps"><li><div><b>加入同仁</b><span class="sub">姓名${on('hours') ? '和每週可安排的時數' : ''}。你自己也有工作要記，就把自己也加進來</span></div><button class="main" data-a="addPerson">新增人員</button></li>
         <li class="x-routine"><div><b>上傳例行工作</b><span class="sub">Excel 或 CSV，新名字會自動加入</span></div><span class="row"><button data-a="template">下載範本</button><button data-a="upload">上傳檔案</button></span></li>
         </ol>
         <div class="row"><span class="sub">想先看看用起來的樣子？</span><button data-a="demo" data-v="two">示範：帶 2 人</button><button data-a="demo" data-v="five">示範：帶 5 人</button><button data-a="restore">帶進備份檔</button><button class="link" data-a="help">看使用說明</button></div></div>`;
-      const g = Core.digest(V(), today), act = active();
-      const first = [...new Set([...g.overdue, ...g.today, ...g.pending, ...g.blocked, ...g.leaveDue, ...g.soon, ...g.stale])], urgent = g.overdue.length + g.today.length + g.pending.length + g.blocked.length;
-      const rts = act.map(p => [p, lateRoutine(p)]).filter(x => x[1].length);
-      const cards = act.map(personCard).sort((a, b) => b.score - a.score);
-      const tag = t => (g.stale.includes(t) ? `<span class="tag">${Core.diff(Core.lastUpdate(t), today)} 天沒更新</span>` : g.blocked.includes(t) ? `<span class="tag amber">卡住</span>` : dueTag(t));
-      const lim = ui.all ? 999 : 6;
-      /* 橫幅上的數字可以點，下面的清單只留那一種 */
-      const none = S.tasks.filter(t => !t.personId), stats = [['over', '逾期', [...g.overdue, ...none.filter(t => t.due && t.due < today)]], ['now', '今天到期', [...g.today, ...none.filter(t => t.due === today)]], ['stuck', '卡住', S.tasks.filter(t => t.personId && Core.isOpen(t) && t.blocked)], ['none', '沒分配', none]];
-      const f = stats.find(x => x[0] === ui.pickf && x[2].length); if (!f) ui.pickf = '';
-      const show = f ? f[2] : first, rtN = rts.reduce((n, x) => n + x[1].length, 0);
-      const row = t => `<button class="ti" data-a="${!t.personId ? 'pickAssign' : g.leaveDue.includes(t) ? 'editTask' : 'progress'}" data-id="${t.id}">${t.personId ? ring(t) : '<span class="ring"><span class="mag none" aria-hidden="true">?</span></span>'}<span class="tx"><b>${esc(t.title)}</b><span class="sub">${t.personId ? `<span class="nw">${esc(pname(t.personId))}</span>・<span class="nw">${t.blocked ? esc(t.blocked) : `做到 ${t.progress}%`}</span>` : '點一下選人'}</span></span>${t.personId ? (leaveTag(t) ? '<span class="tag amber">撞到請假</span>' : tag(t)) : dueTag(t) || `<span class="tag">${md(t.due)}</span>`}</button>`, item = t => (isLate(t) ? `<div class="tr">${row(t)}${lateBtn(t)}</div>` : row(t));
-      /* 6 人以內：手機上人員排成一排，和待辦、例行放在同一頁，不用切頁 */
-      const small = act.length <= 6;
-      const chipOf = p => { const ts = openOf(p.id), n = f => ts.filter(f).length, o = n(t => t.due && t.due < today), w = n(t => t.due === today), b = n(t => t.blocked), c = capOf(p, windowEnd()), lv = leaveNow(p);
-        const s = lv ? ['', '請假中'] : o ? ['red', `逾期 ${o}`] : w ? ['amber', `今天 ${w}`] : b ? ['amber', `卡住 ${b}`] : c.level === 'over' ? ['red', '排太滿'] : ['green', ts.length ? '正常' : '沒工作'];
-        return `<button data-a="person" data-id="${p.id}">${mag(p.id, 1)}<span><b class="ell">${esc(p.name)}</b><span class="st ${s[0]}">${s[1]}</span></span></button>`; };
-      const tab = (k, l, n) => `<button data-a="tab" data-v="${k}" aria-pressed="${ui.tab === k}">${l}${n ? `<span class="c">${n}</span>` : ''}</button>`;
-      return `<section class="hero"><div><p>${+today.slice(5, 7)} 月 ${+today.slice(8)} 日　星期${Core.WEEK[Core.dow(today)]}${Core.holiday(today) ? `　${Core.holiday(today)}` : ''}</p><h1>${urgent ? `今天有 ${urgent} 件事<wbr>要先處理` : '今天沒有急件'}</h1></div>
-        <div class="stats">${stats.map(([k, l, xs]) => `<button data-a="pickf" data-v="${k}" aria-pressed="${ui.pickf === k}"${xs.length ? '' : ' disabled'}><b>${xs.length}</b>${l}</button>`).join('')}</div></section>
-        <div class="say1 noprint"><button data-a="addTask">要新增什麼工作？</button><button class="mic1 x-voice" data-a="addVoice" aria-label="用說的新增工作">${MIC}</button></div>
-        ${small ? `<section class="team noprint"><div class="row between bh"><h2>同仁</h2><button class="link" data-a="addPerson">新增人員</button></div><div class="tm" style="--k:${act.length > 5 ? 3 : Math.max(2, act.length)}">${act.map(chipOf).join('')}</div></section>` : ''}
-        <div class="tabs noprint"${small ? ' hidden' : ''}>${tab('todo', '先處理', first.length)}${tab('people', '每個人', act.length)}${on('routine') ? tab('routine', '例行', rtN) : ''}</div>` +
-        `<div class="board${small ? ' all' : ''}" data-tab="${ui.tab}"><section class="people" data-t="people"><div class="row between bh"><h2 class="dup">每個人的狀況</h2><span class="row"><button class="sm" data-a="addPerson">新增人員</button><button class="sm main pconly" data-a="go" data-v="update">開始更新進度</button></span></div><div class="cards">${cards.map(c => c.html).join('') || '<div class="note">還沒有同仁，先按「新增人員」。</div>'}</div></section>
-        <aside><section class="todo" data-t="todo"><div class="row between bh"><h2${f ? '' : ' class="dup"'}>${f ? `${f[1]} ${show.length} 件` : '先處理'}</h2>${f ? '<button class="link" data-a="pickf" data-v="">看全部</button>' : '<span class="sub">點一下就能更新</span>'}</div>${show.length ? `<div class="list">${show.slice(0, f ? 999 : lim).map(item).join('')}</div>` + (!f && first.length > 6 ? `<button class="link" data-a="toggleAll">${ui.all ? '收起' : `看全部 ${first.length} 件`}</button>` : '') : `<p class="note">沒有逾期、到期${on('leave') ? '、卡住或撞到請假' : '或卡住'}的工作。</p>`}</section>
-        ${g.nodue.length ? `<section class="todo" data-t="todo"><div class="bh"><h2>${g.nodue.length} 件還沒定期限</h2><p class="sub">沒有期限就不會有到期提醒。</p></div><div class="list">${g.nodue.map(t => `<button class="ti" data-a="dueForm" data-id="${t.id}">${ring(t)}<span class="tx"><b>${esc(t.title)}</b><span class="sub">${esc(pname(t.personId))}</span></span><span class="go">定期限</span></button>`).join('')}</div></section>` : ''}
-        <section class="todo x-routine" data-t="routine"><div class="row between bh"><h2 class="dup">今天的例行工作</h2>${g.routineToday.length ? '<button class="sm" data-a="tickToday">今天的全部勾選</button>' : ''}</div>${rts.length ? `<div class="list">${rts.map(([p, xs]) => `<div class="rg"><div class="row">${mag(p.id)}<b>${esc(p.name)}</b></div>${xs.map(tickBox).join('')}</div>`).join('')}</div>` : '<p class="note">今天沒有要勾選的例行工作。</p>'}</section></aside></div>`;
+      const w = todo(), act = active();
+      const hot = [...w.over, ...w.now, ...w.stuck, ...w.none], rest = S.tasks.filter(t => Core.isOpen(t) && !hot.includes(t) && (!t.personId || act.some(p => p.id === t.personId))).sort(byDue);
+      const due = t => { const d = t.due ? Core.diff(today, t.due) : null; return d === null ? '沒定期限' : d < 0 ? `<b class="late-day">逾期 ${-d} 天</b>` : d === 0 ? '<b class="now-day">今天到期</b>' : `${md(t.due)}到期`; };
+      /* 名稱下面只寫一個原因，最多一行 */
+      const hint = t => (t.blocked ? `<span class="tag amber">卡住：${esc(t.blocked)}</span>` : t.due && t.due >= today && Core.dueOnLeave(V(), t) ? '<span class="tag amber">到期那天請假</span>' : w.stale.includes(t) ? `${Core.diff(Core.lastUpdate(t), today)} 天沒更新` : t.priority === '高' ? '高優先' : '');
+      const away = t => !t.blocked && t.due && t.due >= today && Core.dueOnLeave(V(), t);
+      const item = t => { const a = !t.personId ? 'pickAssign' : 'progress', h = hint(t);
+        return `<div class="jr"><button class="ti" data-a="${a}" data-id="${t.id}"><b>${esc(t.title)}</b>${h ? `<span class="sub">${h}</span>` : ''}</button><span class="jw">${t.personId ? esc(pname(t.personId)) : '還沒分配'}</span><span class="jd">${due(t)}</span><span class="jp"><i class="pbar"><i style="width:${t.progress}%"></i></i>${t.progress}%</span><span class="ja">${!t.personId ? `<button class="sm" data-a="pickAssign" data-id="${t.id}">分配</button>` : isLate(t) ? lateBtn(t) : t.due && away(t) ? `<button class="sm" data-a="dueForm" data-id="${t.id}">改期限</button>` : t.due ? `<button class="sm" data-a="progress" data-id="${t.id}">更新</button>` : `<button class="sm" data-a="dueForm" data-id="${t.id}">定期限</button>`}</span></div>`; };
+      const lim = 12, rts = act.map(p => [p, lateRoutine(p)]).filter(x => x[1].length), rtN = rts.reduce((n, x) => n + x[1].length, 0);
+      const row = p => { const c = capOf(p, windowEnd()), lv = leaveNow(p); return `<button class="mate" data-a="person" data-id="${p.id}">${mag(p.id, 1)}<span><b>${esc(p.name)}</b><span class="sub">${lv ? `請假到 ${md(lv.to)}` : `手上 ${openOf(p.id).length} 件${on('hours') ? c.free < 0 ? `，<span class="tag red">${freeText(c)}</span>` : `，空 ${Math.round(c.free)} 小時` : ''}`}</span></span></button>`; };
+      return `<section class="hi">${scene()}<div class="hi-t"><h1>${w.urgent ? `今天先處理 ${w.urgent} 件` : '今天沒有急件'}</h1><p>${+today.slice(5, 7)} 月 ${+today.slice(8)} 日　星期${Core.WEEK[Core.dow(today)]}${Core.holiday(today) ? `　${Core.holiday(today)}` : ''}</p>${hot.length + rest.length ? '<button class="main noprint" data-a="go" data-v="update">更新進度</button>' : ''}</div></section>
+        <div class="home">${hot.length ? `<section class="jobs"><h2>要先處理</h2>${hot.map(item).join('')}</section>` : ''}
+        ${on('routine') && rtN ? fold('rt', '今天的例行工作', `還有 ${rtN} 項沒勾`, rts.map(([p, xs]) => `<div class="rg"><b>${esc(p.name)}</b>${xs.map(tickBox).join('')}</div>`).join('') + (w.g.routineToday.length ? '<button class="sm" data-a="tickToday">今天的全部勾選</button>' : '')) : ''}
+        ${rest.length ? `<section class="jobs"><h2>照進度</h2>${rest.slice(0, ui.all ? 999 : lim).map(item).join('')}${rest.length > lim ? `<button class="link seeall" data-a="toggleAll">${ui.all ? '收起' : `看全部 ${rest.length} 件`}</button>` : ''}</section>` : ''}
+        ${hot.length + rest.length ? '' : `<div class="blank">${art('done')}<div><h2>${S.tasks.some(t => t.completedAt) ? '工作都做完了' : '還沒有工作'}</h2><p class="sub">有新的工作，按「新增工作」記下來。</p></div></div>`}
+        <section class="mates"><div class="row between"><h2>同仁</h2><button class="link" data-a="addPerson">新增人員</button></div><div class="mg">${act.map(row).join('') || '<p class="sub">還沒有同仁，先按「新增人員」。</p>'}</div></section></div>`;
     },
 
     update() {
       const stale = t => Core.diff(Core.lastUpdate(t), today) >= S.settings.staleDays, F = { all: () => true, today: t => !t.logs.some(l => l.progress != null && l.date === today), stale };
-      const list = active().map(p => [p, openOf(p.id).filter(t => F[ui.only](t) || isDirty(t.id))]), shown = list.filter(x => x[1].length || (ui.only === 'all' && lateRoutine(x[0]).length));
-      return head('更新進度', PHONE.matches ? '點一件工作打開來改，最後一次存' : '一個一個往下改，寫一句話，最後一次存', `<details class="opts"${PHONE.matches && ui.only === 'all' && (!ui.date || ui.date === today) ? '' : ' open'}><summary>篩選、補登以前的日期</summary><div class="row"><label class="row ctl"><span>顯示</span><select data-c="only">${opt('all', '所有進行中', ui.only)}${opt('today', '今天還沒更新的', ui.only)}${opt('stale', `${S.settings.staleDays} 天以上沒更新的`, ui.only)}</select></label><label class="row ctl"><span>記在哪一天</span><input type="date" data-c="date" max="${today}" value="${ui.date || today}"></label></div></details>`) +
-        (shown.length ? `<div class="jump noprint"${shown.length < 3 ? ' hidden' : ''}>${shown.map(([p, ts]) => `<button data-a="jump" data-id="${p.id}">${mag(p.id)}${esc(p.name)}<span class="sub">${ts.length}</span></button>`).join('')}</div>` +
-        shown.map(([p, ts]) => { const r = ui.only === 'all' ? lateRoutine(p) : []; return `<section class="sheet" id="p-${p.id}"><header>${plink(p.id)}${r.length ? `<div class="row">${r.map(tickBox).join('')}</div>` : ''}</header>${ts.map(sheetRow).join('') || '<p class="sub pad">沒有進行中的交辦工作。</p>'}</section>`; }).join('') : `<div class="note">${ui.only === 'all' ? '目前沒有進行中的工作。' : '都更新過了。'}</div>`);
+      const list = active().map(p => [p, openOf(p.id).filter(t => F[ui.only](t) || isDirty(t.id))]), shown = list.filter(x => x[1].length);
+      const plain = ui.only === 'all' && (!ui.date || ui.date === today);
+      return head('更新進度', '點現在做到哪裡，最後一次存') +
+        (shown.length ? shown.map(([p, ts]) => `<section class="sheet" id="p-${p.id}"><header>${plink(p.id)}</header>${ts.map(sheetRow).join('')}</section>`).join('') : `<div class="blank">${art('done')}<div><h2>${ui.only === 'all' ? '目前沒有進行中的工作' : '都更新過了'}</h2></div></div>`) +
+        `<details class="opts" data-f="opts"${plain && !(ui.f || {}).opts ? '' : ' open'}><summary>篩選、補登以前的日期</summary><div class="row"><label class="row ctl"><span>顯示</span><select data-c="only">${opt('all', '所有進行中', ui.only)}${opt('today', '今天還沒更新的', ui.only)}${opt('stale', `${S.settings.staleDays} 天以上沒更新的`, ui.only)}</select></label><label class="row ctl"><span>記在哪一天</span><input type="date" data-c="date" max="${today}" value="${ui.date || today}"></label></div></details>`;
     },
 
     person() {
@@ -1590,11 +1720,12 @@ if (typeof module !== 'undefined') module.exports = Merge;
       const ts = openOf(p.id), c = capOf(p, windowEnd()), rs = S.routines.filter(r => r.personId === p.id && (!r.end || r.end >= today));
       const done = S.tasks.filter(t => t.personId === p.id && t.completedAt).sort((a, b) => (a.completedAt < b.completedAt ? 1 : -1)), ys = [...new Set(done.map(t => t.completedAt.slice(0, 4)))], y = ys.includes(ui.doneYear) ? ui.doneYear : ys[0];
       const lv = p.leaves.filter(l => l.to >= today).sort((a, b) => (a.from < b.from ? -1 : 1)), tick = lateRoutine(p);
-      return `<div class="phead"><div class="row">${mag(p.id, 1)}<div><h1>${esc(p.name)}</h1><p class="sub">${esc(p.title)}${p.active ? '' : '　已停用'}</p></div></div><div class="row">${p.active && viewOn('meet') ? `<button data-a="meet" data-id="${p.id}">${viewName('meet')}</button>` : ''}<button class="x-leave" data-a="leave" data-id="${p.id}">請假</button><button data-a="editPerson" data-id="${p.id}">編輯人員</button>${p.active ? `<button class="main" data-a="addTask" data-p="${p.id}">加工作給${esc(p.name)}</button>` : ''}</div></div>
-        <div class="pinfo"><div><h2>${on('hours') ? `未來 ${ui.weeks} 週` : ''}${freeText(c)}</h2>${loadBar(c)}<p class="sub x-hours">可用 ${c.cap}，${on('routine') ? `<i class="dot s1"></i>例行 ${c.routine}，` : ''}<i class="dot s2"></i>交辦 ${c.tasks} 小時</p>${missTag(c)}</div><div class="x-leave"><h2>接下來的請假</h2><p>${lv.length ? lv.slice(0, 4).map(l => `${md(l.from)}${l.to !== l.from ? `到 ${md(l.to)}` : ''} ${esc(l.type)}${l.hours ? ` ${l.hours} 小時` : ''}`).join('<br>') : '<span class="sub">沒有登記</span>'}</p></div></div>
-        <section class="sheet"><header><h2>進行中 ${ts.length} 件</h2></header>${ts.map(sheetRow).join('') || '<p class="sub pad">手上沒有交辦工作。</p>'}</section>
-        <section class="sheet x-routine"><header><h2>例行工作 ${rs.length} 項</h2>${p.active ? `<button class="sm" data-a="addRoutine" data-p="${p.id}">新增</button>` : ''}</header>${tick.length ? `<div class="pad row">${tick.map(tickBox).join('')}</div>` : ''}${rs.map(routineRow).join('') || '<p class="sub pad">沒有例行工作。</p>'}</section>
-        <section class="sheet"><header><h2>已完成 ${done.length} 件</h2>${ys.length > 1 ? `<select data-c="doneYear" style="width:auto" aria-label="完成年度">${ys.map(v => opt(v, v + ' 年', y)).join('')}</select>` : ''}</header>${done.filter(t => t.completedAt.startsWith(y)).map(t => `<div class="line"><button class="link t" data-a="editTask" data-id="${t.id}">${esc(t.title)}</button><span class="sub ell">${esc(lastNote(t))}</span><span class="row">${dueTag(t)}<button class="sm" data-a="reopen" data-id="${t.id}">改回進行中</button></span></div>`).join('') || '<p class="sub pad">還沒有完成的工作。</p>'}</section>`;
+      return `<div class="head"><div class="ht"><h1>${esc(p.name)}</h1><p class="sub">${[esc(p.title), p.active ? '' : '已停用', `手上 ${ts.length} 件`, on('hours') ? `未來 ${ui.weeks} 週${freeText(c)}` : '', lv.length ? `${md(lv[0].from)}${lv[0].to !== lv[0].from ? `到 ${md(lv[0].to)}` : ''}請假` : ''].filter(Boolean).join('・')}</p></div>${art('person')}</div><div class="tools row noprint">${p.active && viewOn('meet') ? `<button data-a="meet" data-id="${p.id}">${viewName('meet')}</button>` : ''}<button class="x-leave" data-a="leave" data-id="${p.id}">請假</button><button data-a="editPerson" data-id="${p.id}">編輯人員</button>${p.active ? `<button class="main" data-a="addTask" data-p="${p.id}">加工作給${esc(p.name)}</button>` : ''}</div>
+        <section class="sheet">${ts.map(sheetRow).join('') || '<p class="sub pad">手上沒有交辦工作。</p>'}</section>
+        ${fold('prt', '例行工作', `${rs.length} 項${tick.length ? `，${tick.length} 項還沒勾` : ''}`, `${tick.length ? `<div class="row">${tick.map(tickBox).join('')}</div>` : ''}${rs.map(routineRow).join('')}${p.active ? `<button class="sm" data-a="addRoutine" data-p="${p.id}">新增</button>` : ''}`, 'x-routine')}
+        ${on('hours') ? fold('pcap', '空檔', freeText(c), `${loadBar(c)}<p class="sub">可用 ${c.cap} 小時${on('routine') ? `，例行 ${c.routine}` : ''}，交辦 ${c.tasks}。</p>${missTag(c)}`) : ''}
+        ${lv.length ? fold('plv', '接下來的請假', `${lv.length} 筆`, `<p>${lv.map(l => `${md(l.from)}${l.to !== l.from ? `到 ${md(l.to)}` : ''} ${esc(l.type)}${l.hours ? ` ${l.hours} 小時` : ''}`).join('<br>')}</p>`, 'x-leave') : ''}
+        ${done.length ? fold('pdone', '已完成', `${done.length} 件`, `${ys.length > 1 ? `<select data-c="doneYear" style="width:auto" aria-label="完成年度">${ys.map(v => opt(v, v + ' 年', y)).join('')}</select>` : ''}${done.filter(t => t.completedAt.startsWith(y)).map(t => `<div class="line"><div><button class="link t" data-a="editTask" data-id="${t.id}">${esc(t.title)}</button><div class="m">${md(t.completedAt)}完成${lastNote(t) ? `，${esc(lastNote(t))}` : ''}</div></div><button class="link" data-a="reopen" data-id="${t.id}">改回進行中</button></div>`).join('')}`) : ''}`;
     },
 
     week() {
@@ -1613,39 +1744,38 @@ if (typeof module !== 'undefined') module.exports = Merge;
         const lab = `${esc(t.title)}${t.completedAt ? ' 完成' : ` ${t.progress}%`}${st === 'late' ? ' 逾期' : st === 'stuck' ? ' 卡住' : ''}${t.due || t.completedAt ? '' : ' 沒定期限'}`;
         return `<div class="lane"><button class="tb ${st}${s < from ? ' gl' : ''}${end > to ? ' gr' : ''}" style="left:${L}%;width:${w}%" data-a="editTask" data-id="${t.id}" title="${lab}，應完成 ${t.due || '未定'}"><i style="width:${t.progress}%"></i></button><span class="tl" style="${L > 60 ? `right:${100 - L - w}%` : `left:${L}%`}">${lab}</span></div>`;
       };
-      const cell = d => `<div data-a="tip" data-t="${md(d.date)}${Core.holiday(d.date) ? ' ' + Core.holiday(d.date) : ''}${d.leave >= 1 && d.work ? ' 請假' : on('hours') && d.work && d.date >= today ? ` 排了 ${d.load} 小時，可用 ${d.cap} 小時` : ''}" class="dc${d.work ? '' : ' off'}${d.leave >= 1 && d.work ? ' lv' : ''}${d.over ? ' over' : ''}${d.date === today ? ' now' : ''}" title="${md(d.date)}${Core.holiday(d.date) ? ' ' + Core.holiday(d.date) : ''}${on('hours') && d.work && d.date >= today ? ` 排了 ${d.load} 小時，可用 ${d.cap} 小時` : ''}">${d.leave >= 1 && d.work ? '假' : Core.holiday(d.date) && ui.span < 8 ? '休' : d.work && d.date >= today && d.load ? (ui.span > 4 ? (d.over ? '!' : '') : Math.round(d.load)) : ''}</div>`;
+      const cell = d => `<div data-a="tip" data-t="${md(d.date)}${Core.holiday(d.date) ? ' ' + Core.holiday(d.date) : ''}${d.leave >= 1 && d.work ? ' 請假' : on('hours') && d.work && d.date >= today ? ` 排了 ${d.load} 小時，可用 ${d.cap} 小時` : ''}" class="dc${d.work ? '' : ' off'}${d.leave >= 1 && d.work ? ' lv' : ''}${d.over ? ' over' : ''}${d.date === today ? ' now' : ''}" title="${md(d.date)}${Core.holiday(d.date) ? ' ' + Core.holiday(d.date) : ''}${on('hours') && d.work && d.date >= today ? ` 排了 ${d.load} 小時，可用 ${d.cap} 小時` : ''}">${d.leave >= 1 && d.work ? '假' : Core.holiday(d.date) && ui.span < 8 ? '休' : d.over ? '滿' : ''}</div>`;
       return head('週曆', `${md(from)}到 ${md(to)}`, `<div class="seg">${(PHONE.matches ? [1, 2, 4] : [1, 2, 4, 8]).map(v => `<button data-a="span" data-n="${v}" aria-pressed="${ui.span === v}">${v} 週</button>`).join('')}</div><div class="seg"><button data-a="shift" data-n="${-Math.ceil(ui.span / 2) * 7}" aria-label="往前"><i class="chev back"></i></button><button data-a="shift" data-n="0">本週</button><button data-a="shift" data-n="${Math.ceil(ui.span / 2) * 7}" aria-label="往後"><i class="chev"></i></button></div>`) +
-        (act.length ? `${warns.length ? `<details class="clash"${PHONE.matches ? '' : ' open'}><summary>${warns.length} 個地方撞期</summary><ul>${warns.slice(0, 8).map(w => `<li>${w}</li>`).join('')}${warns.length > 8 ? `<li>還有 ${warns.length - 8} 個，看下面標紅的日子</li>` : ''}</ul></details>` : '<div class="note">這段期間沒有撞期。</div>'}
+        (act.length ? `${warns.length ? `<details class="clash" data-f="clash"${(ui.f || {}).clash ? ' open' : ''}><summary>${warns.length} 個地方撞期</summary><ul>${warns.slice(0, 8).map(w => `<li>${w}</li>`).join('')}${warns.length > 8 ? `<li>還有 ${warns.length - 8} 個，看下面標紅的日子</li>` : ''}</ul></details>` : ''}
         <div class="scroll"><div class="cal${ui.span > 4 ? ' long' : ui.span === 1 ? ' one' : ''}" style="--n:${n}"><div class="cr"><div></div><div class="days">${days.map((d, i) => `<div class="dh${Core.isWorkday(d) ? '' : ' off'}${d === today ? ' now' : ''}">${ui.span > 4 ? (Core.dow(d) === 1 ? `<span>${+d.slice(5, 7)}/${+d.slice(8)}</span>` : '') : `${i === 0 || d.slice(8) === '01' ? `${+d.slice(5, 7)}/` : ''}${+d.slice(8)}<br>${Core.WEEK[Core.dow(d)]}`}</div>`).join('')}</div></div>
         ${info.map(({ p, k }) => {
           const ts = S.tasks.filter(t => t.personId === p.id).sort((a, b) => ((a.assignedAt || a.createdAt) < (b.assignedAt || b.createdAt) ? -1 : 1)).map(barOf).join('');
           const rd = k.days.filter(d => d.routines.length);
           return `<div class="cr"><div class="cp">${plink(p.id)}</div><div class="cb"><div class="bg">${k.days.map(d => `<i class="${d.work ? (d.leave >= 1 ? 'lv' : '') : 'off'}${d.date === today ? ' now' : ''}"></i>`).join('')}</div><div class="days">${k.days.map(cell).join('')}</div>${rd.length ? `<div class="lane dots">${rd.map(d => { const ok = d.routines.every(r => r.done.includes(d.date)); return `<button class="${ok ? 'ok' : ''}" style="left:${x(d.date) + W / 2}%" data-a="ticks" data-id="${d.routines[0].id}" title="${md(d.date)} 例行：${d.routines.map(r => esc(r.title)).join('、')}${ok ? '（已勾選）' : ''}" aria-label="${md(d.date)} 例行：${d.routines.map(r => esc(r.title)).join('、')}"></button>`; }).join('')}</div>` : ''}${ts || '<p class="sub none">沒有交辦工作</p>'}</div></div>`;
         }).join('')}</div></div>
-        <p class="legend"><span class="x-hours">第一排數字是當天排的小時數</span><span class="x-hours"><i class="over"></i>超過可用時數</span><span class="x-leave"><i class="lv"></i>請假</span><span class="x-holiday">「休」是國定假日或公司放假</span><span class="x-routine"><i class="rd"></i>例行工作（每日的不畫）</span><span><i class="late"></i>逾期</span><span><i class="stuck"></i>卡住</span></p>${noDays(to) ? `<p class="sub">${noDays(to)}</p>` : ''}<p class="sub x-hours">每件工作剩下的時間平均分到期限前的上班日，逾期的分到接下來 5 個上班日。沒填時數或沒定期限的工作不會算進去。</p>` : '<div class="note">先新增人員，才看得到週曆。</div>');
+        ${noDays(to) ? `<p class="sub">${noDays(to)}</p>` : ''}${fold('wk', '這張圖怎麼看', '', `<ul><li>一條橫的是一件工作，從開始那天到期限。紅色是逾期，黃色是卡住。</li><li class="x-routine">圓圈是例行工作，每天做的不畫。</li><li class="x-leave">「假」是請假。</li><li class="x-holiday">「休」是國定假日或公司放假。</li><li class="x-hours">「滿」是那天排的工作超過可用時數，點一下看幾小時。工作剩下的時間會平均分到期限前的上班日，逾期的分到接下來 5 個上班日。沒填時數或沒定期限的不會算進去。</li></ul>`)}` : '<div class="note">先新增人員，才看得到週曆。</div>');
     },
 
     assign() {
       const rank = { 高: 0, 中: 1, 低: 2 }, ps = S.tasks.filter(t => !t.personId).sort((a, b) => rank[a.priority] - rank[b.priority] || ((a.due || '9') < (b.due || '9') ? -1 : 1));
       if (ui.sel && (!task(ui.sel) || !Core.isOpen(task(ui.sel)))) ui.sel = '';
       const people = active().map(p => [p, capOf(p, windowEnd())]).sort((a, b) => b[1].free - a[1].free);
-      return head('分配工作', PHONE.matches ? '' : TOUCH ? '點一下工作，再點要給的人' : '把左邊的工作拖給右邊的人，或點一下工作再選人', `<button class="x-paste" data-a="paste">貼上多件工作</button><button class="nophone x-leave" data-a="uploadLeave">上傳請假表</button><label class="row ctl x-hours"><span>沒期限的看未來</span><select data-c="weeks">${[1, 2, 4, 8].map(w => opt(w, w + ' 週', ui.weeks)).join('')}</select></label>`) +
+      return head('分配工作', '') +
         `<div class="deal" id="deal"><section class="pool" data-drop=""><h2>還沒分配 ${ps.length} 件</h2>
-          <p class="sub" style="margin:2px 0 12px">${ps.length ? '點一件，再選要給誰。' : ''}</p>
-          ${ps.map(t => `<div class="chip" draggable="${!TOUCH}" data-task="${t.id}"><button class="pick" data-a="sel" data-id="${t.id}" aria-pressed="${ui.sel === t.id}"><b>${esc(t.title)}</b><span class="m">${!on('hours') ? '' : t.hours ? `${t.hours} 小時・` : '沒填時數・'}${t.due ? md(t.due) + '前' : '沒定期限'}</span> ${t.priority === '高' ? '<span class="tag red">高優先</span>' : ''}</button><button class="link" data-a="editTask" data-id="${t.id}">編輯</button></div>`).join('') || '<p class="sub">都分配完了。</p>'}</section>
-        <section class="who"><p id="selinfo" class="sub"></p>${people.map(([p]) => `<div class="seat" data-drop="${p.id}"><div class="row between">${plink(p.id)}<button class="sm main give" data-a="give" data-id="${p.id}" hidden>給${esc(p.name)}</button></div><div data-fit="${p.id}"></div>${openOf(p.id).length ? `<details class="mini"${PHONE.matches ? '' : ' open'}><summary>手上 ${openOf(p.id).length} 件，點一件可以改給別人</summary><div>${openOf(p.id).map(t => `<span class="chip sm" draggable="${!TOUCH}" data-task="${t.id}"><button class="pick" data-a="sel" data-id="${t.id}" aria-pressed="${ui.sel === t.id}">${esc(t.title)}<span class="m x-hours">${t.hours ? `剩 ${Core.round(t.hours * (1 - t.progress / 100))} 小時` : '沒填時數'}</span></button></span>`).join('')}</div></details>` : ''}</div>`).join('') || '<div class="note">先新增人員，才能分配。</div>'}
-          <p class="legend x-hours"><span class="x-routine"><i class="s1"></i>例行工作</span><span><i class="s2"></i>交辦工作</span><span><i class="s3"></i>這件放下去</span></p>
-          <details class="x-hours"><summary>空檔怎麼算</summary><p>可用工時減掉例行工作，再減掉手上工作剩下的時間。</p><ul><li>可用工時是每週可安排時數，乘上期間內的上班日（週一到週五，扣掉請假${on('holiday') ? '和國定假日' : ''}）。${on('holiday') ? '' : '國定假日沒有扣。'}${noDays(windowEnd())}</li><li>手上工作剩下的時間是預估時數乘上還沒完成的比例。期限更晚的，會平均分到期限前的每個上班日。沒定期限的，先當作這段期間就要做。</li><li>空檔 30% 以上是有餘裕，低於 10% 是已排滿。</li></ul></details></section></div>`;
+          ${ps.length ? `<p class="sub">${TOUCH ? '點一件，再選要給誰。' : '點一件再選要給誰，也可以用拖的。'}</p>` : ''}
+          ${ps.map(t => `<div class="chip" draggable="${!TOUCH}" data-task="${t.id}"><button class="pick" data-a="sel" data-id="${t.id}" aria-pressed="${ui.sel === t.id}"><b>${esc(t.title)}</b><span class="m">${!on('hours') ? '' : t.hours ? `${t.hours} 小時・` : '沒填時數・'}${t.due ? md(t.due) + '前' : '沒定期限'}</span> ${t.priority === '高' ? '<span class="tag">高優先</span>' : ''}</button>${lateBtn(t)}<button class="link" data-a="editTask" data-id="${t.id}">編輯</button></div>`).join('') || `<div class="blank">${art('done')}<div><h2>都分配完了</h2></div></div>`}</section>
+        <section class="who"><p id="selinfo" class="sub"></p>${people.map(([p]) => `<div class="seat" data-drop="${p.id}"><div class="row between">${plink(p.id)}<button class="sm main give" data-a="give" data-id="${p.id}" hidden>給${esc(p.name)}</button></div><div data-fit="${p.id}"></div>${openOf(p.id).length ? `<details class="mini" data-f="m-${p.id}"${(ui.f || {})['m-' + p.id] ? ' open' : ''}><summary>手上 ${openOf(p.id).length} 件，可以改給別人</summary><div>${openOf(p.id).map(t => `<span class="chip sm" draggable="${!TOUCH}" data-task="${t.id}"><button class="pick" data-a="sel" data-id="${t.id}" aria-pressed="${ui.sel === t.id}">${esc(t.title)}<span class="m x-hours">${t.hours ? `剩 ${Core.round(t.hours * (1 - t.progress / 100))} 小時` : '沒填時數'}</span></button></span>`).join('')}</div></details>` : ''}</div>`).join('') || '<div class="note">先新增人員，才能分配。</div>'}
+          ${on('hours') ? fold('cap', '空檔怎麼算', '', `<label class="row ctl"><span>沒期限的看未來</span><select data-c="weeks">${[1, 2, 4, 8].map(w => opt(w, w + ' 週', ui.weeks)).join('')}</select></label><p>可用工時減掉例行工作，再減掉手上工作剩下的時間。</p><ul><li>可用工時是每週可安排時數，乘上期間內的上班日（週一到週五，扣掉請假${on('holiday') ? '和國定假日' : ''}）。${on('holiday') ? '' : '國定假日沒有扣。'}${noDays(windowEnd())}</li><li>手上工作剩下的時間是預估時數乘上還沒完成的比例。期限更晚的，會平均分到期限前的每個上班日。沒定期限的，先當作這段期間就要做。</li></ul>`) : ''}</section></div>`;
     },
 
     routines() {
       const y = today.slice(0, 4);
-      return head('例行工作', on('hours') ? '會算進每個人的空檔，也會在當天出現在總覽' : '會在當天出現在總覽', '<button data-a="template">下載範本</button><button data-a="upload">上傳 Excel</button><button class="main" data-a="addRoutine">新增</button>') +
+      return head('例行工作', '會在當天出現在總覽', '<button class="main" data-a="addRoutine">新增</button>') +
         (S.routines.length ? S.people.map(p => {
           const rs = S.routines.filter(r => r.personId === p.id); if (!rs.length) return '';
           const h = Core.round(rs.filter(r => !r.end || r.end >= today).reduce((s, r) => s + Core.occurrences(r, today, Core.add(today, 27)).length * r.hours, 0) / 4);
-          return `<section class="sheet"><header>${plink(p.id)}<span class="sub x-hours">平均每週約 ${h} 小時</span></header>${rs.map(routineRow).join('')}</section>`;
-        }).join('') : '<div class="note">還沒有例行工作。下載範本填好後上傳，或手動新增。</div>') + `<p class="sub">每日的例行工作算週一到週五${on('holiday') ? '，國定假日不用做' : '，國定假日也算'}。勾選次數是 ${y} 年到今天。</p>`;
+          return `<section class="sheet"><header>${plink(p.id)}<span class="sub x-hours">每週約 ${h} 小時</span></header>${rs.map(routineRow).join('')}</section>`;
+        }).join('') : `<div class="blank">${art('empty')}<div><h2>還沒有例行工作</h2><p class="sub">按「新增」，或打開下面用 Excel 一次加。</p></div></div>`) + fold('xls', '用 Excel 一次加很多項', '', '<p>下載範本，填好後再上傳。</p><div class="row"><button data-a="template">下載範本</button><button data-a="upload">上傳 Excel</button></div>') + `<p class="sub">每日的例行工作算週一到週五${on('holiday') ? '，國定假日不用做' : '，國定假日也算'}。勾選次數是 ${y} 年到今天。</p>`;
     },
 
     report() {
@@ -1657,39 +1787,40 @@ if (typeof module !== 'undefined') module.exports = Merge;
       const moves = x => x.items.reduce((s, i) => s + dueChanges(i.t).filter(l => l.startsWith(String(ui.year))).length, 0);
       return head(`${ui.year} 年度報告`, `${ui.yPerson ? esc(pname(ui.yPerson)) : `${rows.length} 位同仁`}・資料到 ${ui.year === +today.slice(0, 4) ? today : ui.year + '-12-31'}`, `<select data-c="year" style="width:auto" aria-label="年度">${ys.map(y => opt(y, y + ' 年', ui.year)).join('')}</select><select data-c="yPerson" style="width:auto" aria-label="人員">${opt('', '所有人員', ui.yPerson)}${all.map(x => opt(x.p.id, x.p.name, ui.yPerson)).join('')}</select>${rows.length ? '<button data-a="export">匯出 Excel</button><button class="main" data-a="print">列印或存成 PDF</button>' : ''}`) +
         (rows.length ? `<section class="year"><div class="nums"><p><b>${sum('done')}</b>件完成</p><p><b>${sum('onTime') + sum('late') ? Math.round(sum('onTime') / (sum('onTime') + sum('late')) * 100) + '%' : '無'}</b>準時</p><p><b>${sum('ongoing')}</b>件進行中</p></div><div><h2>每月完成的工作</h2>${sum('done') ? chart(team, max) + '<p class="legend"><span><i class="s1"></i>準時</span><span><i class="s2"></i>逾期完成</span>' + (team.some(v => v.none) ? '<span><i class="s0"></i>沒定期限</span>' : '') + '</p>' : '<p class="sub">這一年還沒有完成的工作。</p>'}</div></section>
-        ${rows.map((x, i) => `<section class="rep"><header><div class="row">${mag(x.p.id, 1)}<div><h2>${esc(x.p.name)}</h2><p class="sub">${esc(x.p.title)}${x.p.active ? '' : '　已停用'}</p></div></div>${x.done ? chart(ms[i], pmax, 1) : ''}</header>
+        ${rows.map((x, i) => `<section class="rep"><header><div><h2>${esc(x.p.name)}</h2><p class="sub">${esc(x.p.title)}${x.p.active ? '' : '　已停用'}</p></div></header>
           <p class="hl">${Core.highlights(on('hours') ? x : { ...x, items: x.items.map(i => ({ ...i, t: { ...i.t, hours: 0 } })) }, moves(x)).map(esc).join('')}</p>
           <label class="noprint"><span class="sub">${x.p.me ? '寫給自己的備註' : '你的評語'}（會印在報告裡，也會匯出）</span><textarea rows="2" data-review="${reviewKey(x.p.id)}" data-voice placeholder="例如：今年最大的貢獻、明年希望他做什麼">${esc(S.reviews[reviewKey(x.p.id)] || '')}</textarea></label>${S.reviews[reviewKey(x.p.id)] ? `<p class="onlyprint"><b>${x.p.me ? '備註' : '主管評語'}：</b>${esc(S.reviews[reviewKey(x.p.id)])}</p>` : ''}
-          ${x.items.length ? `<div class="scroll"><table class="stack"><thead><tr><th>工作</th><th>結果</th><th>應完成</th><th>完成日</th><th>做了什麼</th></tr></thead><tbody>${x.items.map(i => `<tr><td><button class="link" data-a="editTask" data-id="${i.t.id}">${esc(i.t.title)}</button></td><td class="nw" data-l="結果"><span class="tag ${i.status === '準時完成' ? 'green' : i.status === '逾期完成' ? 'red' : ''}">${i.status === '完成' ? '完成（沒定期限）' : i.status}${i.status.endsWith('完成') ? '' : ` ${i.progress}%`}</span></td><td class="nw" data-l="應完成">${i.t.due || '未定'}${dueChanges(i.t).length ? `<br><span class="tag amber" data-a="tip" data-t="${esc(dueChanges(i.t).join('；'))}" title="${esc(dueChanges(i.t).join('\n'))}">改期 ${dueChanges(i.t).length} 次</span>` : ''}</td><td class="nw" data-l="完成日">${i.status.endsWith('完成') ? i.t.completedAt : ''}</td><td data-l="做了什麼">${i.logs.filter(l => l.note).map(l => `${+l.date.slice(5, 7)}/${+l.date.slice(8)} ${esc(l.note)}`).join('<br>')}</td></tr>`).join('')}</tbody></table></div>` : ''}
-          ${x.routines.length ? `<p class="rl"><b>例行工作</b>　${x.routines.map(q => `${esc(q.r.title)}（${Core.dayLabel(q.r)}）勾選 ${q.done}／${q.expected} 次`).join('；')}</p>` : ''}</section>`).join('')}` : '<div class="note">還沒有紀錄可以做成報告。</div>');
+          ${x.items.length ? fold('rep-' + x.p.id, '每一件工作', `${x.items.length} 件`, `${x.done ? chart(ms[i], pmax, 1) : ''}<div class="scroll"><table class="stack"><thead><tr><th>工作</th><th>結果</th><th>應完成</th><th>完成日</th><th>做了什麼</th></tr></thead><tbody>${x.items.map(i => `<tr><td><button class="link" data-a="editTask" data-id="${i.t.id}">${esc(i.t.title)}</button></td><td class="nw" data-l="結果"><span class="tag ${i.status === '準時完成' ? 'green' : i.status === '逾期完成' ? 'red' : ''}">${i.status === '完成' ? '完成（沒定期限）' : i.status}${i.status.endsWith('完成') ? '' : ` ${i.progress}%`}</span></td><td class="nw" data-l="應完成">${i.t.due || '未定'}${dueChanges(i.t).length ? `<br><span class="tag amber" data-a="tip" data-t="${esc(dueChanges(i.t).join('；'))}" title="${esc(dueChanges(i.t).join('\n'))}">改期 ${dueChanges(i.t).length} 次</span>` : ''}</td><td class="nw" data-l="完成日">${i.status.endsWith('完成') ? i.t.completedAt : ''}</td><td data-l="做了什麼">${i.logs.filter(l => l.note).map(l => `${+l.date.slice(5, 7)}/${+l.date.slice(8)} ${esc(l.note)}`).join('<br>')}</td></tr>`).join('')}</tbody></table></div>`) : ''}
+          ${x.routines.length ? `<p class="rl sub">例行工作：${x.routines.map(q => `${esc(q.r.title)}（${Core.dayLabel(q.r)}）勾選 ${q.done}／${q.expected} 次`).join('；')}</p>` : ''}</section>`).join('')}` : '<div class="note">還沒有紀錄可以做成報告。</div>');
     },
 
     settings() {
+      const offN = FEATURES.filter(([k]) => !on(k)).length, own = Object.keys(ownDays()).length;
       return head('設定', '') + `<div class="sets">
-      ${isLocal() ? localSet() : cloudSet()}
-      <section><h2>人員</h2>${S.people.map(p => `<div class="row between pl">${plink(p.id)}<span class="row"><span class="sub">${p.active ? (on('hours') ? `每週 ${p.weeklyHours} 小時` : '') : '已停用'}</span><button class="sm" data-a="editPerson" data-id="${p.id}">編輯</button></span></div>`).join('')}<div class="row"><button data-a="addPerson">新增人員</button><button class="x-leave" data-a="uploadLeave">上傳請假表</button><button class="x-leave" data-a="leaveTemplate">下載請假表範本</button></div></section>
-      <form id="setForm"><h2>提醒</h2><p>要先處理的事會列在總覽最上面。沒有打開網頁就不會提醒。</p><div class="f">${field('幾天內到期算「快到期」 *', `<input name="soon" type="number" min="1" max="60" value="${S.settings.soonDays}">`)}${field('幾天沒更新進度要提醒 *', `<input name="stale" type="number" min="1" max="365" value="${S.settings.staleDays}">`)}</div><button class="main">儲存提醒設定</button></form>
-      <section><h2>問題回報</h2><p>用到怪怪的地方就寫下來送出，可以附截圖。沒有網路時會先留著，連上後自動送。</p><div class="row"><button data-a="issue">回報問題</button><button data-a="issueList">看回報清單${issues.length ? `（${issues.length}）` : ''}</button></div></section>
-      <section class="x-holiday"><h2>放假日</h2><p>國定假日會自動扣掉，已經放進 ${Object.keys(Core.HOLIDAYS).join('、')} 年政府公告的日子。公司不一樣的，自己加或改。</p><div class="row"><button data-a="days">看放假日</button></div>${Object.keys(ownDays()).length ? `<p class="sub">自己改過 ${Object.keys(ownDays()).length} 天</p>` : ''}</section>
-      <section class="feats"><h2>功能開關</h2><p>用不到的可以關掉，畫面會比較簡單。只是收起來，資料都還在，再打開就回來了。${isLocal() ? '' : '同一個帳號的每台裝置會一起改。'}</p>
+      ${fold('s-store', '資料和備份', isLocal() ? `只存在這台，${S.lastBackup ? `${md(S.lastBackup)}備份過` : '還沒備份'}` : 'Google 雲端硬碟', isLocal() ? localSet() : cloudSet())}
+      ${fold('s-people', '人員', `${active().length} 位`, `${S.people.map(p => `<div class="row between pl">${plink(p.id)}<span class="row"><span class="sub">${p.active ? (on('hours') ? `每週 ${p.weeklyHours} 小時` : '') : '已停用'}</span><button class="link" data-a="editPerson" data-id="${p.id}">編輯</button></span></div>`).join('')}<div class="row"><button data-a="addPerson">新增人員</button><button class="x-leave" data-a="uploadLeave">上傳請假表</button><button class="x-leave" data-a="leaveTemplate">下載請假表範本</button></div>`)}
+      ${fold('s-remind', '提醒', `${S.settings.soonDays} 天內到期、${S.settings.staleDays} 天沒更新`, `<form id="setForm"><p>要先處理的事會列在總覽。沒有打開網頁就不會提醒。</p><div class="f">${field('幾天內到期算「快到期」 *', `<input name="soon" type="number" min="1" max="60" value="${S.settings.soonDays}">`)}${field('幾天沒更新進度要提醒 *', `<input name="stale" type="number" min="1" max="365" value="${S.settings.staleDays}">`)}</div><button class="main">儲存提醒設定</button></form>`)}
+      ${fold('s-days', '放假日', own ? `自己改過 ${own} 天` : '照政府公告', `<p>國定假日會自動扣掉，已經放進 ${Object.keys(Core.HOLIDAYS).join('、')} 年政府公告的日子。公司不一樣的，自己加或改。</p><div class="row"><button data-a="days">看放假日</button></div>`, 'x-holiday')}
+      ${fold('s-feats', '功能開關', offN ? `關掉 ${offN} 項` : '全部打開', `<p>用不到的可以關掉，畫面會比較簡單。只是收起來，資料都還在，再打開就回來了。${isLocal() ? '' : '同一個帳號的每台裝置會一起改。'}</p>
         ${FEATURES.map(([k, l, d]) => `<label class="feat"><input type="checkbox" role="switch" data-c="feat" data-v="${k}"${on(k) ? ' checked' : ''}><span><b>${l}</b><span class="sub">${d}</span></span></label>`).join('')}
-        ${FEATURES.some(([k]) => !on(k)) ? '<div class="row"><button data-a="featAll">全部打開</button></div>' : ''}<p class="sub">總覽、更新進度、人員、備份和問題回報是基本功能，一直都在。</p></section>
-      <section><h2>使用說明</h2><p>想做什麼、按哪裡，都寫在這裡。沒有網路也能看。</p><div class="row"><button data-a="help">看使用說明</button><button data-a="helpVer">看改了什麼</button></div><p><a href="privacy.html" target="_blank" rel="noopener">隱私權說明</a></p><p class="sub">版本 ${VERSION}，${VERSION_DATE} 更新</p></section>
-      <section><h2>清除資料</h2><p>刪除所有人員、工作和紀錄。清除前會先下載一份備份檔。</p><button class="danger" data-a="wipe">清除全部資料</button></section></div>`;
+        ${offN ? '<div class="row"><button data-a="featAll">全部打開</button></div>' : ''}<p class="sub">總覽、更新進度、人員、備份和問題回報是基本功能，一直都在。</p>`, 'feats')}
+      ${fold('s-issue', '問題回報', issues.length ? `${issues.length} 筆` : '', `<p>用到怪怪的地方就寫下來送出，可以附截圖。沒有網路時會先留著，連上後自動送。</p><div class="row"><button data-a="issue">回報問題</button><button data-a="issueList">看回報清單${issues.length ? `（${issues.length}）` : ''}</button></div>`)}
+      ${fold('s-help', '使用說明', `版本 ${VERSION}`, `<p>想做什麼、按哪裡，都寫在這裡。沒有網路也能看。</p><div class="row"><button data-a="help">看使用說明</button><button data-a="helpVer">看改了什麼</button></div><p class="sub">版本 ${VERSION}，${VERSION_DATE} 更新</p><p><a href="privacy.html" target="_blank" rel="noopener">隱私權說明</a></p>`)}
+      ${fold('s-wipe', '清除資料', '', '<p>刪除所有人員、工作和紀錄。清除前會先下載一份備份檔。</p><button class="danger" data-a="wipe">清除全部資料</button>')}</div>`;
     }
   };
-  const cloudSet = () => `<section><h2>雲端與備份</h2><p>資料存在你自己的 Google 雲端硬碟，「${FOLDER}」資料夾裡，每一年都會留著。</p>
+  const cloudSet = () => `<p>資料存在你自己的 Google 雲端硬碟，「${FOLDER}」資料夾裡，每一年都會留著。</p>
         <p class="sub">登入帳號：${esc(WHO ? WHO.email : '尚未登入')}</p>
         <div class="row"><button data-a="syncNow">現在同步</button><button data-a="backup">下載備份檔</button><button data-a="restore">帶進備份檔</button><button data-a="signOut">登出這台裝置</button></div>
         <p class="sub">離線版下載的備份檔，也可以帶進來。</p>
-        <details><summary>資料怎麼存、怎麼備份</summary><ul><li>手機、平板和電腦用同一個帳號登入，會看到同一份。</li><li>沒有網路時，修改先存在這台裝置，連上後自動上傳。</li><li>有修改的日子，會在同一個資料夾自動留一份當天的備份。</li><li>想改成只存在這台：先下載備份檔，再登出，選「只存在這台裝置」，然後帶進備份檔。</li><li>用麥克風說話時，聲音會交給瀏覽器或手機的廠商轉成文字。</li></ul></details></section>`;
-  const localSet = () => `<section><h2>資料只存在這台</h2><p>資料在這台${TOUCH ? '裝置' : '電腦'}的這個瀏覽器裡，不會上傳。清除瀏覽資料、換瀏覽器或裝置壞掉，資料就會不見，所以請固定備份。</p>
+        <details><summary>資料怎麼存、怎麼備份</summary><ul><li>手機、平板和電腦用同一個帳號登入，會看到同一份。</li><li>沒有網路時，修改先存在這台裝置，連上後自動上傳。</li><li>有修改的日子，會在同一個資料夾自動留一份當天的備份。</li><li>想改成只存在這台：先下載備份檔，再登出，選「只存在這台裝置」，然後帶進備份檔。</li><li>用麥克風說話時，聲音會交給瀏覽器或手機的廠商轉成文字。</li></ul></details>`;
+  const localSet = () => `<p>資料在這台${TOUCH ? '裝置' : '電腦'}的這個瀏覽器裡，不會上傳。清除瀏覽資料、換瀏覽器或裝置壞掉，資料就會不見，所以請固定備份。</p>
         <p class="sub">最近備份：${S.lastBackup || '還沒有'}${Backup.state === 'on' ? `　自動備份中（${esc(Backup.name)} 資料夾，每天一份）` : ''}</p>
         <div class="row"><button class="main" data-a="backup">下載備份檔</button><button data-a="restore">帶進備份檔</button><button data-a="carry">帶到另一台裝置</button></div>
         ${Backup.supported ? `<div class="row"><button data-a="backupDir">${Backup.state === 'off' ? '選擇自動備份資料夾' : '更換自動備份資料夾'}</button></div><p class="sub">選好之後，有修改的日子會自動存一份。請先在「文件」裡建一個新資料夾再選它。</p>` : ''}
         ${homeTip()}
         <details><summary>想讓手機、平板、電腦自動同步</summary><p>可以改存到你自己的 Google 雲端硬碟，這台的資料會一起搬過去。資料會離開這台裝置，放公司的資料前請先確認公司允許。</p><button data-a="toCloud">改存到 Google 雲端硬碟</button></details>
-        <p class="sub">用麥克風說話時，聲音會交給瀏覽器或手機的廠商轉成文字。</p></section>`;
+        <p class="sub">用麥克風說話時，聲音會交給瀏覽器或手機的廠商轉成文字。</p>`;
   /* iPhone、iPad 的 Safari 會清掉幾天沒打開的網站資料，加到主畫面的不會；而且兩邊的資料是分開的 */
   const isIOS = () => /iPhone|iPad/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1), onHome = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
   const homeTip = () => (isIOS() && !onHome() ? '<p class="note warn"><b>iPhone 和 iPad 請先加到主畫面，再從主畫面打開使用。</b>按 Safari 的分享鈕，選「加入主畫面」。直接在 Safari 裡用的話，一週左右沒打開，資料可能會被清掉。主畫面和 Safari 的資料是分開的，請先加好再開始輸入。</p>' : '');
@@ -1708,7 +1839,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
   const dayActs = { days: () => daysForm(), dayWork: d => setDay(d.v, 'work'), dayDrop: d => setDay(d.v, '') };
   function routineRow(r) {
     const y = today.slice(0, 4), occ = Core.dueDates(r, person(r.personId), y + '-01-01', today).length, dn = r.done.filter(d => d.startsWith(y)).length, off = r.end && r.end < today;
-    return `<div class="line rt"><div><b>${esc(r.title)}</b> ${off ? '<span class="tag">已結束</span>' : ''}${r.hours ? '' : '<span class="tag amber x-hours">沒填時數</span>'}<div class="m"><span class="nw">${Core.dayLabel(r)}${r.hours && on('hours') ? `・每次 ${r.hours} 小時` : ''}</span> <span class="nw">已勾 ${dn}／${occ} 次</span></div>${r.note ? `<div class="m">${esc(r.note)}</div>` : ''}</div><span class="row"><button class="sm" data-a="ticks" data-id="${r.id}">紀錄</button><button class="sm" data-a="editRoutine" data-id="${r.id}">編輯</button></span></div>`;
+    return `<div class="line rt"><div><b>${esc(r.title)}</b> ${off ? '<span class="tag">已結束</span>' : ''}${r.hours ? '' : '<span class="tag amber x-hours">沒填時數</span>'}<div class="m"><span class="nw">${Core.dayLabel(r)}${r.hours && on('hours') ? `・每次 ${r.hours} 小時` : ''}</span> <span class="nw">已勾 ${dn}／${occ} 次</span></div>${r.note ? `<div class="m">${esc(r.note)}</div>` : ''}</div><span class="row"><button class="link" data-a="ticks" data-id="${r.id}">紀錄</button><button class="link" data-a="editRoutine" data-id="${r.id}">編輯</button></span></div>`;
   }
 
   /* 分配頁：依選到的工作，就地重畫每個人的空檔，不動到拖曳中的元素 */
@@ -1725,7 +1856,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
         el.closest('.seat').querySelector('.give').hidden = !a; return;
       }
       const seat = el.closest('.seat'), bad = a && (a.free < 0 || !a.cap);
-      el.innerHTML = loadBar(c, a) + `<div class="row between fit"><span>${freeText(c)}　<span class="sub">可用 ${c.cap}</span></span>${same ? `<span class="tag">現在由${p.me ? '你' : '他'}負責</span>` : a ? `<span class="tag ${bad ? 'red' : 'green'}">${!t.hours ? '這件沒填時數，看不出會不會超量' : !a.cap ? '這段期間不在' : a.free < 0 ? `放下去會超出 ${-a.free} 小時` : `放下去還空 ${a.free} 小時`}</span>` : `<span class="tag ${LEVEL[c.level][1]}">${LEVEL[c.level][0]}</span>`}</div>${missTag(c)}${best && best.p === p ? `<span class="tag green">${p.me ? '你最有空，可以自己做' : '最有空，建議給他'}</span>` : ''}`;
+      el.innerHTML = loadBar(c, a) + `<div class="row between fit"><span>${freeText(c)}</span>${same ? `<span class="tag">現在由${p.me ? '你' : '他'}負責</span>` : a ? `<span class="tag ${bad ? 'red' : 'green'}">${!t.hours ? '這件沒填時數，看不出會不會超量' : !a.cap ? '這段期間不在' : a.free < 0 ? `放下去會超出 ${-a.free} 小時` : `放下去還空 ${a.free} 小時`}</span>` : c.level === 'over' || c.level === 'full' || c.level === 'away' ? `<span class="tag ${LEVEL[c.level][1]}">${LEVEL[c.level][0]}</span>` : ''}</div>${missTag(c)}${best && best.p === p ? `<span class="tag green">${p.me ? '你最有空，可以自己做' : '最有空，建議給他'}</span>` : ''}`;
       if (a && !t.hours) el.querySelector('.fit .tag').className = 'tag amber';
       seat.classList.toggle('bad', !!bad && !!t.hours); seat.querySelector('.give').hidden = !a;
     });
@@ -1774,30 +1905,29 @@ if (typeof module !== 'undefined') module.exports = Merge;
   const untrail = () => setTimeout(() => { if (history.state && history.state.o && !dlg.open && !document.body.classList.contains('adding')) { backing = true; history.back(); } }, 0);
   addEventListener('popstate', e => {
     const h = e.state; if (!h || !h.v) return;
-    if (backing) { backing = false; if (dlg.open || (PHONE.matches && document.body.classList.contains('adding'))) trail(true); return; }   // 這時剛好又開了視窗，不要關掉它
+    if (backing) { backing = false; if (dlg.open || (document.body.classList.contains('adding'))) trail(true); return; }   // 這時剛好又開了視窗，不要關掉它
     if (dlg.open) return dlg.close();
-    if (PHONE.matches && document.body.classList.contains('adding')) return quickHide();
+    if (document.body.classList.contains('adding')) return quickHide();
     if (h.v !== ui.view || h.p !== ui.person) { ui.view = h.v; ui.person = h.p; ui.sel = ''; render(); scrollTo(0, 0); }
   });
   function render() {
-    const g = Core.digest(V(), today), urgent = g.overdue.length + g.today.length + g.pending.length + g.blocked.length, pend = S.tasks.filter(t => !t.personId).length;
+    const urgent = todo().urgent;
     const cur = ui.view === 'person' ? 'home' : ui.view;
     if (!viewOn(ui.view)) { ui.view = 'home'; return render(); }
-    if (ui.tab === 'routine' && !on('routine')) ui.tab = 'todo';
     syncDays();
     ['hours', 'leave', 'routine', 'paste', 'voice', 'holiday'].forEach(k => document.body.classList.toggle('off-' + k, !on(k)));
-    /* 手機底部固定 5 格：分配關掉時，由下一個還開著的功能補上 */
+    /* 常用的只留三個，其他收進「更多」。分配關掉時，由下一個還開著的功能補上 */
     const slot = ['assign', 'meet', 'week', 'routines', 'report', 'settings'].find(viewOn), EXTRA = ['week', 'meet', 'routines', 'report', 'settings'].filter(k => k !== slot && viewOn(k)), NAV = Object.keys(VIEWS).filter(viewOn);
     document.body.classList.remove('more');
-    $('#ttl').textContent = !PHONE.matches ? '工作追蹤' : ui.view === 'person' ? '同仁狀況' : ui.view === 'home' ? '工作追蹤' : ui.view === 'issues' ? '問題回報' : ui.view === 'help' ? '使用說明' : viewName(ui.view); document.body.dataset.view = ui.view;
-    $('#nav').innerHTML = NAV.map(k => [k, viewName(k)]).map(([k, l]) => `<button data-a="go" data-v="${k}"${EXTRA.includes(k) ? ' class="x"' : k === slot ? ' class="slot"' : ''}${cur === k ? ' aria-current="page"' : ''}>${icon(k)}<span class="l">${l}</span><span class="s">${{ update: '進度', assign: '分配', meet: on('meet') ? '週會' : '月報', routines: '例行', report: '年報' }[k] || l}</span>${k === 'home' && urgent ? `<span class="n">${urgent}</span>` : k === 'assign' && pend ? `<span class="n q">${pend}</span>` : ''}</button>`).join('') + `<button class="plus" data-a="addTask" aria-label="新增工作">${icon('plus')}</button><button class="morebtn"${EXTRA.includes(cur) ? ' aria-current="page"' : ''} data-a="more" aria-expanded="false">${icon('more')}<span class="s">更多</span></button>`;
+    document.body.dataset.view = ui.view;
+    $('#nav').innerHTML = NAV.map(k => [k, viewName(k)]).map(([k, l]) => `<button data-a="go" data-v="${k}"${EXTRA.includes(k) ? ' class="x"' : k === slot ? ' class="slot"' : ''}${cur === k ? ' aria-current="page"' : ''}>${icon(k)}<span class="l">${l}</span><span class="s">${{ update: '進度', assign: '分配', meet: on('meet') ? '週會' : '月報', routines: '例行', report: '年報' }[k] || l}</span></button>`).join('') + `<button class="plus" data-a="addTask" aria-label="新增工作">${icon('plus')}</button><button class="morebtn"${[...EXTRA, 'help', 'issues'].includes(cur) ? ' aria-current="page"' : ''} data-a="more" aria-expanded="false">${icon('more')}<span class="m1">更多</span><i class="chev"></i></button>`;
     $('#more').innerHTML = EXTRA.map(k => `<button data-a="go" data-v="${k}"${cur === k ? ' aria-current="page"' : ''}>${icon(k)}${viewName(k)}</button>`).join('') + `<button data-a="issue">${icon('flag')}回報問題</button><button data-a="help"${cur === 'help' ? ' aria-current="page"' : ''}>${icon('help')}使用說明</button>`;
     document.title = urgent ? `(${urgent}) 工作追蹤` : '工作追蹤';
     const al = [];
     if (!canStore) al.push('<div class="note bad"><b>這裡無法儲存資料，關掉就會不見。</b>請把檔案下載到電腦，再用 Edge 或 Chrome 打開。</div>');
     if (saveFailed) al.push('<div class="note bad row"><span><b>剛才的變更沒有存成功，這台裝置的空間可能滿了。</b>先不要關掉網頁，請立刻下載備份檔。</span><button class="sm" data-a="backup">下載備份檔</button></div>');
     if (readKey(DAMAGED)) al.push(`<div class="note bad row"><span><b>這台上次的資料讀不到。</b>${isLocal() ? '請用備份檔把資料帶回來。' : '會改用雲端的那份。'}原本的檔案有留著。</span>${isLocal() ? '<button class="sm main" data-a="restore">帶進備份檔</button>' : ''}<button class="sm" data-a="rawFile">下載原本的資料檔</button><button class="sm" data-a="dropRaw">刪除讀不到的那份</button></div>`);
-    if (TEST) al.unshift(`<p class="testbar">測試網站，請只放假資料${S.demo ? '<button class="link" data-a="clearDemo">清掉示範資料</button>' : ''}</p>`);
+    if (TEST && ui.view === 'home') al.unshift(`<p class="testbar">測試網站，請只放假資料${S.demo ? '<button class="link" data-a="clearDemo">清掉示範資料</button>' : ''}</p>`);
     al.push(...Cloud.alerts());
     if (isLocal() && !S.demo) {
       if (Backup.state === 'paused') al.push('<div class="note warn row">自動備份暫停了，瀏覽器需要你再同意一次。<button class="sm" data-a="resume">繼續自動備份</button></div>');
@@ -2013,7 +2143,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
         S.tasks.push({ id: uid(), ...v, personId: pid, createdAt: today, assignedAt: pid ? today : null, progress: 0, completedAt: null, logs: [] });
       });
       const wait = list.filter(x => !x.who).length; paste = { text: '', rows: [] };
-      save(`已加入 ${list.length} 件${wait ? `，其中 ${wait} 件在待分配` : ''}`);
+      if (document.body.classList.contains('adding')) quickHide(); save(`已加入 ${list.length} 件${wait ? `，其中 ${wait} 件在待分配` : ''}`);
     }, true);
     pasteCount();
   }
@@ -2025,22 +2155,22 @@ if (typeof module !== 'undefined') module.exports = Merge;
 
   /* ---------- 週會重點 ---------- */
   const modeSeg = () => (!on('meet') || !on('month') ? '' : `<div class="seg">${[['week', '週'], ['month', '月']].map(([v, l]) => `<button data-a="mode" data-v="${v}" aria-pressed="${ui.mode === v}">${l}</button>`).join('')}</div>`);
-  const sendBox = (title, text, hint = '') => `<aside class="send noprint"><h2>${title}</h2><p class="sub">可以先改再複製。不會帶出評語、說明、進度紀錄和改期原因，卡住原因會寫進去。${hint}</p><textarea id="sendText" rows="16" aria-label="${title}">${esc(text)}</textarea><button class="main" data-a="copyMeet">複製文字</button></aside>`;
+  const sendBox = (title, text, hint = '') => fold('send', title, '', `<p class="sub">可以先改再複製。不會帶出評語、說明、進度紀錄和改期原因，卡住原因會寫進去。${hint}</p><textarea id="sendText" rows="16" aria-label="${title}">${esc(text)}</textarea><button class="main" data-a="copyMeet">複製文字</button>`, 'send noprint');
   views.meet = () => {
     if (on('month') && (ui.mode === 'month' || !on('meet'))) return monthView();
     const act = active(); if (!act.length) return head('週會重點', '', modeSeg()) + '<div class="note">先新增人員，才有週會重點。</div>';
     const at = Math.max(0, act.findIndex(p => p.id === ui.meet)), p = act[at], w = Core.weekly(V(), vp(p), today);
     const line = (t, tag, more) => `<li><button class="link t" data-a="editTask" data-id="${t.id}">${esc(t.title)}</button> ${tag}${more ? `<div class="m">${more}</div>` : ''}</li>`;
     const sec = (name, xs, f, always) => (xs.length || always ? `<section><h2>${name}${xs.length ? ` ${xs.length} 件` : ''}</h2>${xs.length ? `<ul>${xs.map(f).join('')}</ul>` : '<p class="sub">沒有</p>'}</section>` : '');
-    const open1 = t => line(t, `<span class="tag">${md(t.due)}</span> <span class="tag">${t.progress}%</span> ${leaveTag(t)}`, esc(lastNote(t)));
+    const open1 = t => line(t, `<span class="tag">${md(t.due)}，${t.progress}%</span> ${leaveTag(t)}`, esc(lastNote(t)));
     return head('週會重點', `上週 ${md(w.lastMon)}到 ${md(Core.add(w.mon, -1))}，下週 ${md(w.nextMon)}到 ${md(w.end)}`, `${modeSeg()}<button data-a="print">列印這一頁</button>`) +
       `<div class="jump noprint">${act.map(x => `<button data-a="meet" data-id="${x.id}"${x === p ? ' aria-current="true"' : ''}>${mag(x.id)}${esc(x.name)}</button>`).join('')}</div>
-      <div class="meet"><div><div class="row between mh"><div class="row">${mag(p.id, 1)}<h2>${esc(p.name)}</h2></div>${act.length > 1 ? `<button class="noprint" data-a="meet" data-id="${act[(at + 1) % act.length].id}">下一位：${esc(act[(at + 1) % act.length].name)}</button>` : ''}</div>
-        ${sec('上週完成', w.doneLast, t => line(t, dueTag(t), esc(lastNote(t))), 1)}${sec('本週已完成', w.doneNow, t => line(t, dueTag(t), esc(lastNote(t))))}
-        ${sec('目前卡住', w.blocked, t => line(t, `<span class="tag amber">${esc(t.blocked)}</span> <span class="tag">${md(t.due)}</span> ${t.due && t.due < today ? dueTag(t) : ''} ${leaveTag(t)}`, lastNote(t) === `卡住：${t.blocked}` ? '' : esc(lastNote(t))), 1)}
-        ${sec('已逾期', w.late, t => line(t, `${dueTag(t)} <span class="tag">${t.progress}%</span>`, esc(lastNote(t))))}${sec('本週到期', w.dueNow, open1)}${sec('下週到期', w.dueNext, open1, 1)}${sec('還沒定期限', w.nodue, open1)}
+      <div class="meet"><div><h2 class="onlyprint">${esc(p.name)}</h2>
+        ${sec('上週完成', w.doneLast, t => line(t, dueTag(t), esc(lastNote(t))))}${w.doneLast.length ? '' : '<p class="sub pad">上週沒有完成的工作。</p>'}${sec('本週已完成', w.doneNow, t => line(t, dueTag(t), esc(lastNote(t))))}
+        ${sec('目前卡住', w.blocked, t => line(t, `<span class="tag amber">${esc(t.blocked)}</span> <span class="tag">${md(t.due)}</span> ${t.due && t.due < today ? dueTag(t) : ''} ${leaveTag(t)}`, lastNote(t) === `卡住：${t.blocked}` ? '' : esc(lastNote(t))))}
+        ${sec('已逾期', w.late, t => line(t, `${dueTag(t)} <span class="tag">${t.progress}%</span>`, esc(lastNote(t))))}${sec('本週到期', w.dueNow, open1)}${sec('下週到期', w.dueNext, open1)}${sec('還沒定期限', w.nodue, open1)}
         ${w.later ? `<p class="sub">另外 ${w.later} 件在下下週以後到期。</p>` : ''}${w.leaves.length ? `<p class="sub">請假：${w.leaves.map(l => `${md(l.from)}${l.to !== l.from ? `到 ${md(l.to)}` : ''}${l.hours ? ` ${l.hours} 小時` : ''}`).join('、')}</p>` : ''}</div>
-      ${sendBox(p.me ? '你自己的週會重點文字' : `傳給${esc(p.name)}的文字`, Core.weeklyText(p, w, today))}</div>`;
+      ${sendBox(p.me ? '你自己的週會重點文字' : `複製成文字，傳給${esc(p.name)}`, Core.weeklyText(p, w, today))}</div>`;
   };
   /* 月初五天內，預設看上個月，方便交月報 */
   const curMonth = () => { const ms = Core.months(V(), today); return ms.includes(ui.month) ? ui.month : (+today.slice(8) <= 5 && ms[1]) || ms[0]; };
@@ -2050,7 +2180,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
   }
   function monthView() {
     const ms = Core.months(V(), today), { rep, rows, team } = monthPick(), at = ms.indexOf(rep.ym), title = `${rep.y} 年 ${rep.m} 月月報`;
-    const nav = `${modeSeg()}<button class="nophone" data-a="month" data-v="${ms[at + 1] || ''}"${ms[at + 1] ? '' : ' disabled'}>上個月</button><select data-c="month" style="width:auto" aria-label="月份">${ms.map(v => opt(v, `${v.slice(0, 4)} 年 ${+v.slice(5)} 月`, rep.ym)).join('')}</select><button class="nophone" data-a="month" data-v="${ms[at - 1] || ''}"${at > 0 ? '' : ' disabled'}>下個月</button>${rows.length ? '<button data-a="exportMonth">匯出 Excel</button><button data-a="print">列印或存成 PDF</button>' : ''}`;
+    const nav = `${modeSeg()}<select data-c="month" style="width:auto" aria-label="月份">${ms.map(v => opt(v, `${v.slice(0, 4)} 年 ${+v.slice(5)} 月`, rep.ym)).join('')}</select>${rows.length ? '<button data-a="exportMonth">匯出 Excel</button><button data-a="print">列印或存成 PDF</button>' : ''}`;
     const h = head(title, rep.past ? `還沒做完的工作，是 ${md(rep.b)}當時的狀態` : `到今天 ${md(today)}為止`, nav);
     if (!rows.length) return h + '<div class="note">這個月沒有人員或工作紀錄。</div>';
     const sum = f => rows.reduce((s, x) => s + f(x), 0);
@@ -2059,17 +2189,17 @@ if (typeof module !== 'undefined') module.exports = Merge;
     const base = x => `<span class="tag">${x.due ? md(x.due) : '未定期限'}</span> <span class="tag">${x.progress}%</span>${x.moves.length ? ` <span class="tag amber">延期 ${x.moves.length} 次</span>` : ''} ${after(x)}`;
     const notes = x => x.t.logs.filter(l => l.progress != null && l.note && l.date >= rep.a && l.date <= rep.at).sort((p, q) => (p.date < q.date ? -1 : p.date > q.date ? 1 : 0)).map(l => `${+l.date.slice(5, 7)}/${+l.date.slice(8)} ${esc(l.note)}`).join('；');
     const sec = (name, xs, f, always) => (xs.length || always ? `<section><h3>${name}${xs.length ? ` ${xs.length} 件` : ''}</h3>${xs.length ? `<ul>${xs.map(f).join('')}</ul>` : '<p class="sub">沒有</p>'}</section>` : '');
-    const one = x => `<article class="mrep"><div class="row mh">${mag(x.p.id, 1)}<div><h2>${esc(x.p.name)}</h2><p class="sub">完成 ${x.done.length} 件${x.done.length ? `，${x.onTime} 件準時、${x.late} 件逾期` : ''}；還沒做完 ${x.open.length} 件</p></div></div>
-      ${sec('完成', x.done, i => li(i, `<span class="tag green">${md(i.t.completedAt)}</span> ${Core.outcome(i.t) === '完成' ? '<span class="tag">沒定期限</span>' : Core.outcome(i.t) === '逾期完成' ? `<span class="tag red">比期限晚 ${Core.diff(i.t.due, i.t.completedAt)} 天</span>` : '<span class="tag">準時</span>'}`, notes(i)), 1)}
+    const one = x => { const sum1 = `完成 ${x.done.length} 件，還沒做完 ${x.open.length} 件`, body = `${team ? `<p class="sub ponly">準時 ${x.onTime} 件，逾期完成 ${x.late} 件，延期 ${x.moved.length} 件${on('routine') && (x.rExpected || x.rDone) ? `，例行 ${x.rDone}／${x.rExpected} 次` : ''}</p>` : ''}
+      ${sec('完成', x.done, i => li(i, `<span class="tag green">${md(i.t.completedAt)}</span> ${Core.outcome(i.t) === '完成' ? '<span class="tag">沒定期限</span>' : Core.outcome(i.t) === '逾期完成' ? `<span class="tag red">比期限晚 ${Core.diff(i.t.due, i.t.completedAt)} 天</span>` : '<span class="tag">準時</span>'}`, notes(i)))}
       ${sec('卡住', x.blocked, i => li(i, `<span class="tag amber">${esc(i.blocked)}</span> ${base(i)}`, notes(i)))}${sec('逾期未完成', x.overdue, i => li(i, `<span class="tag red">逾期 ${Core.diff(i.due, rep.at)} 天</span> ${base(i)}`, notes(i)))}
       ${sec('這個月還要完成', x.rest, i => li(i, base(i), notes(i)))}${sec('這個月延期', x.moved, i => li(i, i.moves.map(v => `<span class="tag amber">${md(v.from)}改到 ${v.to === '未定' ? '未定' : md(v.to)}</span>`).join(' '), i.moves.filter(v => v.why).map(v => `原因：${esc(v.why)}`).join('；')))}
       ${x.routines.length ? `<section><h3>例行工作</h3><ul>${x.routines.map(q => `<li>${esc(q.r.title)} <span class="tag ${q.done < q.expected ? 'amber' : 'green'}">做了 ${q.done} 次，應做 ${q.expected} 次</span></li>`).join('')}</ul></section>` : ''}
-      ${sec(`${rep.nextM} 月到期`, x.next, i => li(i, base(i), notes(i)), 1)}${sec('還沒定期限', x.after.filter(i => !i.due), i => li(i, base(i), notes(i)))}${sec('更晚到期', x.after.filter(i => i.due), i => li(i, base(i), notes(i)))}${sec('做過，後來轉給別人', x.gone, i => li(i, `<span class="tag">現在由${esc(pname(i.t.personId))}負責</span>`, notes(i)))}</article>`;
+      ${sec(`${rep.nextM} 月到期`, x.next, i => li(i, base(i), notes(i)))}${sec('還沒定期限', x.after.filter(i => !i.due), i => li(i, base(i), notes(i)))}${sec('更晚到期', x.after.filter(i => i.due), i => li(i, base(i), notes(i)))}${sec('做過，後來轉給別人', x.gone, i => li(i, `<span class="tag">現在由${esc(pname(i.t.personId))}負責</span>`, notes(i)))}`; return team ? fold('mo-' + x.p.id, esc(x.p.name), '看每一件', body, 'mrep') : `<article class="mrep"><h2>${esc(x.p.name)}</h2><p class="sub">${sum1}</p>${body}</article>`; };
     const cols = [['完成', x => x.done.length], ['準時', x => x.onTime], ['逾期完成', x => x.late], ['還沒做完', x => x.open.length], ['其中逾期', x => x.overdueAll], ['其中卡住', x => (rep.blockKnown ? x.blocked.length : '沒紀錄')], ['延期', x => x.moved.length], ['例行', x => (x.rExpected || x.rDone ? `${x.rDone}／${x.rExpected}` : '無')]].filter(c => c[0] !== '例行' || on('routine'));
-    return h + (rep.blockKnown ? '' : `<div class="note warn">這個月還沒有「卡住」的逐次紀錄，看不出 ${md(rep.b)}當時誰卡住，只會標出現在卡住的。從 ${md(S.blockSince)}開始都會記錄。</div>`) +
+    return h + (rep.blockKnown ? '' : `<p class="sub pad">這個月還沒有「卡住」的逐次紀錄，看不出 ${md(rep.b)}當時誰卡住，只會標出現在卡住的。從 ${md(S.blockSince)}開始都會記錄。</p>`) +
       `<div class="jump noprint"><button data-a="meet" data-id=""${team ? ' aria-current="true"' : ''}>全部的人</button>${rep.rows.map(x => `<button data-a="meet" data-id="${x.p.id}"${!team && x === rows[0] ? ' aria-current="true"' : ''}>${mag(x.p.id)}${esc(x.p.name)}</button>`).join('')}</div>
-      <div class="meet"><div>${team ? `<table class="stack msum"><thead><tr><th>人員</th>${cols.map(c => `<th class="r">${c[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(x => `<tr><td><b>${esc(x.p.name)}</b></td>${cols.map(([l, f]) => `<td class="r" data-l="${l}">${f(x)}</td>`).join('')}</tr>`).join('')}${rows.length > 1 ? `<tr><td><b>合計</b></td>${cols.map(([l, f], i) => `<td class="r" data-l="${l}"><b>${i === 5 && !rep.blockKnown ? '沒紀錄' : i === 7 ? `${sum(x => x.rDone)}／${sum(x => x.rExpected)}` : sum(f)}</b></td>`).join('')}</tr>` : ''}</tbody></table>${rep.pool ? `<p class="sub" style="margin:10px 0">另外有 ${rep.pool} 件還沒分配給人。</p>` : ''}` : ''}${rows.map(one).join('')}</div>
-      ${sendBox(team ? '整份月報的文字' : `${esc(rows[0].p.name)}的月報文字`, Core.monthText(rep, rows, team))}</div>`;
+      <div class="meet"><div>${team ? `<table class="stack msum"><thead><tr><th>人員</th>${cols.map(c => `<th class="r">${c[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(x => `<tr><td><b>${esc(x.p.name)}</b></td>${cols.map(([l, f], i) => `<td class="r${[1, 2, 6, 7].includes(i) ? ' xc' : ''}" data-l="${l}">${f(x) === 0 ? '<span class="zero">0</span>' : f(x)}</td>`).join('')}</tr>`).join('')}${rows.length > 1 ? `<tr><td><b>合計</b></td>${cols.map(([l, f], i) => `<td class="r${[1, 2, 6, 7].includes(i) ? ' xc' : ''}" data-l="${l}"><b>${i === 5 && !rep.blockKnown ? '沒紀錄' : i === 7 ? `${sum(x => x.rDone)}／${sum(x => x.rExpected)}` : sum(f)}</b></td>`).join('')}</tr>` : ''}</tbody></table>${rep.pool ? `<p class="sub" style="margin:10px 0">另外有 ${rep.pool} 件還沒分配給人。</p>` : ''}` : ''}${rows.map(one).join('')}</div>
+      ${sendBox(team ? '整份月報，複製成文字' : `${esc(rows[0].p.name)}的月報，複製成文字`, Core.monthText(rep, rows, team))}</div>`;
   }
   async function exportMonth() {
     const { rep, rows, team } = monthPick(), wb = new ExcelJS.Workbook(), at = rep.past ? '月底' : '目前';
@@ -2276,7 +2406,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
       ${x.stuck ? `<p class="err">${WHY[x.stuck]}</p>` : ''}${x.text ? `<p class="say2">${esc(x.text)}</p>` : '<p class="sub say2">沒有寫說明，只有附件。</p>'}
       ${x.files.length ? `<div class="atts">${x.files.map((f, i) => (f.thumb ? `<button data-a="issueShow" data-id="${x.no}" data-n="${i}" aria-label="放大附件 ${i + 1}"><img src="${f.thumb}" alt="附件 ${i + 1}"></button>` : `<button data-a="issueFile" data-id="${x.no}" data-n="${i}"><span class="ext">${esc(f.ext)}</span>下載</button>`)).join('')}</div>` : ''}
       <div class="row ibtn"><button class="link" data-a="issueDel" data-id="${x.no}">${x.status === 'sent' ? '從這台的清單移除' : '刪除，不送了'}</button></div></article>`).join('')
-      : `<div class="note">還沒有回報。用到覺得怪怪的地方，按「回報問題」寫下來就好。</div>`) + '<p class="sub">這份清單只在這台裝置，別台看不到。</p>'; };
+      : `<div class="blank">${art('empty')}<div><h2>還沒有回報</h2><p class="sub">用到覺得怪怪的地方，按「回報問題」寫下來就好。</p></div></div>`) + '<p class="sub">這份清單只在這台裝置，別台看不到。</p>'; };
   const issueOf = no => issues.find(x => x.no === +no), issueName = (x, i) => `回報${x.no}-附件${i + 1}.${x.files[i].ext}`;
   async function issueShow(no, i) {
     const f = no === '' ? issueDraft.files[i] : issueOf(no).files[i], src = await dataURL(f.blob);
@@ -2390,10 +2520,10 @@ if (typeof module !== 'undefined') module.exports = Merge;
       : !n.title ? '還少了要做的事，例如「盤點倉庫」。'
         : `會加入：<b>${esc(n.title)}</b>　<span class="tag${n.personId ? ' green' : ''}">${n.personId ? `給${esc(pname(n.personId))}` : '先不分配'}</span> <span class="tag${n.due ? (n.due < today ? ' red' : ' green') : ''}">${n.due ? `${md(n.due)}${n.due < today ? '，已經過了' : '要完成'}` : '未定期限'}</span>${n.due && Core.holiday(n.due) ? ` <span class="tag amber">那天是${Core.holiday(n.due)}</span>` : ''}${n.hours ? ` <span class="tag">${n.hours} 小時</span>` : ''}${n.priority !== '中' ? ` <span class="tag">${n.priority}優先</span>` : ''}${n.time ? ` <span class="tag">${esc(n.time)}（寫進說明）</span>` : ''}${quickAsk(n, text)}`;
   }
-  const quickOpen = () => { $('#qa').classList.add('open'); document.body.classList.add('adding'); if (PHONE.matches) trail(true); };
-  /* 手機上輸入框是整頁的；關掉時打到一半的字會留著 */
+  const quickOpen = () => { $('#qa').classList.add('open'); document.body.classList.add('adding'); trail(true); };
+  /* 關掉時打到一半的字會留著 */
   const quickHide = () => { $('#qa').classList.remove('open'); document.body.classList.remove('adding'); untrail(); $('#qt').blur(); if (talk) talk.rec.stop(); voiceTip($('#qt').closest('.vo'), ''); };
-  const quickClose = () => { if (PHONE.matches || !$('#qt').value.trim()) quickHide(); };
+  const quickClose = () => quickHide();
   function quickFocus(pid) { quickOpen(); if (pid) { Q.who = pid; Q.whoLock = !!$('#qt').value.trim(); } paintQuick(); top(); $('#qt').focus({ preventScroll: true }); }
   function quickAdd() {
     const n = quickNow();
@@ -2524,13 +2654,13 @@ if (typeof module !== 'undefined') module.exports = Merge;
 
     /* 只存這台裝置：不連雲端。之後改存雲端時，把這台的資料併進那個帳號 */
     function choose() {
-      gate(`<h1>工作追蹤</h1>${TEST ? '<p class="note warn">這是測試網站，請只放假資料，不要輸入真的同仁姓名和工作。</p>' : ''}<p>先選資料要存在哪裡。</p>
+      gate(`${art('gate')}<h1>工作追蹤</h1>${TEST ? '<p class="note warn">這是測試網站，請只放假資料，不要輸入真的同仁姓名和工作。</p>' : ''}<p>先選資料要存在哪裡。</p>
         <button class="way" data-a="signIn"><b>存在我的 Google 雲端硬碟</b><span>用 Google 帳號登入。手機、平板和電腦會自動同步，看到同一份。</span></button>
         <button class="way" data-a="pickLocal"><b>只存在這台裝置</b><span>不用登入，資料不會上傳。別台看不到，要自己用檔案帶過去。</span></button>
         <ul class="sub"><li>兩種都一樣，做網站的人看不到你的資料。只有你自己按「送出」的問題回報，會傳給做網站的人。</li><li>之後可以從「只存在這台」改成雲端。</li></ul><div class="row"><button class="link" data-a="gateHelp">先看使用說明</button><a href="privacy.html" target="_blank" rel="noopener">隱私權說明</a></div>`);
     }
     function askLocal() {
-      gate(`<h1>只存在這台裝置</h1><ul><li>資料只在這台的這個瀏覽器裡，不會上傳。</li><li>清除瀏覽資料、換手機或裝置壞掉，<b>資料就會不見</b>。每 7 天會提醒你下載備份檔。</li><li>另一台不會自動更新，要用備份檔帶過去。</li></ul>${homeTip()}
+      gate(`${art('gate')}<h1>只存在這台裝置</h1><ul><li>資料只在這台的這個瀏覽器裡，不會上傳。</li><li>清除瀏覽資料、換手機或裝置壞掉，<b>資料就會不見</b>。每 7 天會提醒你下載備份檔。</li><li>另一台不會自動更新，要用備份檔帶過去。</li></ul>${homeTip()}
         <button class="main" data-a="useLocal">開始使用</button><button class="link" data-a="gateBack">回上一步</button>`);
     }
     function useLocal() {
@@ -2698,7 +2828,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
       }
       const t = TEST ? '<p class="note warn">這是測試網站，裡面是假資料。請不要輸入真的同仁姓名和工作。</p>' : '';
       if (!WHO) return choose();
-      if (!token() && navigator.onLine) gate(`<h1>工作追蹤</h1>${t}<button class="main" data-a="signIn">打開最新資料</button><p class="sub">帳號：${esc(WHO.email)}</p><div class="row"><button class="link" data-a="gateSkip">先看這台上次的資料</button><button class="link" data-a="signInOther">換一個帳號</button></div>`);
+      if (!token() && navigator.onLine) gate(`${art('gate')}<h1>工作追蹤</h1>${t}<button class="main" data-a="signIn">打開最新資料</button><p class="sub">帳號：${esc(WHO.email)}</p><div class="row"><button class="link" data-a="gateSkip">先看這台上次的資料</button><button class="link" data-a="signInOther">換一個帳號</button></div>`);
       sync();
     }
     document.addEventListener('input', e => { if (e.target.closest('#view')) lastInput = Date.now(); });
@@ -2821,6 +2951,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
      寫法：[[按鈕名稱]] 是畫面上真的有的字，build 時會檢查；對不上、漏了功能或沒寫改版紀錄，就不會產生網站。
      手機系統或別的程式上的字，寫一般的「」，並加到 help-check.mjs 的 OUTSIDE。 */
   const CHANGES = [
+    ['4.0', '2026-12-29', ['整個畫面換成清單的樣子：一件工作一行，要先處理的排最上面，每件只出現一次。', '更新進度直接點 0%、25%、50%、75% 或完成，再寫一句就好。', '換上新的顏色，每一頁都有插圖，沒有網路也看得到。', '選單留下常用的三個，其他收進「更多」。設定和報告的細節也先收起來，點開才看。']],
     ['3.2.2', '2026-12-29', ['加上隱私權說明，在第一次打開的畫面和「設定」最下面。']],
     ['3.2.1', '2026-12-29', ['修好電腦上選單底下多出來的捲軸。']],
     ['3.2', '2026-12-29', ['逾期的工作旁邊多了展延按鈕，可以直接延 1 天、延 1 週或自己選日期，也能寫原因。']],
@@ -2829,57 +2960,60 @@ if (typeof module !== 'undefined') module.exports = Merge;
   ];
   /* 這一頁在這台裝置上要從哪裡進去。手機底部的格子會跟著功能開關變 */
   function where(v) {
-    const n = PHONE.matches && document.querySelector(`#nav [data-v="${v}"]`);
-    if (n && n.classList.contains('x')) return `右下角 [[更多]] 裡的 [[${viewName(v)}]]`;
-    return n ? `下方的 [[${n.querySelector('.s').textContent}]]` : `上方的 [[${viewName(v)}]]`;
+    const n = document.querySelector(`#nav [data-v="${v}"]`);
+    if (n && n.classList.contains('x')) return `${moreAt()}裡的 [[${viewName(v)}]]`;
+    return n && PHONE.matches ? `下方的 [[${n.querySelector('.s').textContent}]]` : `上方的 [[${viewName(v)}]]`;
   }
+  const moreAt = () => (PHONE.matches ? '右下角 [[更多]] ' : '上方 [[更多]] ');
+  /* 設定裡的一格：先進設定，再打開那一格 */
+  const setAt = t => `${where('settings')}，打開 [[${t}]]`;
   const ol = (...x) => `<ol>${x.filter(Boolean).map(s => `<li>${s}</li>`).join('')}</ol>`, ul = (...x) => `<ul>${x.filter(Boolean).map(s => `<li>${s}</li>`).join('')}</ul>`, para = s => `<p>${s}</p>`;
-  const plusBtn = () => (PHONE.matches ? '按下方中間的藍色加號' : '點最上面的輸入框');
-  const openTask = () => (PHONE.matches ? `到${where('update')}，點那件工作打開，再按 [[改期限或內容]]` : '點工作的名稱');
+  const plusBtn = () => (PHONE.matches ? '按下方中間的藍色加號' : '按右上角的 [[新增工作]]');
+  const openTask = () => `到${where('update')}，點工作的名稱`;
   /* [編號, 分類, 標題, 內容, 相關的頁, 要哪個功能開著才顯示] */
   const HELP = [
     ['start', '開始用', '第一次用，照這三步做', () => ol(`加入同仁：到總覽按 [[新增人員]]，填姓名${on('hours') ? '和每週可以安排的時數' : ''}。`, `記下工作：${plusBtn()}，打一句話，按 [[加入]]。`, `更新進度：到${where('update')}，寫一句做了什麼，最後按 [[全部儲存]]。`) + para('想先練習，可以在還沒有資料的時候按 [[示範：帶 2 人]] 或 [[示範：帶 5 人]]。看完按 [[清掉示範資料]]。'), 'home'],
-    ['daily', '開始用', '每天打開，先看總覽', () => ul('最上面的數字是逾期、今天到期、卡住和沒分配的件數，點一下只看那一種。', '[[先處理]] 是要先關心的工作，點一下就能更新進度。', '點同仁的名字，會看到這個人手上所有的事。', on('routine') && '今天的例行工作也在這一頁，做完打勾。') + para('沒有打開網頁就不會提醒，所以請每天打開看一次。'), 'home'],
+    ['daily', '開始用', '每天打開，先看總覽', () => ul('[[要先處理]] 排在最上面，順序是逾期、今天到期、卡住、還沒分配。', '其他的在 [[照進度]]，期限近的在前面。', '點工作名稱或 [[更新]] 就能改進度。', on('routine') && '打開 [[今天的例行工作]]，做完打勾。', '點下面同仁的名字，會看到這個人手上所有的事。') + para('沒有打開網頁就不會提醒，所以請每天打開看一次。'), 'home'],
     ['homescreen', '開始用', '放到手機或平板的主畫面', () => ul('<b>iPad 和 iPhone：</b>用 Safari 打開網址，按分享鈕，選「加入主畫面」。', '<b>安卓手機：</b>用 Chrome 打開網址，按右上角的選單，選「加到主畫面」。') + para('<b>iPad 和 iPhone 只存在這台裝置的話，一定要先加到主畫面，再從主畫面打開來輸入資料。</b>主畫面和 Safari 的資料是分開的，直接在 Safari 裡用，一陣子沒打開，資料可能會被清掉。')],
 
     ['add', '記工作', '新增一件工作', () => ol(`${plusBtn()}，打一句話，例如「志強盤點倉庫下週五」。`, `看一下下面抓到的人${on('hours') ? '、日期和時數' : '和日期'}對不對，不對就用點的改。`, '按 [[加入]]。') + para('人和日期都可以先不填，之後再補。選過的人會留給下一件用，要換人再點別人。')],
     ['voice', '記工作', '用說的輸入', () => ol('按輸入框旁邊的麥克風。第一次會先說明聲音怎麼處理，按 [[知道了，開始說]]。', '瀏覽器問能不能用麥克風時，選「允許」。', '說完會自動停，檢查文字對了再存。') + para('有些瀏覽器不能用網頁麥克風。手機可以改按鍵盤上的麥克風，Windows 電腦按「Windows 鍵 + H」。聲音會交給瀏覽器或手機的廠商轉成文字。'), '', ['voice']],
-    ['paste', '記工作', '一次加入好幾件', () => ol(`${PHONE.matches ? '按藍色加號，再' : '在輸入框旁邊'}按 [[一次貼上多件]]。`, '把 Excel 或 LINE 的內容貼進去，一行一件，按 [[拆成一件一件]]。', `檢查每一件的人${on('hours') ? '、日期和時數' : '和日期'}，不要的取消勾選，再按下面的加入。`), '', ['paste']],
+    ['paste', '記工作', '一次加入好幾件', () => ol(`${PHONE.matches ? '按藍色加號，再' : '按 [[新增工作]]，再'}按 [[一次貼上多件]]。`, '把 Excel 或 LINE 的內容貼進去，一行一件，按 [[拆成一件一件]]。', `檢查每一件的人${on('hours') ? '、日期和時數' : '和日期'}，不要的取消勾選，再按下面的加入。`), '', ['paste']],
     ['assign', '記工作', '分配工作，或改給別人', () => (on('assign') ? ol(`到${where('assign')}，點一件還沒分配的工作。`, `看每個人${on('hours') ? '還有多少空檔' : '手上有幾件'}，按要給的那個人。`) + para(`要改給別人，也是在這一頁：點那個人手上的工作，再按要給誰。${TOUCH ? '' : '也可以直接用拖的。'}`) : ol(`${openTask()}。`, '在 [[負責人]] 選人，按 [[儲存]]。')) + para('換過誰負責，都會留在這件工作的紀錄裡。'), 'assign'],
-    ['update', '記工作', '更新進度', () => ol(`到${where('update')}。${PHONE.matches ? '點一件工作打開。' : ''}`, '拉進度，寫一句做了什麼。做完了就按 [[完成]]。', '全部改好後，按最下面的 [[全部儲存]]。') + para('今天沒有變化的，勾 [[確認過，沒變化]]。忘了更新，打開 [[篩選、補登以前的日期]]，選日期就能補。'), 'update'],
+    ['update', '記工作', '更新進度', () => ol(`到${where('update')}，每件工作點現在做到哪裡：0%、25%、50%、75% 或 [[完成]]。`, '想寫的話，寫一句做了什麼。', '全部改好後，按最下面的 [[全部儲存]]。') + para('打開那件工作旁邊的箭頭，可以把進度調細一點、勾 [[卡住]] 寫原因，或勾 [[確認過，沒變化]]。') + para('忘了更新的話，打開最下面的 [[篩選、補登以前的日期]]，選日期就能補。'), 'update'],
     ['stuck', '記工作', '工作卡住了', () => para('更新進度時勾 [[卡住]]，寫下在等誰或等什麼。總覽會一直提醒你，等問題解決，把勾拿掉再儲存就好。'), 'update'],
     ['due', '記工作', '改期限、改內容或刪除', () => ol(`${openTask()}。`, '改好後按 [[儲存]]。改日期時可以寫原因，之後查得到改過幾次。') + para('不要這件工作了，按 [[刪除工作]]，進度紀錄會一起刪掉。做完的工作不用刪，年度統計才算得到。')],
-    ['extend', '記工作', '工作逾期了，要往後延', () => ol(`在總覽的 [[先處理]]，或到${where('update')}，按逾期工作旁邊的 [[展延]]。`, '選延 1 天、延 1 週，或自己選日期。原因可以寫，也可以留空。', '按 [[確定展延]]。') + para(`天數從今天開始算。遇到週末、${on('holiday') ? '國定假日' : '假日'}${on('leave') ? '或負責人請假' : ''}，會自動再往後排。`) + para(`原本的日期和原因都會留在這件工作的紀錄裡${on('month') ? '，月報也會算進當月延期' : ''}。按錯了，馬上按 [[復原]] 就好。`)],
-    ['reopen', '記工作', '按錯完成了', () => para('剛按完的話，直接按畫面下方跳出來的 [[復原]]。') + para('已經過了一段時間，就到總覽點那位同仁，在最下面的已完成裡找到工作，按 [[改回進行中]]。'), 'home'],
-    ['routine', '記工作', '例行工作', () => ul(`一項一項加：到${where('routines')}，按 [[新增]]，選每天、每週或每月。`, '很多項一起加：按 [[下載範本]]，用 Excel 填好，再按 [[上傳 Excel]]。', '輪到的那天會出現在總覽，做完打勾。漏勾的可以按那一項的 [[紀錄]] 補。', '不再做了就按 [[編輯]] 填結束日期，不要刪除，以前的紀錄才會留著。') + para(`每天要做的會排在週一到週五${on('holiday') ? '，國定假日會跳過' : '，國定假日也照排'}。`), 'routines', ['routine']],
-    ['leave', '記工作', '登記請假', () => ul('一筆一筆加：在總覽點同仁，按 [[請假]]，填日期後按 [[加入請假]]。', `很多筆一起加：到${where('settings')}，按 [[下載請假表範本]]，填好後按 [[上傳請假表]]。`) + para(`工作的期限撞到請假，總覽會提醒。${on('hours') ? '請假的時間也會從空檔裡扣掉。' : ''}`), 'home', ['leave']],
-    ['holiday', '記工作', '國定假日和公司放假', () => para('國定假日會自動扣掉，那天不算上班日。') + ul(`公司多放一天，或放假日要上班：到${where('settings')}按 [[看放假日]]，選日期後按 [[加入這一天]]。`, '政府公告的日子要照常上班，在清單裡按 [[改成上班]]。', '放假日全部都要上班的話，到 [[功能開關]] 把 [[國定假日]] 關掉。') + para(`現在放進來的是 ${Object.keys(Core.HOLIDAYS).join('、')} 年，依行政院人事行政總處的公告。更後面的年度要等公告後改版才會有，之前只扣週六、週日。`), 'settings', ['holiday']],
+    ['extend', '記工作', '工作逾期了，要往後延', () => ol(`在總覽的 [[要先處理]] 裡，按逾期工作旁邊的 [[展延]]。`, '選延 1 天、延 1 週，或自己選日期。原因可以寫，也可以留空。', '按 [[確定展延]]。') + para(`天數從今天開始算。遇到週末、${on('holiday') ? '國定假日' : '假日'}${on('leave') ? '或負責人請假' : ''}，會自動再往後排。`) + para('還沒分配給人的，到 [[分配工作]] 頁按 [[展延]]。') + para(`原本的日期和原因都會留在這件工作的紀錄裡${on('month') ? '，月報也會算進當月延期' : ''}。按錯了，馬上按 [[復原]] 就好。`)],
+    ['reopen', '記工作', '按錯完成了', () => para('剛按完的話，直接按畫面下方跳出來的 [[復原]]。') + para('已經過了一段時間，就到總覽點那位同仁，打開 [[已完成]] 找到工作，按 [[改回進行中]]。'), 'home'],
+    ['routine', '記工作', '例行工作', () => ul(`一項一項加：到${where('routines')}，按 [[新增]]，選每天、每週或每月。`, '很多項一起加：在同一頁打開 [[用 Excel 一次加很多項]]，按 [[下載範本]]，用 Excel 填好，再按 [[上傳 Excel]]。', '輪到的那天會出現在總覽，做完打勾。漏勾的可以按那一項的 [[紀錄]] 補。', '不再做了就按 [[編輯]] 填結束日期，不要刪除，以前的紀錄才會留著。') + para(`每天要做的會排在週一到週五${on('holiday') ? '，國定假日會跳過' : '，國定假日也照排'}。`), 'routines', ['routine']],
+    ['leave', '記工作', '登記請假', () => ul('一筆一筆加：在總覽點同仁，按 [[請假]]，填日期後按 [[加入請假]]。', `很多筆一起加：到${setAt('人員')}，按 [[下載請假表範本]]，填好後按 [[上傳請假表]]。`) + para(`工作的期限撞到請假，總覽會提醒。${on('hours') ? '請假的時間也會從空檔裡扣掉。' : ''}`), 'home', ['leave']],
+    ['holiday', '記工作', '國定假日和公司放假', () => para('國定假日會自動扣掉，那天不算上班日。') + ul(`公司多放一天，或放假日要上班：到${setAt('放假日')}，按 [[看放假日]]，選日期後按 [[加入這一天]]。`, '政府公告的日子要照常上班，在清單裡按 [[改成上班]]。', '放假日全部都要上班的話，在設定打開 [[功能開關]]，把 [[國定假日]] 關掉。') + para(`現在放進來的是 ${Object.keys(Core.HOLIDAYS).join('、')} 年，依行政院人事行政總處的公告。更後面的年度要等公告後改版才會有，之前只扣週六、週日。`), 'settings', ['holiday']],
     ['hours', '記工作', '預估時數怎麼填', () => para('抓大概就好，半天填 4，一天填 8，之後可以改。') + para(`填了才算得出誰還有空。算法是每週可以安排的時數，減掉${on('routine') ? '例行工作、' : ''}${on('leave') ? '請假和' : ''}手上工作剩下的時間。沒填的不會算進去，空檔會看起來比較多。`), '', ['hours']],
 
-    ['week', '看狀況、做報告', '看每個人這幾週的工作', () => para(`到${where('week')}。${on('hours') ? '每個人第一排是當天排了幾小時，太滿的會標紅。' : '每件工作從開始排到期限，逾期和卡住的顏色不一樣。'}點一件工作可以打開來改。`) + para(`上面可以選看幾週，也可以往前、往後翻，按 [[本週]] 回到現在。`), 'week', ['week']],
-    ['meet', '看狀況、做報告', '準備週會', () => ol(`到${where('meet')}${on('month') ? '，選 [[週會重點]]' : ''}，點一位同仁。`, '上面是上週完成、卡住和快到期的工作。', `下${PHONE.matches ? '面' : '面或右邊'}有整理好的文字，可以先改，再按 [[複製文字]] 貼給同仁。`) + para('文字不會帶出你的評語、說明和進度紀錄。卡住的原因會寫進去，傳之前請看一遍。'), 'meet', ['meet']],
+    ['week', '看狀況、做報告', '看每個人這幾週的工作', () => para(`到${where('week')}。${on('hours') ? '那天排太多會標「滿」。' : '紅色是逾期，黃色是卡住。'}點一件工作可以打開來改。`) + para(`上面可以選看幾週，也可以往前、往後翻，按 [[本週]] 回到現在。`), 'week', ['week']],
+    ['meet', '看狀況、做報告', '準備週會', () => ol(`到${where('meet')}${on('month') ? '，選 [[週會重點]]' : ''}，點一位同仁。`, '會列出上週完成、卡住和快到期的工作。', '打開最下面的「複製成文字」，可以先改，再按 [[複製文字]] 貼給同仁。') + para('文字不會帶出你的評語、說明和進度紀錄。卡住的原因會寫進去，傳之前請看一遍。'), 'meet', ['meet']],
     ['month', '看狀況、做報告', '做月報', () => ol(`到${where('meet')}${on('meet') ? '，選 [[月報]]' : ''}。`, '選月份，可以看全部的人，也可以只看一個人。', '按 [[匯出 Excel]] 或 [[列印或存成 PDF]]。'), 'meet', ['month']],
     ['report', '看狀況、做報告', '做年度報告、寫評語', () => ol(`到${where('report')}，選年度和人員。`, '在每個人下面寫評語。寫完點一下別的地方，就會存好。', '按 [[匯出 Excel]] 或 [[列印或存成 PDF]]。評語會一起印出來。') + para('要給同仁看之前，記得先確認評語能不能給對方看。'), 'report', ['report']],
-    ['search', '看狀況、做報告', '找以前的工作', () => para(`${PHONE.matches ? '按右上角的放大鏡' : '在上方的搜尋框'}打人名、工作名稱，或寫過的內容。做完的工作也找得到。`)],
+    ['search', '看狀況、做報告', '找以前的工作', () => para(`${PHONE.matches ? '按右上角的放大鏡，' : '在上方的搜尋框'}打人名、工作名稱，或寫過的內容。做完的工作也找得到。`)],
 
-    ['people', '人員', '新增、修改或停用同仁', () => ul('新增：在總覽按 [[新增人員]]。', `修改：到${where('settings')}，在那個人旁邊按 [[編輯]]。`, `離職或調走：按 [[編輯]]，再按 [[停用或刪除]]。沒做完的工作會放回待分配${on('routine') ? '，例行工作可以選誰接手' : ''}，以前的紀錄都會留著。`, '回來了：一樣按 [[編輯]]，再按 [[恢復使用]]。'), 'settings'],
+    ['people', '人員', '新增、修改或停用同仁', () => ul('新增：在總覽按 [[新增人員]]。', `修改：到${setAt('人員')}，在那個人旁邊按 [[編輯]]。`, `離職或調走：按 [[編輯]]，再按 [[停用或刪除]]。沒做完的工作會放回待分配${on('routine') ? '，例行工作可以選誰接手' : ''}，以前的紀錄都會留著。`, '回來了：一樣按 [[編輯]]，再按 [[恢復使用]]。'), 'settings'],
 
     ['me', '人員', '你自己也有工作要記', () => para('把自己也加成一位人員就好：按 [[新增人員]]，填自己的名字，勾選[[這是我自己]]。') + para('之後打「我明天交週報」，就會記給自己。你的工作一樣會有提醒，也會算進週會、月報和年度統計。'), 'home'],
 
-    ['store', '資料和備份', '資料存在哪裡', () => ul('<b>[[存在我的 Google 雲端硬碟]]：</b>用同一個帳號登入，手機、平板和電腦會看到同一份。', '<b>[[只存在這台裝置]]：</b>不用登入，資料不會上傳，別台看不到。清除瀏覽資料或裝置壞掉，資料就會不見，所以要固定備份。') + para(WHO && !window.PREVIEW ? `你現在用的是${isLocal() ? '只存在這台裝置' : ' Google 雲端硬碟'}。` : '') + para('兩種都一樣，做網站的人看不到你的資料。用雲端之前，請先確認公司允許把工作資料放在上面。') + para('從只存這台改成雲端：到設定打開 [[想讓手機、平板、電腦自動同步]]，按 [[改存到 Google 雲端硬碟]]。從雲端改成只存這台：先按 [[下載備份檔]]，再按 [[登出這台裝置]]，選 [[只存在這台裝置]]，然後按 [[帶進備份檔]]。'), 'settings'],
-    ['backup', '資料和備份', '備份，還有把備份帶回來', () => ul(`備份：到${where('settings')}，按 [[下載備份檔]]。只存在這台的話，超過 7 天沒備份，總覽會提醒。`, '帶回來：按 [[帶進備份檔]]，選那個檔案。') + para('這台已經有資料時，會和備份合在一起。已經帶過的舊備份，不會蓋掉後來的修改。真的想回到備份當時的樣子，才選 [[整份換成備份的內容]]。') + para('備份檔裡有同仁的資料，請收好，不要傳給別人。用電腦版 Edge 或 Chrome、又只存在這台時，可以按 [[選擇自動備份資料夾]]，之後有修改的日子會自動存一份。') + para('看到[[剛才的變更沒有存成功，這台裝置的空間可能滿了。]]時，先不要關網頁，按 [[下載備份檔]]，再清出這台裝置的空間。看到[[這台上次的資料讀不到。]]時，存在雲端的會自動拿回來，只存這台的請按 [[帶進備份檔]]。'), 'settings'],
-    ['carry', '資料和備份', '只存這台時，帶到另一台', () => ol(`在這台：到${where('settings')}，按 [[帶到另一台裝置]]，再按 [[傳送檔案]] 或 [[下載檔案]]。`, 'iPhone 和 iPad 之間用 AirDrop 傳，安卓之間用快速分享。不同廠牌的，用傳輸線接電腦轉。', '在另一台：打開同一個網址，按 [[帶進備份檔]]。') + para('兩台不會自動更新。最好固定用一台當主要的，要換一台改之前，先把資料帶過去。'), 'settings'],
-    ['offline', '資料和備份', '沒有網路，或要重新連線', () => para('沒有網路也能繼續用，修改會先存在這台裝置。這台要先在有網路時打開過一次。') + para(`存在雲端的話，連上網路會自動上傳。Google 的登入大約一小時會到期，看到 [[請重新連線]] 時，按 [[按一下重新連線]] 就好，修改不會不見。${PHONE.matches ? '右上角的雲朵' : '右上角'}會顯示有沒有存好。`)],
+    ['store', '資料和備份', '資料存在哪裡', () => ul('<b>[[存在我的 Google 雲端硬碟]]：</b>用同一個帳號登入，手機、平板和電腦會看到同一份。', '<b>[[只存在這台裝置]]：</b>不用登入，資料不會上傳，別台看不到。清除瀏覽資料或裝置壞掉，資料就會不見，所以要固定備份。') + para(WHO && !window.PREVIEW ? `你現在用的是${isLocal() ? '只存在這台裝置' : ' Google 雲端硬碟'}。` : '') + para('兩種都一樣，做網站的人看不到你的資料。用雲端之前，請先確認公司允許把工作資料放在上面。') + para('從只存這台改成雲端：在設定的 [[資料和備份]] 裡，打開 [[想讓手機、平板、電腦自動同步]]，按 [[改存到 Google 雲端硬碟]]。從雲端改成只存這台：先按 [[下載備份檔]]，再按 [[登出這台裝置]]，選 [[只存在這台裝置]]，然後按 [[帶進備份檔]]。'), 'settings'],
+    ['backup', '資料和備份', '備份，還有把備份帶回來', () => ul(`備份：到${setAt('資料和備份')}，按 [[下載備份檔]]。只存在這台的話，超過 7 天沒備份，總覽會提醒。`, '帶回來：按 [[帶進備份檔]]，選那個檔案。') + para('這台已經有資料時，會和備份合在一起。已經帶過的舊備份，不會蓋掉後來的修改。真的想回到備份當時的樣子，才選 [[整份換成備份的內容]]。') + para('備份檔裡有同仁的資料，請收好，不要傳給別人。用電腦版 Edge 或 Chrome、又只存在這台時，可以按 [[選擇自動備份資料夾]]，之後有修改的日子會自動存一份。') + para('看到[[剛才的變更沒有存成功，這台裝置的空間可能滿了。]]時，先不要關網頁，按 [[下載備份檔]]，再清出這台裝置的空間。看到[[這台上次的資料讀不到。]]時，存在雲端的會自動拿回來，只存這台的請按 [[帶進備份檔]]。'), 'settings'],
+    ['carry', '資料和備份', '只存這台時，帶到另一台', () => ol(`在這台：到${setAt('資料和備份')}，按 [[帶到另一台裝置]]，再按 [[傳送檔案]] 或 [[下載檔案]]。`, 'iPhone 和 iPad 之間用 AirDrop 傳，安卓之間用快速分享。不同廠牌的，用傳輸線接電腦轉。', '在另一台：打開同一個網址，按 [[帶進備份檔]]。') + para('兩台不會自動更新。最好固定用一台當主要的，要換一台改之前，先把資料帶過去。'), 'settings'],
+    ['offline', '資料和備份', '沒有網路，或要重新連線', () => para('沒有網路也能繼續用，修改會先存在這台裝置。這台要先在有網路時打開過一次。') + para(`存在雲端的話，連上網路會自動上傳。Google 的登入大約一小時會到期，看到 [[請重新連線]] 時，按 [[按一下重新連線]] 就好，修改不會不見。右上角的雲朵是綠點，表示存好了。`)],
     ['conflict', '資料和備份', '兩邊改了同一個地方', () => para('最上面會並列兩邊寫的內容，看要留哪一個，按一下就好。還沒選之前，其他工作可以照常用。')],
 
-    ['feats', '設定和回報', '關掉用不到的功能', () => para(`到${where('settings')}，在 [[功能開關]] 把不用的關掉，畫面會比較簡單。只是收起來，資料都還在，再打開就會回來。關掉的功能，這裡的說明也會跟著收起來。`), 'settings'],
-    ['remind', '設定和回報', '調整提醒的天數', () => para(`到${where('settings')}，在 [[提醒]] 填幾天內算快到期、幾天沒更新要提醒，再按 [[儲存提醒設定]]。`), 'settings'],
-    ['issue', '設定和回報', '回報問題', () => ol(`${PHONE.matches ? '按右下角 [[更多]] 裡的 [[回報問題]]' : '按右上角的 [[回報問題]]'}，寫下做了什麼、看到什麼。`, '要附截圖就按 [[選檔案]]。截圖裡有同仁姓名或公司資料的話，按 [[只送文字]] 就不會附上。', '按 [[送出]]。第一次要填回報碼，請問給你這個網站的人。') + para(`沒有網路時會先留著，連上後自動送。到${where('settings')}按 [[看回報清單]]，可以看送出了沒、處理到哪裡。`)],
-    ['wipe', '設定和回報', '清除全部資料', () => para(`到${where('settings')}最下面，按 [[清除全部資料]]。人員、工作和紀錄都會刪掉，刪之前會先下載一份備份檔。存在雲端的話，其他裝置也會一起清掉。`), 'settings']
+    ['feats', '設定和回報', '關掉用不到的功能', () => para(`到${setAt('功能開關')}，把不用的關掉，畫面會比較簡單。只是收起來，資料都還在，再打開就會回來。關掉的功能，這裡的說明也會跟著收起來。`), 'settings'],
+    ['remind', '設定和回報', '調整提醒的天數', () => para(`到${setAt('提醒')}，填幾天內算快到期、幾天沒更新要提醒，再按 [[儲存提醒設定]]。`), 'settings'],
+    ['issue', '設定和回報', '回報問題', () => ol(`按${moreAt()}裡的 [[回報問題]]，寫下做了什麼、看到什麼。`, '要附截圖就按 [[選檔案]]。截圖裡有同仁姓名或公司資料的話，按 [[只送文字]] 就不會附上。', '按 [[送出]]。第一次要填回報碼，請問給你這個網站的人。') + para(`沒有網路時會先留著，連上後自動送。到${setAt('問題回報')}，按 [[看回報清單]]，可以看送出了沒、處理到哪裡。`)],
+    ['wipe', '設定和回報', '清除全部資料', () => para(`到${setAt('清除資料')}，按 [[清除全部資料]]。人員、工作和紀錄都會刪掉，刪之前會先下載一份備份檔。存在雲端的話，其他裝置也會一起清掉。`), 'settings']
   ];
   const helpText = s => s.replace(/\[\[(.+?)\]\]/g, '<b class="lb">「$1」</b>').replace(/<b>(<b class="lb">.*?<\/b>)(.*?)<\/b>/g, '$1<b>$2</b>').replace(/<p><\/p>/g, '');
   const helpOn = h => !h[5] || h[5].every(on);
-  /* 在某一頁按問號，就先打開那一頁的說明 */
+  /* 在某一頁打開說明，就先看到那一頁的 */
   const HELP_FOR = { home: 'daily', update: 'update', week: 'week', assign: 'assign', meet: 'meet', routines: 'routine', report: 'report', settings: 'store', issues: 'issue', person: 'people' };
   function helpBody(gated) {
     const list = HELP.filter(helpOn), hid = HELP.filter(h => !helpOn(h)), opened = ui.help || (ui.help = { start: true });
@@ -2906,23 +3040,21 @@ if (typeof module !== 'undefined') module.exports = Merge;
     paintDirty();
   }
   const A = {
-    rawFile: () => download(`工作追蹤-原本的資料檔-${today}.json`, readKey(DAMAGED) || readKey(KEY) || '', 'application/json'), dropRaw: () => ask('刪除讀不到的那份？', '刪掉就拿不回來了。已經用備份檔或雲端把資料救回來，再刪。', '刪除', () => { LS.del(DAMAGED); render(); }),
     ...issueActs, ...helpActs, ...dayActs,
+    rawFile: () => download(`工作追蹤-原本的資料檔-${today}.json`, readKey(DAMAGED) || readKey(KEY) || '', 'application/json'), dropRaw: () => ask('刪除讀不到的那份？', '刪掉就拿不回來了。已經用備份檔或雲端把資料救回來，再刪。', '刪除', () => { LS.del(DAMAGED); render(); }),
     voice: (d, b) => voice(b), voiceYes: (d, b) => voiceYes(b), qWho: d => qWho(d.v), qName: d => qName(d.v, d.n), qDue: d => qDue(d.v), dueForm: d => dueForm(d.id), setDue: d => { dlg.querySelector('[name=due]').value = d.n; if (dlg.querySelector('.exts')) paintExtend(); }, extend: d => extendForm(d.id),
-    paste: () => pasteForm(), copyMeet, exportMonth, mode: d => { ui.mode = d.v; render(); top(); }, month: d => { ui.month = d.v; render(); }, meet: d => { ui.view = 'meet'; ui.meet = d.id; render(); top(); },
-    more: () => { hush(); const on = document.body.classList.toggle('more'); $('.morebtn').setAttribute('aria-expanded', on); }, tip: d => { if (d.t) toast(d.t); },
+    paste: () => pasteForm(), copyMeet, exportMonth, mode: d => { ui.mode = d.v; render(); top(); }, meet: d => { ui.view = 'meet'; ui.meet = d.id; render(); top(); },
+    more: () => { hush(); const on = document.body.classList.toggle('more'), b = $('.morebtn'); b.setAttribute('aria-expanded', on); $('#more').style.left = PHONE.matches ? '' : b.getBoundingClientRect().left + 'px'; if (on) $('#more button').focus({ preventScroll: true }); }, tip: d => { if (d.t) toast(d.t); },
     go: d => { hush(); quickClose(); ui.view = d.v; ui.sel = ''; render(); top(); }, person: d => { quickClose(); ui.view = 'person'; ui.person = d.id; close(); render(); top(); }, close,
     addPerson: () => personForm(), editPerson: d => personForm(d.id), reopen: d => reopenForm(d.id), personOff: d => personOff(d.id), personOn: d => { person(d.id).active = true; close(); save('已恢復使用'); },
-    quickHide: () => quickHide(), addVoice: () => { quickFocus(''); voice($('#qa .mic')); }, tab: d => { ui.tab = d.v; render(); }, pickf: d => { ui.pickf = ui.pickf === d.v ? '' : d.v; ui.tab = 'todo'; render(); },
-    openRow: d => { if (!PHONE.matches) return; const r = document.querySelector(`[data-row="${d.id}"]`), on = r.classList.toggle('open'); ui.openRow[d.id] = on; r.querySelector('.sr-x').setAttribute('aria-expanded', on); }, editFull: d => taskForm(d.id),
-    addTask: d => quickFocus(d.p || (ui.view === 'person' && person(ui.person).active ? ui.person : '')), editTask: (d, b) => (PHONE.matches && b && b.closest('.sr-t') ? A.openRow(d) : taskForm(d.id)),
+    quickHide: () => quickHide(),
+    openRow: d => { const r = document.querySelector(`[data-row="${d.id}"]`), on = r.classList.toggle('open'); ui.openRow[d.id] = on; r.querySelector('.sr-x').setAttribute('aria-expanded', on); },
+    addTask: d => quickFocus(d.p || (ui.view === 'person' && person(ui.person).active ? ui.person : '')), editTask: d => taskForm(d.id),
     delTask: d => ask('刪除這件工作？', '進度紀錄會一起刪除，年度報告也不會再列出。', '刪除', () => { S.tasks = S.tasks.filter(t => t.id !== d.id); save('已刪除'); }),
     delLog: d => ask('刪除這筆進度紀錄？', '目前進度會改用剩下最新的一筆。', '刪除', () => { const t = task(d.id); t.logs = t.logs.filter(l => l.id !== d.log); Core.recompute(t); save('已刪除'); }),
     progress: d => progressForm(d.id), setP: d => { const r = dlg.querySelector('[name=progress]'); r.value = d.n; $('#pv').textContent = d.n + '%'; }, setH: d => { dlg.querySelector('[name=hours]').value = d.n; },
-    draftDone: d => { const r = document.querySelector(`[data-row="${d.id}"]`); r.querySelector('[type=range]').value = 100; r.querySelector('output').textContent = '100%'; r.querySelector('.sr-x b').textContent = '100%'; setDraft(d.id, { p: 100 }); if (!TOUCH) r.querySelector('[data-d=n]').focus(); },
+    setRow: d => { paintRow(d.id, +d.n); setDraft(d.id, { p: +d.n }); }, toggleAll: () => { ui.all = !ui.all; render(); },
     saveDrafts, dropDrafts: () => { const b = JSON.stringify(drafts); dropDrafts(); render(); toast('已放棄這次的修改', () => { drafts = JSON.parse(b); keepDrafts(); render(); }); },
-    jump: d => { const el = document.getElementById('p-' + d.id); el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); const i = el.querySelector('[data-d=n]'); if (i && !TOUCH) i.focus({ preventScroll: true }); },
-    toggleAll: () => { ui.all = !ui.all; render(); },
     span: d => { ui.span = +d.n; render(); }, shift: d => { const mon = Core.add(today, -((Core.dow(today) + 6) % 7)); ui.from = +d.n ? Core.add(ui.from || mon, +d.n) : ''; render(); },
     sel: d => { ui.sel = ui.sel === d.id ? '' : d.id; paintFit(); if (PHONE.matches) $('#deal').scrollIntoView(); }, give: d => assignTo(ui.sel, d.id), featAll: () => { FEATURES.forEach(([k]) => { S.settings['off_' + k] = false; }); save('功能都打開了'); }, pickAssign: d => { if (!on('assign')) return taskForm(d.id, { assign: true }); ui.view = 'assign'; ui.sel = d.id; render(); top(); },
     addRoutine: d => routineForm(null, d.p), editRoutine: d => routineForm(d.id), ticks: d => ticksForm(d.id),
@@ -2937,14 +3069,24 @@ if (typeof module !== 'undefined') module.exports = Merge;
     clearDemo: () => ask('清掉示範資料？', '示範期間輸入的內容也會一起刪除。', '清掉', reset), wipe: () => ask('清除全部資料？', '所有人員、工作和紀錄都會刪除。' + (isLocal() ? '' : '雲端和其他裝置也會一起清掉，') + '問題回報會留著。會先下載一份備份檔，需要時可以還原。', '清除', () => { if (!empty()) backupFile(); reset(); }),
     hit: d => { $('#q').value = ''; paintHits(); A[d.k](d); }
   };
-  document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) A[b.dataset.a](b.dataset, b); if (!e.target.closest('.find')) $('#hits').hidden = true; if (!e.target.closest('nav .morebtn')) document.body.classList.remove('more'); });
+  /* 進度一改，按鈕、滑桿和數字要一起變 */
+  function paintRow(id, v) {
+    const r = document.querySelector(`[data-row="${id}"]`), pct = r.querySelector('.pct'); r.querySelector('[type=range]').value = v; r.querySelector('output').textContent = v + '%';
+    pct.textContent = `做到 ${v}%`; pct.hidden = STEPS.includes(v); r.querySelectorAll('.steps5 button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === v));
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) A[b.dataset.a](b.dataset, b); if (!e.target.closest('.find')) $('#hits').hidden = true; if (!e.target.closest('nav .morebtn')) document.body.classList.remove('more'); if (e.target === document.body && document.body.classList.contains('adding')) quickHide(); });
+  document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.f; if (k) (ui.f = ui.f || {})[k] = e.target.open; }, true);
+  /* 列印時，收起來的內容也要印出來 */
+  let shut = [];
+  addEventListener('beforeprint', () => { shut = [...document.querySelectorAll('#view .rep details:not([open]),#view details.mrep:not([open])')]; shut.forEach(d => { d.open = true; }); });
+  addEventListener('afterprint', () => { shut.forEach(d => { d.open = false; }); shut = []; });
   document.addEventListener('input', e => {
     const x = e.target, k = x.dataset.d, id = x.dataset.id;
     if (x.id === 'q') return paintHits();
     if (x.name === 'progress') { $('#pv').textContent = x.value + '%'; return; }
     if (x.name === 'due' && dlg.querySelector('.exts')) return paintExtend();
     if (x.dataset.review) { S.reviews[x.dataset.review] = x.value; return; }
-    if (k === 'p') { x.parentNode.querySelector('output').textContent = x.value + '%'; const r = x.closest('.sr'); r.querySelector('.sr-x b').textContent = x.value + '%'; r.querySelector('.pb i').style.width = x.value + '%'; setDraft(id, { p: +x.value }); }
+    if (k === 'p') { paintRow(id, +x.value); setDraft(id, { p: +x.value }); }
     else if (k === 'n') setDraft(id, { n: x.value });
     else if (k === 'b') setDraft(id, { b: x.value });
   });
@@ -2973,7 +3115,9 @@ if (typeof module !== 'undefined') module.exports = Merge;
     if (e.key === 'Enter' && x.tagName === 'INPUT' && x.closest('.prow,.fill')) return e.preventDefault();   // 改到一半按 Enter 不要直接送出
     if ((e.ctrlKey || e.metaKey) && e.key === 's' && dirtyIds().length && !dlg.open) { e.preventDefault(); saveDrafts(); }
     else if (e.key === '/' && !typing && !dlg.open) { e.preventDefault(); $('#q').focus(); }
-    else if (e.key === 'Enter' && x.dataset.d) { e.preventDefault(); const all = [...document.querySelectorAll('[data-d=n]')], i = all.findIndex(n => n.dataset.id === x.dataset.id); (all[i + 1] || $('#savebar .main')).focus(); }
+    else if (e.key === 'Enter' && x.dataset.d) { e.preventDefault(); const all = [...document.querySelectorAll('[data-d=n]')], nx = all[all.findIndex(n => n.dataset.id === x.dataset.id) + 1]; if (!nx) $('#savebar .main').focus(); else nx.focus(); }
+    else if (e.key === 'Escape' && !dlg.open && document.body.classList.contains('more')) { document.body.classList.remove('more'); $('.morebtn').focus(); }
+    else if (e.key === 'Escape' && !dlg.open && document.body.classList.contains('adding')) quickHide();
     else if (x.closest('.find')) {
       const hs = [...document.querySelectorAll('#hits button')], i = hs.indexOf(x);
       if (e.key === 'Escape') { $('#q').value = ''; paintHits(); $('#q').blur(); }
@@ -3000,10 +3144,10 @@ if (typeof module !== 'undefined') module.exports = Merge;
   addEventListener('focus', newDay); document.addEventListener('visibilitychange', newDay); setInterval(newDay, 60000);
 
   load(); lastJSON = JSON.stringify(S);
-  addEventListener('pagehide', flush); document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
-  addEventListener('beforeunload', e => { if (saveFailed) e.preventDefault(); });
   try { drafts = JSON.parse(localStorage.getItem(DRAFT)) || {}; } catch (e) { drafts = {}; }
   PHONE.addEventListener('change', () => render());
+  addEventListener('pagehide', flush); document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
+  addEventListener('beforeunload', e => { if (saveFailed) e.preventDefault(); });
   /* 萬一資料讓畫面畫不出來，至少要能把資料拿出來 */
   try { render(); } catch (e) { noteErr(e, '開啟'); $('#view').innerHTML = '<div class="note bad"><b>畫面打不開，但資料還在這台。</b><p>請先下載原本的資料檔，再把問題告訴做網站的人。</p><button data-a="rawFile">下載原本的資料檔</button></div>'; }
   Cloud.start(); Backup.init(); loadIssues().then(() => sendIssues());
