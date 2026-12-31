@@ -1235,7 +1235,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
 </script>
 <script>(() => {
   /* 網站版：每個 Google 帳號在這台裝置上各有一份副本，互不混用。正式上線時把 TEST 改成 false */
-  const VERSION = '4.2.2', VERSION_DATE = '2026-12-31';
+  const VERSION = '4.2.3', VERSION_DATE = '2026-12-31';
   const INAPP = /Line\/|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(navigator.userAgent);   // 聊天軟體裡的瀏覽器
   const TEST = false, CLIENT_ID = window.CLIENT_ID || '';
   let WHO = null; try { WHO = JSON.parse(localStorage.getItem('wtw-who')); } catch (e) { /* 尚未登入 */ }
@@ -1309,8 +1309,12 @@ if (typeof module !== 'undefined') module.exports = Merge;
     if (saveFailed) return toast('這次沒有存成功，請先下載備份檔');
     if (msg) toast(msg, prev === lastJSON ? null : () => { S = Merge.merge3(JSON.parse(after), JSON.parse(prev), S).state; if (back) { drafts = JSON.parse(back); keepDrafts(); } save('已復原'); });
   }
+  /* 重新載入整頁。要先擋住「關視窗時自動退回一步」：兩個同時發生，瀏覽器會取消重新載入，畫面就停在原地（登出沒反應） */
+  let leaving = false;
+  const restart = () => { leaving = true; location.reload(); };
   /* 切到別的程式或關掉網頁前，把打到一半的評語也存起來。開著視窗時不併別的分頁，免得視窗裡的對不上 */
   function flush() {
+    if (leaving) return;
     if (saveFailed || (JSON.stringify(S) === lastJSON) || (dlg.open && readKey(KEY) !== disk)) return;
     absorb(); store(); Cloud.queue();
   }
@@ -1910,7 +1914,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
     if (over) { if (!h.o) history.pushState(now, ''); } else if (!h.v || h.o) { if (h.v !== now.v || h.p !== now.p) history.replaceState(now, ''); } else history.pushState(now, '');
   }
   let backing = false;   // 關視窗時自己退回的那一步，不是使用者按返回
-  const untrail = () => setTimeout(() => { if (history.state && history.state.o && !dlg.open && !document.body.classList.contains('adding')) { backing = true; history.back(); } }, 0);
+  const untrail = () => setTimeout(() => { if (!leaving && history.state && history.state.o && !dlg.open && !document.body.classList.contains('adding')) { backing = true; history.back(); } }, 0);
   addEventListener('popstate', e => {
     const h = e.state; if (!h || !h.v) return;
     if (backing) { backing = false; if (dlg.open || (document.body.classList.contains('adding'))) trail(true); return; }   // 這時剛好又開了視窗，不要關掉它
@@ -2620,7 +2624,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
     let status = 'start', why = '', timer, tries = 0, wait = 0, lastInput = 0, running = null;
     /* 這台空間滿了，同步要用的記錄就先放在記憶體，資料照樣能上雲端 */
     const mem = {}, get = k => (k in mem ? mem[k] : LS.get(k));
-    const put = (k, v) => { try { LS.set(k, v); delete mem[k]; return true; } catch (e) { mem[k] = v; return false; } };
+    const put = (k, v) => { if (leaving) return false; try { LS.set(k, v); delete mem[k]; return true; } catch (e) { mem[k] = v; return false; } };
     /* 「上次同步到哪」一定要等資料本身真的存進這台才寫，順序反了，下次打開會被當成使用者刪了資料 */
     function mark(base, m) {
       if (disk === lastJSON && disk && put(K.base, base)) { put(K.rev, m); return; }
@@ -2661,17 +2665,28 @@ if (typeof module !== 'undefined') module.exports = Merge;
           try {
             const u = (await call('drive/v3/about?fields=user(permissionId,emailAddress)')).user;
             if (isLocal()) await moveTo(u.permissionId);
-            if (!WHO || WHO.id !== u.permissionId) { LS.set('wtw-who', { id: u.permissionId, email: u.emailAddress }); return location.reload(); }
+            if (!WHO || WHO.id !== u.permissionId) { LS.set('wtw-who', { id: u.permissionId, email: u.emailAddress }); return restart(); }
             gate(''); sync();
           } catch (e) { fail(e); toast('連線沒有成功，請再按一次'); }
         },
         error_callback: e => toast(e.type === 'popup_failed_to_open' ? '登入視窗被擋住了，請允許這個網站開新視窗' : '登入視窗已關閉，還沒連上')
       }).requestAccessToken(WHO && !isLocal() && !other ? { prompt: '', login_hint: WHO.email } : { prompt: 'select_account' });
     }
+    /* 登出會清掉這台的副本，所以一定要先確定每個修改都在雲端 */
     function signOut() {
-      ask('登出這台裝置？', (pending() ? '這台還有修改沒有存到雲端，登出就會不見。建議先按取消，連上雲端後再登出。' : '資料會留在你的雲端硬碟，這台裝置上的副本會清掉。') + (issues.length ? `問題回報的清單會留在這台，不想留的話請先到「設定」裡刪除。` : ''), '登出', () => {
-        Object.keys(localStorage).filter(k => k.startsWith(KEY)).forEach(k => LS.del(k)); drop(K.token); LS.del('wtw-who'); clearTimeout(timer); location.reload();
-      });
+      const n = dirtyIds().length;
+      if (n) return ask('還有進度沒儲存', `更新進度裡有 ${n} 件改了還沒儲存。先儲存或放棄，再登出。`, '去看看', () => { ui.view = 'update'; render(); });
+      ask('登出這台裝置？', '資料會留在你的雲端硬碟，這台裝置上的副本會清掉。' + (issues.length ? '問題回報的清單會留在這台，不想留的話請先到「設定」裡刪除。' : ''), '登出', () => { setTimeout(leave, 60); });   // 等這個視窗關好，免得接著開的視窗一起被關掉
+    }
+    async function leave() {
+      if (pending()) toast('正在把最後的修改存到雲端');
+      for (const end = Date.now() + 15000; pending() && token() && navigator.onLine && Date.now() < end;) { await sync(); if (pending()) await new Promise(r => setTimeout(r, 600)); }
+      if (!pending()) return forget();
+      ask('還有修改沒存到雲端', '現在連不上雲端，登出後這些修改會不見。可以先取消，連上再登出；或先下載備份檔，之後再帶回來。', '下載備份檔再登出', () => { backupFile(); setTimeout(forget, 1200); });
+    }
+    function forget() {
+      clearTimeout(timer); leaving = true;
+      Object.keys(localStorage).filter(k => k.startsWith(KEY)).forEach(k => LS.del(k)); drop(K.token); LS.del('wtw-who'); restart();
     }
 
     /* 只存這台裝置：不連雲端。之後改存雲端時，把這台的資料併進那個帳號 */
@@ -2687,7 +2702,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
     }
     function useLocal() {
       if (window.PREVIEW) { WHO.local = true; set('local'); gate(''); if (empty()) demo('five'); return render(); }
-      LS.set('wtw-who', { id: 'local', local: true, email: '' }); location.reload();
+      LS.set('wtw-who', { id: 'local', local: true, email: '' }); restart();
     }
     function toCloud() { ask('改存到 Google 雲端硬碟？', '登入後，這台的資料會搬到你的雲端硬碟。那個帳號在雲端已經有資料的話，兩邊會合在一起。', '用 Google 帳號登入', () => { setTimeout(() => signIn(true), 0); }); }
     async function moveTo(id) {
@@ -2973,6 +2988,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
      寫法：[[按鈕名稱]] 是畫面上真的有的字，build 時會檢查；對不上、漏了功能或沒寫改版紀錄，就不會產生網站。
      手機系統或別的程式上的字，寫一般的「」，並加到 help-check.mjs 的 OUTSIDE。 */
   const CHANGES = [
+    ['4.2.3', '2026-12-31', ['修好按了登出卻沒有登出的問題。網路慢的時候才會發生。', '登出前會先把還沒上傳的修改存到雲端。存不上去時，可以先下載備份檔。']],
     ['4.2.2', '2026-12-31', ['「更多」裡可以直接登出，不用再進設定找。', '電腦安心檢查不管有沒有登入，都用同一個名稱，在第一個畫面和「更多」都找得到。']],
     ['4.2.1', '2026-12-31', ['網址變短了：chiahao9578.github.io。原本的網址一樣能用，資料也是同一份。']],
     ['4.2', '2026-12-31', ['「更多」裡加上電腦安心檢查，可以下載工具，檢查 Windows 電腦有沒有可疑的程式。', '說明和下載都在同一個網站，不用記別的網址，也不用先登入。']],
@@ -3198,7 +3214,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
 
   /* 同時開兩個分頁時保持一致；網頁一直開著時，隔天自動換日 */
   addEventListener('storage', e => {
-    if (e.key === 'wtw-who') return location.reload();
+    if (e.key === 'wtw-who') return restart();
     if (e.key === KEY && e.newValue && !dlg.open && !drag) { absorb(); render(); }   // 開著視窗時等存檔再合併
   });
   function newDay() { const t = Core.localToday(); if (t !== today) { today = t; ui.date = ''; render(); Backup.queue(); } }
