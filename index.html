@@ -6,7 +6,7 @@
 <!-- 只能連到 Google 登入與 Google 雲端硬碟 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="format-detection" content="telephone=no,date=no,address=no">
-<meta name="theme-color" content="#1553B7">
+<meta name="theme-color" content="#efe8e2">
 <meta name="robots" content="noindex">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="工作平台網">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
@@ -402,6 +402,56 @@ html,body{overflow-x:clip}
 @media screen and (min-width:701px) and (max-width:1100px){.top strong{display:none}}
 @media screen and (max-width:700px){.hubm{padding:0 16px 40px}.hubm .hi{margin-bottom:22px}.apps{gap:14px}.app{min-height:136px;padding:16px 8px 16px 18px;gap:2px 8px}.app b{font-size:21px}.app .ad{font-size:15px}.app .art{width:112px;height:70px}.hubtop{padding:8px 16px}.tohub{padding:0 12px 0 8px}.top strong{font-size:18px;margin-left:10px}}
 @media(pointer:coarse){.tohub{min-height:44px}}
+
+/* ===== 5.0 外觀「手機桌面」：莫蘭迪柔和色、圓角卡片、膠囊按鈕，首頁像手機桌面放圖示（最後載入） ===== */
+:root{--ink:#39423f;--ink2:#5d6562;--line:#ebe5df;--plane:#f6f1ed;--ground:#efe8e2;--blue:#566b67;--blue-d:#465955;--blue-soft:#eef1ee;--navy:#39423f;--red:#9c3f32;--red-bg:#f6e3de;--amber:#7a531a;--amber-bg:#f5ead6;--green:#46655c;--green-bg:#e3ece8;--s1:#566b67;--s2:#b9a79d;--late:#b9776a;--edge:#d3cac3;--r:22px}
+html,body{background:var(--ground)}
+button{border-color:var(--edge);border-radius:99px}button.main,button.main:hover{border-color:transparent}button.sm{border-radius:99px}button.link{border-radius:8px}input:not([type=checkbox],[type=radio],[type=range]),select,textarea{border-color:#c6bcb4;border-radius:14px;background-color:#fff}
+:focus-visible{outline-color:#8fa29d}.zero,.chev{color:#8d8781}
+/* 頂列 */
+.top{background:var(--ground);border:0}nav button,nav button[aria-current=page]{border-radius:99px}nav button:hover{background:#e3dbd4}.tohub,.tohub:hover{background:#fff;border-color:transparent}.find input,.find input:focus{background-color:#fff;border-color:transparent;border-radius:99px;padding-inline:18px}#hits{border-radius:18px}#cloud{background:none}#cloud i{border-color:var(--ground)}
+.more #more{border-radius:22px;padding:10px}#more button,#more [data-v=settings]{border-radius:14px}#more [data-v=settings]{margin-top:0;border-top:0}
+/* 頁首：柔和的漸層卡片 */
+.hi,.head{background:linear-gradient(100deg,#dcbfb4,#d2c7bd 60%,#b3bdb7);border-radius:28px;box-shadow:none;clip-path:none;overflow:hidden}
+.hi{height:auto;margin:18px 0 18px}.hi::after{display:none}.hi-t{max-width:none;margin:0;padding:32px 34px;grid-template-columns:minmax(0,1fr) auto;align-items:center}.hi h1{font-size:40px}.hi p{margin:2px 0 0;color:#424a47}.hi .main{grid-column:2;grid-row:1/3;padding:13px 28px}
+.head{margin:18px 0;min-height:124px;padding:0 26px 0 34px}.head .sub{color:#424a47}.head .art{margin:10px 0 0;height:112px;width:180px}
+/* 卡片和清單 */
+.jobs,.mates,.sheet,#view section.sheet:not(:has(>header)):not(.issue){background:#fff;border-radius:28px;padding:22px 30px 10px;margin-bottom:18px}.jobs>h2{border:0;font-size:20px;padding-bottom:10px}.jr{border-bottom:0;border-top:1px solid var(--line);min-height:70px}.jr button.sm{background:var(--blue-soft);border-color:transparent}.jr button.sm:hover{background:#dfe5e1}.jr button.late{background:var(--red-bg);color:var(--red)}
+.pbar{height:12px;border-radius:9px;background:#ebe5df}.pbar i{background:#8fa29d;border-radius:9px}.late-day,.now-day{border-radius:99px;padding:4px 12px;margin-left:-12px}
+.fold,.home .fold{border:0;border-radius:22px;background:#fff}.home .fold{margin-bottom:18px}.fold>summary{padding-inline:26px}.fb{padding-inline:26px}.flush .fb{padding-inline:0}
+.mates{padding-bottom:26px}.mate{background:var(--plane);border-radius:20px}.mate:hover{background:#ece4dd}.mag,.mag.none{background:#e6d3cb;color:var(--ink)}.mag.big,.plink .mag{background:#8a5f55;color:#fff}
+.sheet>header{border:0;padding-bottom:6px}.sr,.sr.dirty{border-bottom:0;border-top:1px solid var(--line);border-radius:0}.sr.dirty{background:var(--blue-soft);box-shadow:0 0 0 0 #fff}.sr-e{background:var(--plane);border-radius:18px}.steps5 button:first-child{border-radius:99px 0 0 99px}.steps5 button:last-child{border-radius:0 99px 99px 0}.sr-x,.sr-x:hover{border-radius:99px}
+.seat,.rep,.meet>div:has(>section),.mrep:not(.fold),.pinfo,.year,.clash,.scroll:has(.cal),.issue.issue{border:0;background:#fff;border-radius:24px}.year{background:#fff}.rep .fold,.issue .fold,.pinfo .fold{background:var(--plane);border-radius:18px}.chip,.way{border-radius:18px}.note{border-radius:18px;background:#e9e1da}.note.warn{background:var(--amber-bg)}.note.bad{background:var(--red-bg)}
+.pool:has(.chip),.pool:has(.blank){background:#fff;border-radius:24px;padding:20px 22px}.pool .chip{border:1px solid var(--line);background:var(--plane)}
+.load .s1{background:#7d918c}.load .s2{background:#c3a99e}.load .s3{background:repeating-linear-gradient(135deg,#b9776a 0 4px,#fff 4px 7px)}.tb{background:#dfe5e2}.tb i{background:#b4c2bd}.mc .s1,.year .legend .s1{background:#8fa29d}.mc .s2,.year .legend .s2{background:#b9776a}
+#savebar{background:#fff;border:0;box-shadow:0 -6px 24px #4b3f3a1f}dialog,.adding #qa{border-radius:28px}.tag.amber{color:var(--amber)}#toast{background:#39423f;border-radius:99px}#toast button{border-radius:99px}
+.adding::before,.more::before,dialog::backdrop{background:#39423f80}.blank{background:#fff;border-radius:28px;padding:18px 26px;margin-bottom:18px}.pool .blank{padding:0;margin:0}
+#gate .way{border:0;background:#fff;border-radius:24px}#gate .way:hover{background:var(--blue-soft)}#gate>button.main{border-radius:99px}.steps li{border-color:var(--line)}
+.tools+.sheet,.tools{margin-top:0}
+/* 週曆 */
+.tb.late{background:#f0d3cb}.tb.late i{background:#dba79a}.tb.stuck{background:#f1e2c4}.tb.stuck i{background:#dfc28b}.tb.done,.tb.done i{background:#e9e4df}.bg i{border-color:#f0ebe6}.bg .off{background:#f7f3ef}.dots button{border-color:#7d918c}.dots .ok{background:#7d918c}.dh.now{border-radius:12px 12px 0 0}#cloud i{background:#5f8a7c}
+.seg button:first-child{border-radius:99px 0 0 99px}.seg button:last-child{border-radius:0 99px 99px 0}
+nav button[aria-current=page]:hover,nav button.on:hover{background:var(--blue-d);color:#fff}nav button[aria-current=page] .chev{color:inherit}
+.hgrp.hgrp{padding-inline:12px}.hgrp.hgrp>header{padding-inline:20px}.help{max-width:none}.atts button{border-radius:16px}.atts img{border-radius:10px}
+/* 首頁：手機桌面 */
+#hub{min-height:100vh;min-height:100dvh}.desk{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow:hidden}.desk .hills{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.deskbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:26px 48px}.deskbar h1{font-size:28px;margin:0}.deskbar p{margin:0 0 0 auto;font-size:15px;overflow-wrap:anywhere}.deskbar button{min-height:44px;padding-inline:20px;border-color:transparent;background:#fffb}.deskbar button:hover{background:#fff}
+.apps{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:44px 60px;max-width:1160px;margin:6vh auto 40px;padding:0 24px}
+.app,.app:hover{display:block;width:300px;min-height:0;height:auto;padding:16px 0 12px;border:0;border-radius:36px;background:none;text-align:center;white-space:normal;font-weight:400}.app b{display:block;font-size:27px;line-height:1.35}.app .as{display:block;justify-self:stretch;margin:4px 0 0;font-size:17px;color:var(--ink)}
+.tile{position:relative;display:block;width:196px;height:196px;margin:0 auto 18px;border-radius:46px;box-shadow:0 14px 30px #4b3f3a33}.tile svg{display:block;width:74%;height:auto;margin:13%;position:absolute;inset:0}.tile.t1{background:linear-gradient(#cf9b8e,#b9776a)}.tile.t2{background:linear-gradient(#93a7a2,#6f827e)}.app:hover .tile{filter:brightness(1.05)}
+.tile i{position:absolute;left:112px;top:-16px;padding:0 18px;height:46px;border-radius:23px;background:var(--red);color:#fff;font:700 20px/46px "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;white-space:nowrap}
+.deskfoot{position:relative;margin-top:auto;padding:14px 48px calc(18px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:4px 20px;color:#fff;font-size:15px}.deskfoot a{color:#fff;display:inline-flex;align-items:center;min-height:44px}.deskfoot p{display:none;margin:0;align-self:center;overflow-wrap:anywhere}
+.hubm>.pcc{max-width:none;background:#fff;border-radius:28px;padding:26px 34px 30px}.pcc .fold{background:var(--plane)}
+@media screen and (max-width:1000px){.head{padding:0 18px 0 28px}}
+@media screen and (max-width:700px){
+.top{background:var(--ground)}nav,nav button:hover{background:#fff}nav{border:0}nav button:not(.plus),nav button[aria-current=page]{border-radius:0;background:none}.find input,.find input:focus{background-color:transparent;padding:0}.plus,.plus:hover{border-radius:99px!important}
+.hi{margin:6px 0 14px;border-radius:22px}.hi-t{display:block;padding:20px 22px}.hi h1{font-size:29px}.head{margin:6px 0 14px;min-height:92px;padding:14px 10px 14px 22px;border-radius:22px}.head .art{margin:0;height:72px;width:100px}.scroll:has(.cal){margin-inline:0;border-radius:22px;padding:10px 14px}.hgrp.hgrp{padding-inline:0}.hgrp.hgrp>header{padding-inline:16px}.qa .main,#qa .main{border-radius:99px}nav button[aria-current=page]:hover,nav button.on:hover{background:none;color:var(--blue)}
+.jobs,.mates,.sheet,#view section.sheet:not(:has(>header)):not(.issue){padding:16px 18px 6px;border-radius:22px;margin-bottom:14px}.mates{padding-bottom:18px}.jd{margin-left:4.9em}.late-day,.now-day{margin-left:0;padding:3px 10px}.home .fold{margin-bottom:14px}.fold>summary{padding-inline:18px}.fb{padding-inline:18px}.flush .fb{padding-inline:0}
+.adding #qa{border-radius:0}.more #more{border-radius:22px}.pool:has(.chip),.pool:has(.blank){padding:16px}
+.deskbar{padding:12px 16px;min-height:68px}.deskbar h1{font-size:22px}.deskbar p{display:none}.deskfoot{padding-inline:18px}.deskfoot p{display:block}.apps{gap:18px;margin:2vh auto 20px;padding:0 16px}.app,.app:hover{width:100%;padding:14px 0 8px}.app b{font-size:22px}.app .as{font-size:16px;margin-top:2px}.tile{width:132px;height:132px;border-radius:34px;margin-bottom:10px}.tile i{left:76px;top:-12px;height:36px;font-size:16px;line-height:36px;padding:0 14px}
+.apps.many{display:grid;grid-template-columns:1fr 1fr}.hubm>.pcc{padding:18px 18px 22px;border-radius:22px}}
+@media screen and (max-height:560px) and (min-width:701px){.apps{margin-top:0}.tile{width:140px;height:140px;border-radius:34px}.tile i{left:80px}}
+@media print{html,body{background:#fff}.jobs,.sheet,.meet>div:has(>section),.mrep:not(.fold),.rep{padding-inline:0!important}}
 </style>
 </head>
 <body>
@@ -1250,7 +1300,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
 </script>
 <script>(() => {
   /* 網站版：每個 Google 帳號在這台裝置上各有一份副本，互不混用。正式上線時把 TEST 改成 false */
-  const VERSION = '4.3.1', VERSION_DATE = '2026-12-31';
+  const VERSION = '5.0', VERSION_DATE = '2026-12-31';
   const INAPP = /Line\/|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(navigator.userAgent);   // 聊天軟體裡的瀏覽器
   const TEST = false, CLIENT_ID = window.CLIENT_ID || '';
   let WHO = null; try { WHO = JSON.parse(localStorage.getItem('wtw-who')); } catch (e) { /* 尚未登入 */ }
@@ -1581,42 +1631,40 @@ if (typeof module !== 'undefined') module.exports = Merge;
 
 
   /* ---------- 插圖：全部用程式畫，不用下載，沒有網路也看得到 ---------- */
-  const C = { w: '#fff', s: '#DCE6EF', t: '#C3D1DE', b: '#1553B7', d: '#24435F', k: '#17273A', o: '#E4572E', g: '#B7C8D7', l: '#B9D4EC', y: '#F6C453', n: '#2FA57C', skin: '#F0C3A0', skin2: '#DFA982' };
+  const C = { w: '#fff', s: '#E8E0DA', t: '#CDC3BB', b: '#6F827E', d: '#5A6965', k: '#39423F', o: '#B9776A', g: '#CFC6BF', l: '#C3CEC9', y: '#DDBE86', n: '#8FA29D', skin: '#EBC7AC', skin2: '#D9AE90' };
   const rect = (x, y, w, h, f, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${r ? ` rx="${r}"` : ''}/>`, circ = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`, shape = (d, f) => `<path d="${d}" fill="${f}"/>`;
   const line2 = (d, c, w = 5) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const shade = (x, w) => `<ellipse cx="${x}" cy="137" rx="${w}" ry="6" fill="#0c1f33" opacity=".13"/>`, okay = (x, y, r = 17) => circ(x, y, r, C.o) + line2(`M${x - r * .42} ${y + r * .02}l${r * .3} ${r * .32} ${r * .55} ${-r * .62}`, '#fff', r * .24);
+  const shade = (x, w) => `<ellipse cx="${x}" cy="137" rx="${w}" ry="6" fill="#39423F" opacity=".13"/>`, okay = (x, y, r = 17) => circ(x, y, r, C.o) + line2(`M${x - r * .42} ${y + r * .02}l${r * .3} ${r * .32} ${r * .55} ${-r * .62}`, '#fff', r * .24);
   /* 一張紙：右邊一條暗面當厚度 */
   const sheetOf = (x, y, w, h) => rect(x, y, w, h, C.t, 8) + rect(x, y, w - 9, h, C.w, 8);
   const barOf = (x, y, w, p, c = C.b) => rect(x, y, w, 8, C.s, 4) + rect(x, y, w * p, 8, c, 4);
   /* 站著的人，腳底在 y。shirt 上衣、hair 頭髮，arm 是手的線 */
-  const man = (x, y, shirt, dark, hair, arm, bun) => `<g transform="translate(${x} ${y})">${rect(-13, -46, 11, 44, C.k)}${rect(2, -46, 11, 44, '#0f1c2b')}${rect(-17, -6, 16, 6, C.d, 3)}${rect(1, -6, 16, 6, C.d, 3)}
+  const man = (x, y, shirt, dark, hair, arm, bun) => `<g transform="translate(${x} ${y})">${rect(-13, -46, 11, 44, C.k)}${rect(2, -46, 11, 44, '#2C3432')}${rect(-17, -6, 16, 6, C.d, 3)}${rect(1, -6, 16, 6, C.d, 3)}
     ${shape('M-19-88q0-14 14-14h10q14 0 14 14v46h-38z', shirt)}${shape('M7-102q12 1 12 14v46h-11z', dark)}${rect(-5, -110, 10, 12, C.skin2)}${shape('M-6-102l6 9 6-9z', '#fff')}${bun ? circ(12, -132, 7, hair) : ''}${circ(0, -120, 14, C.skin)}${shape('M-15-119q-2-18 15-18t15 18q-4-9-12-10-10 1-18 10z', hair)}${line2(arm, shirt, 9)}</g>`;
   const ART = {
-    update: shade(120, 88) + rect(62, 14, 100, 122, C.d, 10) + rect(62, 14, 90, 122, '#2F587C', 10) + sheetOf(72, 26, 80, 100) + rect(92, 8, 40, 16, C.o, 6) + [[46, .9], [68, .6], [90, .3]].map(([y, p]) => circ(86, y + 4, 5, p > .8 ? C.n : C.l) + barOf(98, y, 40, p)).join('') + rect(82, 110, 40, 5, C.s, 2) + `<g transform="rotate(28 188 90)">${rect(180, 44, 16, 66, C.y)}${rect(190, 44, 6, 66, '#D9A53A')}${rect(180, 34, 16, 12, C.o, 4)}${shape('M180 110h16l-8 20z', '#F3DDC3')}${shape('M185 122h6l-3 8z', C.k)}</g>`,
-    week: shade(120, 92) + rect(44, 26, 142, 110, C.t, 10) + rect(44, 26, 132, 110, C.w, 10) + shape('M54 26h112q10 0 10 10v18H44V36q0-10 10-10z', C.b) + [70, 110, 150].map(x => rect(x - 4, 16, 8, 20, C.k, 4)).join('') + [0, 1, 2, 3, 4].map(i => rect(55 + i * 23, 64, 16, 5, C.g, 2)).join('') + rect(55, 78, 62, 10, C.l, 5) + rect(78, 94, 85, 10, '#7FB0E0', 5) + rect(55, 110, 39, 10, C.n, 5) + rect(101, 110, 62, 10, C.o, 5) + okay(188, 118, 18),
-    assign: shade(120, 104) + `<g transform="translate(0 12)">${[[48, C.b, '#0F3F8E', '#3A2A22'], [192, C.n, '#22805F', '#1d2633']].map(([x, a, b, h]) => shape(`M${x - 30} 124q0-38 30-38t30 38z`, a) + shape(`M${x + 6} 86q24 6 24 38h-14z`, b) + rect(x - 6, 74, 12, 16, C.skin2) + circ(x, 62, 19, C.skin) + shape(`M${x - 20} 63q-3-24 20-24t20 24q-5-12-16-13-14 1-24 13z`, h)).join('')}</g>` + sheetOf(92, 18, 58, 70) + rect(102, 30, 24, 7, C.b, 3) + rect(102, 44, 34, 5, C.g, 2) + rect(102, 55, 34, 5, C.g, 2) + rect(102, 66, 22, 5, C.g, 2) + line2('M96 108H84m6-7-7 7 7 7M144 108h12m-6-7 7 7-7 7', C.o, 5),
-    meet: shade(122, 90) + sheetOf(34, 46, 78, 90) + rect(46, 60, 34, 8, C.b, 4) + [78, 92, 106, 118].map((y, i) => rect(46, y, [46, 40, 46, 26][i], 5, C.g, 2)).join('') + shape('M104 14h92q12 0 12 12v38q0 12-12 12h-62l-20 18V76h-10q-12 0-12-12V26q0-12 12-12z', C.b) + [128, 150, 172].map(x => circ(x, 45, 6, '#fff')).join('') + shape('M150 88h50q10 0 10 10v20q0 10-10 10h-6v12l-14-12h-30q-10 0-10-10V98q0-10 10-10z', C.l) + line2('M152 104h46M152 114h28', '#6E9CC9', 5),
+    update: shade(120, 88) + rect(62, 14, 100, 122, C.d, 10) + rect(62, 14, 90, 122, '#6F827E', 10) + sheetOf(72, 26, 80, 100) + rect(92, 8, 40, 16, C.o, 6) + [[46, .9], [68, .6], [90, .3]].map(([y, p]) => circ(86, y + 4, 5, p > .8 ? C.n : C.l) + barOf(98, y, 40, p)).join('') + rect(82, 110, 40, 5, C.s, 2) + `<g transform="rotate(28 188 90)">${rect(180, 44, 16, 66, C.y)}${rect(190, 44, 6, 66, '#D9A53A')}${rect(180, 34, 16, 12, C.o, 4)}${shape('M180 110h16l-8 20z', '#F3DDC3')}${shape('M185 122h6l-3 8z', C.k)}</g>`,
+    week: shade(120, 92) + rect(44, 26, 142, 110, C.t, 10) + rect(44, 26, 132, 110, C.w, 10) + shape('M54 26h112q10 0 10 10v18H44V36q0-10 10-10z', C.b) + [70, 110, 150].map(x => rect(x - 4, 16, 8, 20, C.k, 4)).join('') + [0, 1, 2, 3, 4].map(i => rect(55 + i * 23, 64, 16, 5, C.g, 2)).join('') + rect(55, 78, 62, 10, C.l, 5) + rect(78, 94, 85, 10, '#A9BDB7', 5) + rect(55, 110, 39, 10, C.n, 5) + rect(101, 110, 62, 10, C.o, 5) + okay(188, 118, 18),
+    assign: shade(120, 104) + `<g transform="translate(0 12)">${[[48, C.b, '#5A6B67', '#3A2A22'], [192, C.n, '#7A8F89', '#4A3B34']].map(([x, a, b, h]) => shape(`M${x - 30} 124q0-38 30-38t30 38z`, a) + shape(`M${x + 6} 86q24 6 24 38h-14z`, b) + rect(x - 6, 74, 12, 16, C.skin2) + circ(x, 62, 19, C.skin) + shape(`M${x - 20} 63q-3-24 20-24t20 24q-5-12-16-13-14 1-24 13z`, h)).join('')}</g>` + sheetOf(92, 18, 58, 70) + rect(102, 30, 24, 7, C.b, 3) + rect(102, 44, 34, 5, C.g, 2) + rect(102, 55, 34, 5, C.g, 2) + rect(102, 66, 22, 5, C.g, 2) + line2('M96 108H84m6-7-7 7 7 7M144 108h12m-6-7 7 7-7 7', C.o, 5),
+    meet: shade(122, 90) + sheetOf(34, 46, 78, 90) + rect(46, 60, 34, 8, C.b, 4) + [78, 92, 106, 118].map((y, i) => rect(46, y, [46, 40, 46, 26][i], 5, C.g, 2)).join('') + shape('M104 14h92q12 0 12 12v38q0 12-12 12h-62l-20 18V76h-10q-12 0-12-12V26q0-12 12-12z', C.b) + [128, 150, 172].map(x => circ(x, 45, 6, '#fff')).join('') + shape('M150 88h50q10 0 10 10v20q0 10-10 10h-6v12l-14-12h-30q-10 0-10-10V98q0-10 10-10z', C.l) + line2('M152 104h46M152 114h28', '#6F827E', 5),
     routines: shade(118, 82) + line2('M68 128l-10 9M130 128l10 9', C.k, 9) + circ(62, 38, 15, C.o) + circ(136, 38, 15, C.o) + circ(99, 82, 53, C.d) + circ(99, 82, 43, C.w) + [0, 90, 180, 270].map(a => `<rect x="97" y="44" width="4" height="9" rx="2" fill="${C.g}" transform="rotate(${a} 99 82)"/>`).join('') + line2('M99 82V58M99 82l18 10', C.b, 6) + circ(99, 82, 5, C.k) + sheetOf(158, 60, 58, 76) + [74, 92, 110].map((y, i) => rect(168, y, 10, 10, i < 2 ? C.n : C.s, 3) + (i < 2 ? line2(`M170 ${y + 5}l2 3 4-5`, '#fff', 2) : '') + rect(183, y + 2, 20, 5, C.g, 2)).join(''),
-    report: shade(120, 92) + sheetOf(44, 16, 112, 120) + rect(58, 30, 44, 9, C.b, 4) + rect(58, 46, 70, 5, C.s, 2) + [[60, 30], [78, 46], [96, 38], [114, 60]].map(([x, h], i) => rect(x, 122 - h, 12, h, i === 3 ? C.o : i % 2 ? C.b : '#7FB0E0', 3)).join('') + circ(182, 98, 38, C.t) + circ(178, 98, 38, C.l) + shape('M178 98V60a38 38 0 0 1 33 57z', C.b) + shape('M178 98l33 19a38 38 0 0 1-20 17z', C.n),
+    report: shade(120, 92) + sheetOf(44, 16, 112, 120) + rect(58, 30, 44, 9, C.b, 4) + rect(58, 46, 70, 5, C.s, 2) + [[60, 30], [78, 46], [96, 38], [114, 60]].map(([x, h], i) => rect(x, 122 - h, 12, h, i === 3 ? C.o : i % 2 ? C.b : '#A9BDB7', 3)).join('') + circ(182, 98, 38, C.t) + circ(178, 98, 38, C.l) + shape('M178 98V60a38 38 0 0 1 33 57z', C.b) + shape('M178 98l33 19a38 38 0 0 1-20 17z', C.n),
     settings: shade(120, 90) + rect(40, 22, 160, 114, C.t, 12) + rect(40, 22, 148, 114, C.w, 12) + [[44, 1], [74, 0], [104, 1]].map(([y, a]) => rect(56, y + 3, 58, 7, C.g, 3) + rect(56, y + 15, 36, 5, C.s, 2) + rect(136, y, 38, 20, a ? C.b : C.g, 10) + circ(a ? 164 : 146, y + 10, 7, '#fff')).join('') + okay(196, 126, 15),
     help: shade(120, 92) + shape('M120 46q-34-18-84-8v90q50-10 84 8z', C.w) + shape('M120 46q34-18 84-8v90q-50-10-84 8z', C.s) + shape('M36 128q50-10 84 8 34-18 84-8v7q-50-10-84 8-34-18-84-8z', C.b) + [58, 74, 90].map(y => line2(`M52 ${y}q28-4 52 5`, C.g, 5)).join('') + line2('M150 68q2-14 16-12t12 15q-2 8-11 11v8', C.b, 7) + circ(167, 105, 5, C.b) + shape('M186 32h16v40l-8-8-8 8z', C.o),
-    issues: shade(118, 92) + rect(34, 22, 150, 106, C.t, 10) + rect(34, 22, 140, 106, C.w, 10) + shape('M44 22h120q10 0 10 10v12H34V32q0-10 10-10z', C.d) + [46, 58, 70].map(x => circ(x, 33, 4, '#7FA3C2')).join('') + rect(48, 58, 50, 8, C.b, 4) + [74, 88, 102].map(y => rect(48, y, 60, 6, C.s, 3)).join('') + line2('M186 118l22 20', C.k, 12) + circ(164, 94, 34, C.d) + circ(164, 94, 26, '#DDF0FB') + line2('M164 80v16', C.o, 7) + circ(164, 108, 4, C.o),
+    issues: shade(118, 92) + rect(34, 22, 150, 106, C.t, 10) + rect(34, 22, 140, 106, C.w, 10) + shape('M44 22h120q10 0 10 10v12H34V32q0-10 10-10z', C.d) + [46, 58, 70].map(x => circ(x, 33, 4, '#C3CEC9')).join('') + rect(48, 58, 50, 8, C.b, 4) + [74, 88, 102].map(y => rect(48, y, 60, 6, C.s, 3)).join('') + line2('M186 118l22 20', C.k, 12) + circ(164, 94, 34, C.d) + circ(164, 94, 26, '#EFE4DC') + line2('M164 80v16', C.o, 7) + circ(164, 108, 4, C.o),
     person: shade(120, 62) + line2('M92 4l28 32 28-32', C.b, 9) + rect(66, 34, 108, 102, C.t, 12) + rect(66, 34, 98, 102, C.w, 12) + rect(102, 40, 28, 7, C.g, 3) + circ(115, 74, 15, C.skin) + shape('M99 74q-2-19 16-19t16 19q-5-9-13-10-10 1-19 10z', C.k) + shape('M91 110q0-20 24-20t24 20z', C.b) + rect(84, 117, 40, 6, C.g, 3) + okay(168, 122, 15),
-    pc: shade(116, 92) + rect(38, 24, 148, 92, C.d, 9) + rect(46, 32, 132, 76, C.w, 4) + [46, 64, 82].map((y, i) => circ(60, y + 4, 5, i === 2 ? C.o : C.n) + rect(72, y, [58, 44, 34][i], 8, C.g, 4)).join('') + rect(100, 116, 24, 14, C.d, 0) + rect(82, 128, 60, 8, C.k, 4) + shape('M178 56l32 12v26q0 30-32 42-32-12-32-42V68z', C.b) + shape('M178 56l32 12v26q0 30-32 42z', '#0F3F8E') + line2('M163 95l11 11 20-22', C.w, 8),
+    pc: shade(116, 92) + rect(38, 24, 148, 92, C.d, 9) + rect(46, 32, 132, 76, C.w, 4) + [46, 64, 82].map((y, i) => circ(60, y + 4, 5, i === 2 ? C.o : C.n) + rect(72, y, [58, 44, 34][i], 8, C.g, 4)).join('') + rect(100, 116, 24, 14, C.d, 0) + rect(82, 128, 60, 8, C.k, 4) + shape('M178 56l32 12v26q0 30-32 42-32-12-32-42V68z', C.b) + shape('M178 56l32 12v26q0 30-32 42z', '#5A6B67') + line2('M163 95l11 11 20-22', C.w, 8),
     done: shade(116, 78) + line2('M88 42q-8-10 0-20M112 38q-8-10 0-20M136 42q-8-10 0-20', C.l, 6) + line2('M156 74h12q16 0 16 17t-16 17h-14', C.t, 11) + shape('M62 56h100v50q0 30-30 30H92q-30 0-30-30z', C.w) + shape('M140 56h22v50q0 30-30 30 8-10 8-30z', C.s) + rect(62, 52, 100, 10, C.b, 5) + okay(108, 98, 21),
     empty: shade(120, 90) + rect(84, 8, 60, 66, C.w, 6) + rect(96, 22, 34, 6, C.g, 3) + rect(96, 36, 26, 6, C.s, 3) + shape('M56 70h128v66H56z', '#D9A06B') + shape('M136 70h48v66h-48z', '#BF8450') + shape('M56 70l-22 18h70l24-18z', '#EDBE8E') + shape('M184 70l22 18h-62l-16-18z', '#EDBE8E') + rect(68, 108, 36, 18, C.w, 3) + rect(74, 114, 18, 4, C.b, 2) + `<g opacity=".95">${circ(176, 34, 15, C.o)}${line2('M176 27v14M169 34h14', '#fff', 4)}</g>`,
     gate: shade(120, 100) + shape('M78 74q-26 0-26-23t24-24q8-23 34-21 22 2 28 20 26-2 28 22 1 26-26 26z', C.l) + rect(56, 56, 116, 80, C.k, 10) + rect(64, 64, 100, 64, C.w, 4) + [76, 92, 108].map((y, i) => circ(78, y + 4, 5, i ? C.l : C.n) + barOf(90, y, 60, [.9, .55, .3][i])).join('') + rect(166, 78, 38, 60, C.d, 8) + rect(171, 85, 28, 44, C.w, 3) + okay(185, 107, 10)
   };
   const art = (k, cls = 'art') => `<svg class="${cls}" viewBox="0 0 240 150" aria-hidden="true">${ART[k] || ART.update}</svg>`;
-  /* 總覽上面的場景。靠右下對齊，左邊留白放字 */
-  function scene() {
-    const town = (x, w, h) => rect(x, 226 - h, w, h, '#A9CCE4') + rect(x + w - 16, 226 - h, 16, h, '#97BEDA') + Array.from({ length: Math.floor((h - 14) / 24) }, (_, r) => Array.from({ length: Math.floor((w - 24) / 20) }, (_, c) => rect(x + 9 + c * 20, 238 - h + r * 24, 10, 13, '#D2E7F4')).join('')).join('');
-    const tree = (x, s) => rect(x - 3, 226 - 30 * s, 6, 30 * s, '#5B6B62') + `<ellipse cx="${x}" cy="${226 - 52 * s}" rx="${22 * s}" ry="${28 * s}" fill="#4E9C82"/>` + shape(`M${x} ${226 - 80 * s}a${22 * s} ${28 * s} 0 0 1 0 ${56 * s}q${10 * s}-${28 * s} 0-${56 * s}z`, '#37806A'), cloud = (x, y) => shape(`M${x} ${y}q2-14 17-14 5-17 24-15 17 1 21 15 18 0 18 14z`, '#ffffffd9');
-    return `<svg class="scene" viewBox="0 0 1200 250" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${circ(1120, 46, 27, '#FFF3C9')}${cloud(560, 62)}${cloud(960, 40)}${shape('M-3000 224C-1500 214-900 206-300 212Q-120 214 0 200q170-34 380-8t420-20 400 10v50H-3000z', '#C2E0F0')}${town(470, 70, 104)}${town(552, 84, 146)}${town(1010, 72, 128)}${town(1096, 88, 92)}${rect(-3000, 224, 4200, 26, '#CBDCE8')}${rect(-3000, 224, 4200, 4, '#fff')}${tree(520, 1)}${tree(1160, 1.25)}
-      ${rect(712, 60, 8, 168, C.k)}${rect(930, 60, 8, 168, C.k)}${rect(690, 34, 270, 150, C.d, 8)}${rect(698, 42, 254, 134, C.w, 4)}${rect(714, 56, 84, 11, C.b, 5)}${[[80, .95, C.n], [104, .62, C.b], [128, .4, C.b], [152, .2, C.b]].map(([y, p, c], i) => (i ? rect(716, y - 2, 13, 13, C.s, 3) : rect(716, y - 2, 13, 13, C.n, 3) + line2(`M719 ${y + 5}l3 3 5-6`, '#fff', 2.5)) + rect(738, y + 1, [66, 80, 58, 72][i], 7, C.g, 3) + barOf(834, y, 100, p, c)).join('')}${okay(950, 44, 19)}
-      ${rect(1000, 188, 62, 40, '#D9A06B')}${rect(1044, 188, 18, 40, '#BF8450')}${rect(1022, 188, 10, 14, '#EDBE8E')}${rect(1010, 156, 44, 32, '#E3B07D')}${rect(1042, 156, 12, 32, '#C98F5B')}
-      ${man(652, 234, C.b, '#0F3F8E', '#2A2320', 'M14-90l20 4 22-20')}${man(596, 236, C.w, C.s, '#3A2A22', 'M-14-88l4 24 22 2', 1)}${rect(598, 160, 26, 32, C.d, 3)}${rect(601, 163, 20, 26, '#EAF3FA', 2)}</svg>`;
-  }
+  /* 首頁的背景：柔和的山丘和太陽 */
+  const hills = () => `<svg class="hills" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ebe0d7"/><stop offset="1" stop-color="#e3c7bb"/></linearGradient></defs><path fill="url(#sky)" d="M0 0h1400v800H0z"/><circle cx="1050" cy="250" r="92" fill="#f4e9dd"/><path fill="#cdb3ad" d="M0 520C200 400 330 440 520 510s330-150 560-60 220 40 320 0v350H0z"/><path fill="#a9a09f" d="M0 620c180-90 360-60 560 0s420-110 840-40v220H0z"/><path fill="#7f8a86" d="M0 700c260-80 500-20 740 10s460-50 660-20v110H0z"/><path fill="#56635f" d="M0 750c300-50 700 20 1400-30v80H0z"/></svg>`;
+  /* 首頁的功能圖示 */
+  const TILE = {
+    track: '<rect x="28" y="24" width="64" height="80" rx="9" fill="#fff"/><rect x="45" y="15" width="30" height="18" rx="6" fill="#4c5a57"/><g stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M40 54l5 5 9-10M40 78l5 5 9-10" stroke="#b9776a"/><path d="M64 55h17M64 79h17" stroke="#cfc6bf"/></g>',
+    pc: '<path d="M60 16l38 14v28c0 26-16 40-38 48-22-8-38-22-38-48V30z" fill="#fff"/><path d="M60 16l38 14v28c0 26-16 40-38 48z" fill="#e9e4df"/><path d="M43 61l13 13 24-27" fill="none" stroke="#6f827e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'
+  };
 
   /* ---------- 更新草稿：改了還沒存的進度，關掉網頁也會留著 ---------- */
   let drafts = {};
@@ -1725,7 +1773,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
         return `<div class="jr"><button class="ti" data-a="${a}" data-id="${t.id}"><b>${esc(t.title)}</b>${h ? `<span class="sub">${h}</span>` : ''}</button><span class="jw">${t.personId ? esc(pname(t.personId)) : '還沒分配'}</span><span class="jd">${due(t)}</span><span class="jp"><i class="pbar"><i style="width:${t.progress}%"></i></i>${t.progress}%</span><span class="ja">${!t.personId ? `<button class="sm" data-a="pickAssign" data-id="${t.id}">分配</button>` : isLate(t) ? lateBtn(t) : t.due && away(t) ? `<button class="sm" data-a="dueForm" data-id="${t.id}">改期限</button>` : t.due ? `<button class="sm" data-a="progress" data-id="${t.id}">更新</button>` : `<button class="sm" data-a="dueForm" data-id="${t.id}">定期限</button>`}</span></div>`; };
       const lim = 12, rts = act.map(p => [p, lateRoutine(p)]).filter(x => x[1].length), rtN = rts.reduce((n, x) => n + x[1].length, 0);
       const row = p => { const c = capOf(p, windowEnd()), lv = leaveNow(p); return `<button class="mate" data-a="person" data-id="${p.id}">${mag(p.id, 1)}<span><b>${esc(p.name)}</b><span class="sub">${lv ? `請假到 ${md(lv.to)}` : `手上 ${openOf(p.id).length} 件${on('hours') ? c.free < 0 ? `，<span class="tag red">${freeText(c)}</span>` : `，空 ${Math.round(c.free)} 小時` : ''}`}</span></span></button>`; };
-      return `<section class="hi">${scene()}<div class="hi-t"><h1>${w.urgent ? `今天先處理 ${w.urgent} 件` : '今天沒有急件'}</h1><p>${+today.slice(5, 7)} 月 ${+today.slice(8)} 日　星期${Core.WEEK[Core.dow(today)]}${Core.holiday(today) ? `　${Core.holiday(today)}` : ''}</p>${hot.length + rest.length ? '<button class="main noprint" data-a="go" data-v="update">更新進度</button>' : ''}</div></section>
+      return `<section class="hi"><div class="hi-t"><h1>${w.urgent ? `今天先處理 ${w.urgent} 件` : '今天沒有急件'}</h1><p>${+today.slice(5, 7)} 月 ${+today.slice(8)} 日　星期${Core.WEEK[Core.dow(today)]}${Core.holiday(today) ? `　${Core.holiday(today)}` : ''}</p>${hot.length + rest.length ? '<button class="main noprint" data-a="go" data-v="update">更新進度</button>' : ''}</div></section>
         <div class="home">${hot.length ? `<section class="jobs"><h2>要先處理</h2>${hot.map(item).join('')}</section>` : ''}
         ${on('routine') && rtN ? fold('rt', '今天的例行工作', `還有 ${rtN} 項沒勾`, rts.map(([p, xs]) => `<div class="rg"><b>${esc(p.name)}</b>${xs.map(tickBox).join('')}</div>`).join('') + (w.g.routineToday.length ? '<button class="sm" data-a="tickToday">今天的全部勾選</button>' : '')) : ''}
         ${rest.length ? `<section class="jobs"><h2>照進度</h2>${rest.slice(0, ui.all ? 999 : lim).map(item).join('')}${rest.length > lim ? `<button class="link seeall" data-a="toggleAll">${ui.all ? '收起' : `看全部 ${rest.length} 件`}</button>` : ''}</section>` : ''}
@@ -3007,6 +3055,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
      寫法：[[按鈕名稱]] 是畫面上真的有的字，build 時會檢查；對不上、漏了功能或沒寫改版紀錄，就不會產生網站。
      手機系統或別的程式上的字，寫一般的「」，並加到 help-check.mjs 的 OUTSIDE。 */
   const CHANGES = [
+    ['5.0', '2026-12-31', ['整個網站換新外觀：柔和的顏色、圓角卡片。', '首頁改成像手機桌面，功能是圖示，角落寫今天要先處理幾件。', '登出移到首頁右上角。']],
     ['4.3.1', '2026-12-31', ['修好：一次貼上多件工作之後，不會再跳回首頁。']],
     ['4.3', '2026-12-31', ['網站改名叫工作平台網，打開先看到首頁，選要用哪個功能。', '首頁的入口會寫今天有幾件要先處理。', '在工作追蹤裡，左上角隨時可以按一下回首頁。', '登出和電腦安心檢查都在首頁。']],
     ['4.2.3', '2026-12-31', ['修好按了登出卻沒有登出的問題。網路慢的時候才會發生。', '登出前會先把還沒上傳的修改存到雲端。存不上去時，可以先下載備份檔。']],
@@ -3037,7 +3086,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
   /* [編號, 分類, 標題, 內容, 相關的頁, 要哪個功能開著才顯示] */
   const HELP = [
     ['start', '開始用', '第一次用，照這三步做', () => ol(`加入同仁：到總覽按 [[新增人員]]，填姓名${on('hours') ? '和每週可以安排的時數' : ''}。`, `記下工作：${plusBtn()}，打一句話，按 [[加入]]。`, `更新進度：到${where('update')}，寫一句做了什麼，最後按 [[全部儲存]]。`) + para('想先練習，可以在還沒有資料的時候按 [[示範：帶 2 人]] 或 [[示範：帶 5 人]]。看完按 [[清掉示範資料]]。'), 'home'],
-    ['hub', '開始用', '首頁，換到別的功能', () => ul('打開網站先看到首頁，按 [[工作追蹤]] 或 [[電腦安心檢查]] 進去。', '入口下面會寫今天有幾件要先處理。', '在工作追蹤裡，按左上角的 [[首頁]] 就會回來。')],
+    ['hub', '開始用', '首頁，換到別的功能', () => ul('打開網站先看到首頁，按 [[工作追蹤]] 或 [[電腦安心檢查]] 進去。', '圖示角落會寫今天有幾件要先處理。', '在工作追蹤裡，按左上角的 [[首頁]] 就會回來。')],
     ['daily', '開始用', '每天打開，先看總覽', () => ul('[[要先處理]] 排在最上面，順序是逾期、今天到期、卡住、還沒分配。', '其他的在 [[照進度]]，期限近的在前面。', '點工作名稱或 [[更新]] 就能改進度。', on('routine') && '打開 [[今天的例行工作]]，做完打勾。', '點下面同仁的名字，會看到這個人手上所有的事。') + para('沒有打開網頁就不會提醒，所以請每天打開看一次。'), 'home'],
     ['homescreen', '開始用', '放到手機或平板的主畫面', () => ul('<b>iPad 和 iPhone：</b>用 Safari 打開網址，按分享鈕，選「加入主畫面」。有專屬連結的，用那條連結打開再加。', '<b>安卓手機：</b>用 Chrome 打開網址，按右上角的選單，選「加到主畫面」。') + para('<b>iPad 和 iPhone 只存在這台裝置的話，一定要先加到主畫面，再從主畫面打開來輸入資料。</b>主畫面和 Safari 的資料是分開的，直接在 Safari 裡用，一陣子沒打開，資料可能會被清掉。')],
 
@@ -3069,7 +3118,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
     ['backup', '資料和備份', '備份，還有把備份帶回來', () => ul(`備份：到${setAt('資料和備份')}，按 [[下載備份檔]]。只存在這台的話，超過 7 天沒備份，總覽會提醒。`, '帶回來：按 [[帶進備份檔]]，選那個檔案。') + para('這台已經有資料時，會和備份合在一起。已經帶過的舊備份，不會蓋掉後來的修改。真的想回到備份當時的樣子，才選 [[整份換成備份的內容]]。') + para('備份檔裡有同仁的資料，請收好，不要傳給別人。用電腦版 Edge 或 Chrome、又只存在這台時，可以按 [[選擇自動備份資料夾]]，之後有修改的日子會自動存一份。') + para('看到[[剛才的變更沒有存成功，這台裝置的空間可能滿了。]]時，先不要關網頁，按 [[下載備份檔]]，再清出這台裝置的空間。看到[[這台上次的資料讀不到。]]時，存在雲端的會自動拿回來，只存這台的請按 [[帶進備份檔]]。'), 'settings'],
     ['carry', '資料和備份', '只存這台時，帶到另一台', () => ol(`在這台：到${setAt('資料和備份')}，按 [[帶到另一台裝置]]，再按 [[傳送檔案]] 或 [[下載檔案]]。`, 'iPhone 和 iPad 之間用 AirDrop 傳，安卓之間用快速分享。不同廠牌的，用傳輸線接電腦轉。', '在另一台：打開同一個網址，按 [[帶進備份檔]]。') + para('兩台不會自動更新。最好固定用一台當主要的，要換一台改之前，先把資料帶過去。'), 'settings'],
     ['offline', '資料和備份', '沒有網路，或要重新連線', () => para('沒有網路也能繼續用，修改會先存在這台裝置。這台要先在有網路時打開過一次。') + para(`存在雲端的話，連上網路會自動上傳。Google 的登入大約一小時會到期，看到 [[請重新連線]] 時，按 [[按一下重新連線]] 就好，修改不會不見。右上角的雲朵是綠點，表示存好了。`)],
-    ['signout', '資料和備份', '登出，或換一個帳號', () => para('回首頁，按帳號旁邊的 [[登出]]。還沒上傳的修改會先存到雲端，再把這台的副本清掉。資料會留在你的雲端硬碟。') + para('只存在這台裝置的，沒有登入，所以沒有這個按鈕。')],
+    ['signout', '資料和備份', '登出，或換一個帳號', () => para('回首頁，按右上角的 [[登出]]。還沒上傳的修改會先存到雲端，再把這台的副本清掉。資料會留在你的雲端硬碟。') + para('只存在這台裝置的，沒有登入，所以沒有這個按鈕。')],
     ['conflict', '資料和備份', '兩邊改了同一個地方', () => para('最上面會並列兩邊寫的內容，看要留哪一個，按一下就好。還沒選之前，其他工作可以照常用。')],
 
     ['feats', '設定和回報', '關掉用不到的功能', () => para(`到${setAt('功能開關')}，把不用的關掉，畫面會比較簡單。只是收起來，資料都還在，再打開就會回來。關掉的功能，這裡的說明也會跟著收起來。`), 'settings'],
@@ -3121,24 +3170,24 @@ if (typeof module !== 'undefined') module.exports = Merge;
 
   /* ---------- 首頁：選要用哪個功能。登入前後都一樣；之後加功能，在 APPS 多加一項就好 ---------- */
   const APPS = [
-    { act: 'enter', art: 'update', name: '工作追蹤', desc: '交辦工作、追進度，看誰還有空', state: trackerState },
-    { act: 'pcCheck', art: 'pc', name: '電腦安心檢查', desc: '檢查 Windows 電腦有沒有可疑的程式', state: () => ['', '不用登入就能下載'] }
+    { act: 'enter', tile: 'track', name: '工作追蹤', state: trackerState },
+    { act: 'pcCheck', tile: 'pc', name: '電腦安心檢查', state: () => ['', '不用登入就能下載'] }
   ];
-  /* 每天的提醒原本一打開就看得到，現在先寫在入口上，不會漏看 */
+  /* 每天的提醒原本一打開就看得到，現在先寫在圖示上，不會漏看。第一格是圖示角落的標籤，第二格是名稱下面的字 */
   function trackerState() {
     if (!WHO && !window.PREVIEW) return ['', '第一次使用，進去選資料存在哪裡'];
-    if (saveFailed || readKey(DAMAGED)) return ['bad', '資料有狀況，請進去看'];
-    const w = todo(), n = w.urgent, r = on('routine') ? active().reduce((k, p) => k + lateRoutine(p).length, 0) : 0, late = Cloud.status === 'login' ? '，進去按一下就會更新' : '';
-    const say = [n ? `今天先處理 ${n} 件` : '', r ? `例行還有 ${r} 項沒勾` : ''].filter(Boolean).join('，');
-    return [n ? 'bad' : '', (say || (empty() ? '還沒有工作' : '今天沒有急件')) + late];
+    if (saveFailed || readKey(DAMAGED)) return ['請先看', '資料有狀況，請進去看'];
+    const n = todo().urgent, r = on('routine') ? active().reduce((k, p) => k + lateRoutine(p).length, 0) : 0;
+    const say = [r ? `例行還有 ${r} 項沒勾` : n ? '' : empty() ? '還沒有工作' : '今天沒有急件', Cloud.status === 'login' ? '進去按一下就會更新' : ''].filter(Boolean).join('，');
+    return [n ? `先處理 ${n} 件` : '', say || '交辦工作、追進度'];
   }
   function hubHtml() {
-    if (page === 'pc') return `<div class="hubtop"><button data-a="hub">${icon('house')}首頁</button></div>
+    if (page === 'pc') return `<div class="hubtop"><button class="tohub" data-a="hub">${icon('house')}首頁</button></div>
       <div class="hubm"><div class="head"><div class="ht"><h1>電腦安心檢查</h1><p class="sub">檢查 Windows 電腦有沒有可疑的程式和設定</p></div>${art('pc')}</div>${pcBody()}</div>`;
-    const who = !WHO || window.PREVIEW ? '' : isLocal() ? '<p>資料只存在這台裝置，不用登入。</p>' : `<p>登入帳號：${esc(WHO.email)}</p><button data-a="signOut">登出</button>`;
-    return `<div class="hubm"><div class="hi">${scene()}<div class="hi-t"><h1>工作平台網</h1><p>選一個功能開始</p></div></div>
-      <div class="apps">${APPS.map(a => { const [c, t] = a.state(); return `<button class="app" data-a="${a.act}">${art(a.art)}<b>${a.name}</b><span class="ad">${a.desc}</span><span class="as ${c}">${t}</span></button>`; }).join('')}</div>
-      ${who ? `<div class="hubwho">${who}</div>` : ''}<p class="hubfoot"><a href="privacy.html" target="_blank" rel="noopener">隱私權說明</a></p></div>`;
+    const who = !WHO || window.PREVIEW ? '' : isLocal() ? '資料只存在這台裝置，不用登入' : `登入帳號：${esc(WHO.email)}`;
+    return `<div class="desk">${hills()}<div class="deskbar"><h1>工作平台網</h1>${who ? `<p>${who}</p>` : ''}${who && !isLocal() ? '<button data-a="signOut">登出</button>' : ''}</div>
+      <div class="apps${APPS.length > 2 ? ' many' : ''}">${APPS.map((a, i) => { const [tag, t] = a.state(); return `<button class="app" data-a="${a.act}"><span class="tile t${i % 2 + 1}"><svg viewBox="0 0 120 120" aria-hidden="true">${TILE[a.tile]}</svg>${tag ? `<i>${tag}</i>` : ''}</span><b>${a.name}</b><span class="as">${t}</span></button>`; }).join('')}</div>
+      <div class="deskfoot">${who ? `<p>${who}</p>` : ''}<a href="privacy.html" target="_blank" rel="noopener">隱私權說明</a></div></div>`;
   }
   let hubNow = '';
   function paintHub() {
