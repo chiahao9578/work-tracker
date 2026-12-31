@@ -325,6 +325,10 @@ nav{height:calc(64px + env(safe-area-inset-bottom))}nav button,nav button[aria-c
 .head:not(:has(button,select,.sub)){display:none}}
 .sets.sets .fold,.sets.sets>.fold{padding:0}details.fold.mrep{padding:0}.fold.fold>summary .sub{margin-left:auto}.fold.fold>summary b{flex:none}.fold.fold>summary:not(:has(.sub))::after{margin-left:auto}.chip .tag{font-size:inherit}.ponly{display:none}@media(max-width:640px){.ponly{display:block}.stack.msum.msum td.xc{display:none}}
 @media print{.fold{box-shadow:none;border:0;margin:0}.fold>summary::after{display:none}.fold>summary,.fb{padding-inline:0}.send{display:none}main,[data-view] main{max-width:none}}
+#more .two{display:grid;line-height:1.3;text-align:left}#more .two small{font-size:13px;font-weight:400;color:var(--ink2)}#more [data-a=pcCheck]{padding-block:8px;border-top:1px solid var(--line);border-radius:0 0 9px 9px;margin-top:4px}
+.more #more{max-height:calc(100dvh - 90px);overflow-y:auto}
+.pcc{max-width:760px}.pcc h2{font-size:20px;margin:26px 0 8px}.pcc ol{margin:0 0 24px}.pcc li{margin:6px 0}.pcc .note p{margin:2px 0 0}.pcc .sha{font-family:Consolas,monospace;font-size:14px;overflow-wrap:anywhere}
+#gate:has(.pcc){max-width:720px;padding-top:6vh}.pcc>.row{margin:18px 0}
 
 /* ===== 4.0 外觀：清單排法，白底、深藍字、藍色主色，插圖只放在頁首和空白畫面 ===== */
 :root{--ink:#14263a;--ink2:#506378;--line:#dde5ec;--plane:#eef4f9;--ground:#fff;--blue:#1553b7;--blue-d:#114596;--blue-soft:#eaf3fa;--navy:#17324d;--red:#b3261e;--red-bg:#fde8e5;--amber:#7f4a00;--amber-bg:#fff0cf;--green:#14663a;--s1:#1553b7;--s2:#7fb0e0;--late:#e4572e;--r:12px;--sh:none}
@@ -1230,7 +1234,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
 </script>
 <script>(() => {
   /* 網站版：每個 Google 帳號在這台裝置上各有一份副本，互不混用。正式上線時把 TEST 改成 false */
-  const VERSION = '4.1', VERSION_DATE = '2026-12-30';
+  const VERSION = '4.2', VERSION_DATE = '2026-12-31';
   const INAPP = /Line\/|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(navigator.userAgent);   // 聊天軟體裡的瀏覽器
   const TEST = false, CLIENT_ID = window.CLIENT_ID || '';
   let WHO = null; try { WHO = JSON.parse(localStorage.getItem('wtw-who')); } catch (e) { /* 尚未登入 */ }
@@ -1344,7 +1348,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
   ];
   const on = k => !S.settings['off_' + k];
   const viewOn = v => ({ week: on('week'), assign: on('assign'), routines: on('routine'), report: on('report'), meet: on('meet') || on('month') }[v] ?? true);
-  const viewName = v => (v !== 'meet' || (on('meet') && on('month')) ? VIEWS[v] : on('meet') ? '週會重點' : '月報');
+  const viewName = v => v === 'pc' ? '電腦安心檢查' : (v !== 'meet' || (on('meet') && on('month')) ? VIEWS[v] : on('meet') ? '週會重點' : '月報');
   /* 給計算用的資料：關掉的功能當作沒有。原本的 S 不動 */
   const vp = p => (on('leave') ? p : { ...p, leaves: [] });
   const V = () => (on('routine') && on('leave') ? S : { ...S, routines: on('routine') ? S.routines : [], people: S.people.map(vp) });
@@ -1578,6 +1582,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
     help: shade(120, 92) + shape('M120 46q-34-18-84-8v90q50-10 84 8z', C.w) + shape('M120 46q34-18 84-8v90q-50-10-84 8z', C.s) + shape('M36 128q50-10 84 8 34-18 84-8v7q-50-10-84 8-34-18-84-8z', C.b) + [58, 74, 90].map(y => line2(`M52 ${y}q28-4 52 5`, C.g, 5)).join('') + line2('M150 68q2-14 16-12t12 15q-2 8-11 11v8', C.b, 7) + circ(167, 105, 5, C.b) + shape('M186 32h16v40l-8-8-8 8z', C.o),
     issues: shade(118, 92) + rect(34, 22, 150, 106, C.t, 10) + rect(34, 22, 140, 106, C.w, 10) + shape('M44 22h120q10 0 10 10v12H34V32q0-10 10-10z', C.d) + [46, 58, 70].map(x => circ(x, 33, 4, '#7FA3C2')).join('') + rect(48, 58, 50, 8, C.b, 4) + [74, 88, 102].map(y => rect(48, y, 60, 6, C.s, 3)).join('') + line2('M186 118l22 20', C.k, 12) + circ(164, 94, 34, C.d) + circ(164, 94, 26, '#DDF0FB') + line2('M164 80v16', C.o, 7) + circ(164, 108, 4, C.o),
     person: shade(120, 62) + line2('M92 4l28 32 28-32', C.b, 9) + rect(66, 34, 108, 102, C.t, 12) + rect(66, 34, 98, 102, C.w, 12) + rect(102, 40, 28, 7, C.g, 3) + circ(115, 74, 15, C.skin) + shape('M99 74q-2-19 16-19t16 19q-5-9-13-10-10 1-19 10z', C.k) + shape('M91 110q0-20 24-20t24 20z', C.b) + rect(84, 117, 40, 6, C.g, 3) + okay(168, 122, 15),
+    pc: shade(116, 92) + rect(38, 24, 148, 92, C.d, 9) + rect(46, 32, 132, 76, C.w, 4) + [46, 64, 82].map((y, i) => circ(60, y + 4, 5, i === 2 ? C.o : C.n) + rect(72, y, [58, 44, 34][i], 8, C.g, 4)).join('') + rect(100, 116, 24, 14, C.d, 0) + rect(82, 128, 60, 8, C.k, 4) + shape('M178 56l32 12v26q0 30-32 42-32-12-32-42V68z', C.b) + shape('M178 56l32 12v26q0 30-32 42z', '#0F3F8E') + line2('M163 95l11 11 20-22', C.w, 8),
     done: shade(116, 78) + line2('M88 42q-8-10 0-20M112 38q-8-10 0-20M136 42q-8-10 0-20', C.l, 6) + line2('M156 74h12q16 0 16 17t-16 17h-14', C.t, 11) + shape('M62 56h100v50q0 30-30 30H92q-30 0-30-30z', C.w) + shape('M140 56h22v50q0 30-30 30 8-10 8-30z', C.s) + rect(62, 52, 100, 10, C.b, 5) + okay(108, 98, 21),
     empty: shade(120, 90) + rect(84, 8, 60, 66, C.w, 6) + rect(96, 22, 34, 6, C.g, 3) + rect(96, 36, 26, 6, C.s, 3) + shape('M56 70h128v66H56z', '#D9A06B') + shape('M136 70h48v66h-48z', '#BF8450') + shape('M56 70l-22 18h70l24-18z', '#EDBE8E') + shape('M184 70l22 18h-62l-16-18z', '#EDBE8E') + rect(68, 108, 36, 18, C.w, 3) + rect(74, 114, 18, 4, C.b, 2) + `<g opacity=".95">${circ(176, 34, 15, C.o)}${line2('M176 27v14M169 34h14', '#fff', 4)}</g>`,
     gate: shade(120, 100) + shape('M78 74q-26 0-26-23t24-24q8-23 34-21 22 2 28 20 26-2 28 22 1 26-26 26z', C.l) + rect(56, 56, 116, 80, C.k, 10) + rect(64, 64, 100, 64, C.w, 4) + [76, 92, 108].map((y, i) => circ(78, y + 4, 5, i ? C.l : C.n) + barOf(90, y, 60, [.9, .55, .3][i])).join('') + rect(166, 78, 38, 60, C.d, 8) + rect(171, 85, 28, 44, C.w, 3) + okay(185, 107, 10)
@@ -1623,7 +1628,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
   const mag = (id, big) => `<span class="mag${big ? ' big' : ''}" aria-hidden="true">${esc([...pname(id)].pop())}</span>`;
   /* 收起來的區塊。打開過的，換頁回來還是開著 */
   const fold = (k, title, note, body, cls = '') => `<details class="fold ${cls}" data-f="${k}"${(ui.f || {})[k] ? ' open' : ''}><summary><b>${title}</b>${note ? `<span class="sub">${note}</span>` : ''}</summary><div class="fb">${body}</div></details>`;
-  const ICON = { flag: 'M6 21V4h11l-2 4 2 4H6', home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', update: 'M4 7h9M4 12h6M4 17h5M13 17l2.5 2.5L21 13', week: 'M4 6h16v14H4zM4 10.5h16M8.5 3.5v4M15.5 3.5v4', assign: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.5 2.5-5.5 6-5.5s6 2 6 5.5M18 8v6M15 11h6', meet: 'M4 5h16v11h-8l-4 4v-4H4zM8 9h8M8 12h5', routines: 'M5 12a7 7 0 0 1 12-5l2 2M19 4v5h-5M19 12a7 7 0 0 1-12 5l-2-2M5 20v-5h5', report: 'M5 20V11M12 20V4M19 20v-6', settings: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5', help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.8h.01', more: 'M5 12h.01M12 12h.01M19 12h.01', plus: 'M12 5v14M5 12h14' };
+  const ICON = { flag: 'M6 21V4h11l-2 4 2 4H6', home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', update: 'M4 7h9M4 12h6M4 17h5M13 17l2.5 2.5L21 13', week: 'M4 6h16v14H4zM4 10.5h16M8.5 3.5v4M15.5 3.5v4', assign: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.5 2.5-5.5 6-5.5s6 2 6 5.5M18 8v6M15 11h6', meet: 'M4 5h16v11h-8l-4 4v-4H4zM8 9h8M8 12h5', routines: 'M5 12a7 7 0 0 1 12-5l2 2M19 4v5h-5M19 12a7 7 0 0 1-12 5l-2-2M5 20v-5h5', report: 'M5 20V11M12 20V4M19 20v-6', settings: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5', help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.8h.01', pc: 'M3 5h18v11H3zM8 20h8M12 16v4M9 10.5l2 2 4-4', more: 'M5 12h.01M12 12h.01M19 12h.01', plus: 'M12 5v14M5 12h14' };
   const icon = k => `<svg class="ic ic-${k}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
   const plink = id => `<button class="plink" data-a="person" data-id="${id}">${mag(id)}${esc(pname(id))}</button>`;
   const head = (t, sub, btn = '') => `<div class="head"><div class="ht"><h1>${t}</h1>${sub ? `<p class="sub">${sub}</p>` : ''}</div>${art(ui.view)}</div>${btn ? `<div class="tools row noprint">${btn}</div>` : ''}`;
@@ -1922,8 +1927,8 @@ if (typeof module !== 'undefined') module.exports = Merge;
     const slot = ['assign', 'meet', 'week', 'routines', 'report', 'settings'].find(viewOn), EXTRA = ['week', 'meet', 'routines', 'report', 'settings'].filter(k => k !== slot && viewOn(k)), NAV = Object.keys(VIEWS).filter(viewOn);
     document.body.classList.remove('more');
     document.body.dataset.view = ui.view;
-    $('#nav').innerHTML = NAV.map(k => [k, viewName(k)]).map(([k, l]) => `<button data-a="go" data-v="${k}"${EXTRA.includes(k) ? ' class="x"' : k === slot ? ' class="slot"' : ''}${cur === k ? ' aria-current="page"' : ''}>${icon(k)}<span class="l">${l}</span><span class="s">${{ update: '進度', assign: '分配', meet: on('meet') ? '週會' : '月報', routines: '例行', report: '年報' }[k] || l}</span></button>`).join('') + `<button class="plus" data-a="addTask" aria-label="新增工作">${icon('plus')}</button><button class="morebtn"${[...EXTRA, 'help', 'issues'].includes(cur) ? ' aria-current="page"' : ''} data-a="more" aria-expanded="false">${icon('more')}<span class="m1">更多</span><i class="chev"></i></button>`;
-    $('#more').innerHTML = EXTRA.map(k => `<button data-a="go" data-v="${k}"${cur === k ? ' aria-current="page"' : ''}>${icon(k)}${viewName(k)}</button>`).join('') + `<button data-a="issue">${icon('flag')}回報問題</button><button data-a="help"${cur === 'help' ? ' aria-current="page"' : ''}>${icon('help')}使用說明</button>`;
+    $('#nav').innerHTML = NAV.map(k => [k, viewName(k)]).map(([k, l]) => `<button data-a="go" data-v="${k}"${EXTRA.includes(k) ? ' class="x"' : k === slot ? ' class="slot"' : ''}${cur === k ? ' aria-current="page"' : ''}>${icon(k)}<span class="l">${l}</span><span class="s">${{ update: '進度', assign: '分配', meet: on('meet') ? '週會' : '月報', routines: '例行', report: '年報' }[k] || l}</span></button>`).join('') + `<button class="plus" data-a="addTask" aria-label="新增工作">${icon('plus')}</button><button class="morebtn"${[...EXTRA, 'help', 'issues', 'pc'].includes(cur) ? ' aria-current="page"' : ''} data-a="more" aria-expanded="false">${icon('more')}<span class="m1">更多</span><i class="chev"></i></button>`;
+    $('#more').innerHTML = EXTRA.map(k => `<button data-a="go" data-v="${k}"${cur === k ? ' aria-current="page"' : ''}>${icon(k)}${viewName(k)}</button>`).join('') + `<button data-a="issue">${icon('flag')}回報問題</button><button data-a="help"${cur === 'help' ? ' aria-current="page"' : ''}>${icon('help')}使用說明</button><button data-a="pcCheck"${cur === 'pc' ? ' aria-current="page"' : ''}>${icon('pc')}<span class="two"><span>電腦安心檢查</span><small>給 Windows 電腦用</small></span></button>`;
     document.title = urgent ? `(${urgent}) 工作追蹤` : '工作追蹤';
     const al = [];
     if (!canStore) al.push('<div class="note bad"><b>這裡無法儲存資料，關掉就會不見。</b>請把檔案下載到電腦，再用 Edge 或 Chrome 打開。</div>');
@@ -2673,7 +2678,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
       gate(`${art('gate')}<h1>工作追蹤</h1>${TEST ? '<p class="note warn">這是測試網站，請只放假資料，不要輸入真的同仁姓名和工作。正式開放時會從空白開始，測試資料不會留著。</p>' : ''}<p>先選資料要存在哪裡。</p>
         <button class="way" data-a="signIn"><b>存在我的 Google 雲端硬碟</b><span>用 Google 帳號登入。手機、平板和電腦會自動同步，看到同一份。</span></button>
         <button class="way" data-a="pickLocal"><b>只存在這台裝置</b><span>不用登入，資料不會上傳。別台看不到，要自己用檔案帶過去。</span></button>
-        <ul class="sub"><li>兩種都一樣，做網站的人看不到你的資料。只有你自己按「送出」的問題回報，會傳給做網站的人。</li><li>之後可以從「只存在這台」改成雲端。</li></ul><div class="row"><button class="link" data-a="gateHelp">先看使用說明</button><a href="privacy.html" target="_blank" rel="noopener">隱私權說明</a></div>`);
+        <ul class="sub"><li>兩種都一樣，做網站的人看不到你的資料。只有你自己按「送出」的問題回報，會傳給做網站的人。</li><li>之後可以從「只存在這台」改成雲端。</li></ul><div class="row"><button class="link" data-a="gateHelp">先看使用說明</button><button class="link" data-a="pcCheck">檢查 Windows 電腦</button><a href="privacy.html" target="_blank" rel="noopener">隱私權說明</a></div>`);
     }
     function askLocal() {
       gate(`${art('gate')}<h1>只存在這台裝置</h1><ul><li>資料只在這台的這個瀏覽器裡，不會上傳。</li><li>清除瀏覽資料、換手機或裝置壞掉，<b>資料就會不見</b>。每 7 天會提醒你下載備份檔。</li><li>另一台不會自動更新，要用備份檔帶過去。</li></ul>${homeTip()}
@@ -2967,6 +2972,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
      寫法：[[按鈕名稱]] 是畫面上真的有的字，build 時會檢查；對不上、漏了功能或沒寫改版紀錄，就不會產生網站。
      手機系統或別的程式上的字，寫一般的「」，並加到 help-check.mjs 的 OUTSIDE。 */
   const CHANGES = [
+    ['4.2', '2026-12-31', ['「更多」裡加上電腦安心檢查，可以下載工具，檢查 Windows 電腦有沒有可疑的程式。', '說明和下載都在同一個網站，不用記別的網址，也不用先登入。']],
     ['4.1', '2026-12-30', ['正式開放，可以放真的資料了。', '從空白開始，測試時的假資料不會帶過來。']],
     ['4.0.1', '2026-12-29', ['修好電腦畫面最下面多出的橫捲軸。', '第一次打開和總覽會說明：正式開放時從空白開始，測試資料不會留著。', '回報問題可以用專屬連結，打開就帶好回報碼，不用自己填。']],
     ['4.0', '2026-12-29', ['整個畫面換成清單的樣子：一件工作一行，要先處理的排最上面，每件只出現一次。', '更新進度直接點 0%、25%、50%、75% 或完成，再寫一句就好。', '換上新的顏色，每一頁都有插圖，沒有網路也看得到。', '選單留下常用的三個，其他收進「更多」。設定和報告的細節也先收起來，點開才看。']],
@@ -3027,12 +3033,13 @@ if (typeof module !== 'undefined') module.exports = Merge;
     ['feats', '設定和回報', '關掉用不到的功能', () => para(`到${setAt('功能開關')}，把不用的關掉，畫面會比較簡單。只是收起來，資料都還在，再打開就會回來。關掉的功能，這裡的說明也會跟著收起來。`), 'settings'],
     ['remind', '設定和回報', '調整提醒的天數', () => para(`到${setAt('提醒')}，填幾天內算快到期、幾天沒更新要提醒，再按 [[儲存提醒設定]]。`), 'settings'],
     ['issue', '設定和回報', '回報問題', () => ol(`按${moreAt()}裡的 [[回報問題]]，寫下做了什麼、看到什麼。`, '要附截圖就按 [[選檔案]]。截圖裡有同仁姓名或公司資料的話，按 [[只送文字]] 就不會附上。', '按 [[送出]]。用專屬連結打開過的，回報碼已經帶好。沒帶到的話會請你填，把回報碼或整條專屬連結貼上就好。') + para(`沒有網路時會先留著，連上後自動送。到${setAt('問題回報')}，按 [[看回報清單]]，可以看送出了沒、處理到哪裡。`)],
+    ['pccheck', '設定和回報', '檢查 Windows 電腦', () => ol(`在 Windows 電腦打開工作追蹤，按${moreAt()}裡的 [[電腦安心檢查]]。`, '按 [[下載 Windows 版]]，再照畫面上的步驟執行。') + para('還沒登入的電腦，在第一次打開的畫面按 [[檢查 Windows 電腦]] 也可以。平板和手機看得到說明，但不能執行。'), 'pc'],
     ['wipe', '設定和回報', '清除全部資料', () => para(`到${setAt('清除資料')}，按 [[清除全部資料]]。人員、工作和紀錄都會刪掉，刪之前會先下載一份備份檔。存在雲端的話，其他裝置也會一起清掉。`), 'settings']
   ];
   const helpText = s => s.replace(/\[\[(.+?)\]\]/g, '<b class="lb">「$1」</b>').replace(/<b>(<b class="lb">.*?<\/b>)(.*?)<\/b>/g, '$1<b>$2</b>').replace(/<p><\/p>/g, '');
   const helpOn = h => !h[5] || h[5].every(on);
   /* 在某一頁打開說明，就先看到那一頁的 */
-  const HELP_FOR = { home: 'daily', update: 'update', week: 'week', assign: 'assign', meet: 'meet', routines: 'routine', report: 'report', settings: 'store', issues: 'issue', person: 'people' };
+  const HELP_FOR = { home: 'daily', update: 'update', week: 'week', assign: 'assign', meet: 'meet', routines: 'routine', report: 'report', settings: 'store', issues: 'issue', pc: 'pccheck', person: 'people' };
   function helpBody(gated) {
     const list = HELP.filter(helpOn), hid = HELP.filter(h => !helpOn(h)), opened = ui.help || (ui.help = { start: true });
     return [...new Set(list.map(h => h[1]))].map(g => `<section class="sheet hgrp"><header><h2>${g}</h2></header>${list.filter(h => h[1] === g).map(([id, , t, f, v]) => `<details class="hp" id="h-${id}" data-h="${id}"${opened[id] ? ' open' : ''}><summary>${t}</summary><div>${helpText(f())}${v && !gated && viewOn(v) ? `<button class="sm" data-a="go" data-v="${v}">打開${viewName(v)}</button>` : ''}</div></details>`).join('')}</section>`).join('') +
@@ -3050,6 +3057,38 @@ if (typeof module !== 'undefined') module.exports = Merge;
   };
   document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.h; if (k) (ui.help = ui.help || {})[k] = e.target.open; }, true);
 
+  /* ---------- 電腦安心檢查：說明和下載。工具是另外做的 Windows 程式，這裡只放檔案，和工作資料無關 ----------
+     換新版：看過全部內容，換 site/pc-check 裡的壓縮檔，並改這三個值 */
+  const PC = { v: '1.3.0', file: 'pc-check/pc-check-1.3.0.zip', kb: 24, sha: '47f21aad4af794769cc75e11d3e1562c274c7259a4ba274266a4067e2d731e99' };
+  const pcBody = () => { const win = /Windows NT/.test(navigator.userAgent); return `<div class="pcc">
+    <div class="note warn"><b>還沒在真的 Windows 電腦上測過</b><p>可能會有檢查不到、判斷錯誤或顯示不正常的地方。</p></div>
+    ${win ? '' : '<p>這台不是 Windows 電腦，不能執行。請在 Windows 電腦打開工作追蹤，再到這裡下載。</p>'}
+    <div class="row"><button${win ? ' class="main"' : ''} data-a="pcGet">下載 Windows 版（${PC.v}）</button><span class="sub">壓縮檔，約 ${PC.kb} KB</span></div>
+    <h2>怎麼用</h2><ol><li>按「下載 Windows 版（${PC.v}）」。</li><li>在下載的壓縮檔上按右鍵，選「解壓縮全部」。</li><li>打開解壓縮後的資料夾，在「開始檢查」上按兩下。</li><li>等幾分鐘，會跳出清單視窗。先看「需要處理」就好，「僅供參考」可以不用看。</li></ol>
+    ${fold('pc-do', '它會做什麼、不會做什麼', '', '<ul><li>查看防毒、防火牆、Windows 更新、自動啟動的程式、瀏覽器外掛，以及下載和桌面裡的檔名。</li><li>報告存在解壓縮的資料夾，另外在那台電腦留一份紀錄，下次比較多了什麼。</li><li>不會刪除、停用或更改東西，不會上傳報告或檔案，也不會讀取這裡記的工作。</li><li>不能取代防毒軟體。沒有發現問題，也不保證絕對安全。</li></ul>')}
+    ${fold('pc-warn', 'Windows 跳出提醒時', '', '<p>這個程式沒有購買發行者簽章，Windows 可能會提醒「無法辨識」。不確定的話就不要執行。如果防毒直接擋下來，請不要為了它關掉防護。</p>')}
+    ${fold('pc-share', '把報告傳給別人之前', '', '<p>報告會列出電腦上的程式和部分網路位址。使用者名稱和像密碼的內容會盡量遮住，傳出去前請自己再看一次。公司的電腦請先問過資訊人員再用。</p>')}
+    ${fold('pc-off', '不想用了，或要核對檔案', '', `<p>刪掉整個資料夾就可以，沒有安裝任何東西。想連紀錄一起刪，在檔案總管的位置列貼上 %LOCALAPPDATA%，再刪掉裡面的「電腦安心檢查」資料夾。</p><p>核對檔案用的 SHA-256：</p><p class="sha">${PC.sha}</p>`)}</div>`; };
+  views.pc = () => head('電腦安心檢查', '檢查 Windows 電腦有沒有可疑的程式和設定') + pcBody();
+  const pcActs = {
+    /* 還沒選資料存哪裡的電腦也看得到，不用先登入 */
+    pcCheck: () => {
+      if (document.body.classList.contains('gated')) { helpBack = $('#gate').innerHTML; Cloud.gate(`<button class="link" data-a="gateHelpBack">回上一步</button><h1>電腦安心檢查</h1><p>檢查 Windows 電腦有沒有可疑的程式和設定。</p>${pcBody()}`); return top(); }
+      hush(); quickClose(); ui.view = 'pc'; ui.sel = ''; render(); top();
+    },
+    pcGet: () => {
+      if (window.PREVIEW) return toast('試看版不能下載');
+      if (!navigator.onLine) return toast('要有網路才能下載');
+      const a = document.createElement('a'); a.href = PC.file; a.download = `電腦安心檢查_v${PC.v}.zip`; document.body.append(a); a.click(); a.remove();
+    }
+  };
+  /* 先前給過的網址 /pc-check/ 會轉到這裡的 #pc */
+  function takePc() {
+    if (location.hash !== '#pc') return;
+    history.replaceState(history.state, '', location.pathname + location.search); pcActs.pcCheck();
+  }
+  addEventListener('hashchange', takePc);
+
   /* ---------- 事件 ---------- */
   const top = () => scrollTo(0, 0);
   function setDraft(id, patch) {
@@ -3058,7 +3097,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
     paintDirty();
   }
   const A = {
-    ...issueActs, ...helpActs, ...dayActs,
+    ...issueActs, ...helpActs, ...dayActs, ...pcActs,
     rawFile: () => download(`工作追蹤-原本的資料檔-${today}.json`, readKey(DAMAGED) || readKey(KEY) || '', 'application/json'), dropRaw: () => ask('刪除讀不到的那份？', '刪掉就拿不回來了。已經用備份檔或雲端把資料救回來，再刪。', '刪除', () => { LS.del(DAMAGED); render(); }),
     voice: (d, b) => voice(b), voiceYes: (d, b) => voiceYes(b), qWho: d => qWho(d.v), qName: d => qName(d.v, d.n), qDue: d => qDue(d.v), dueForm: d => dueForm(d.id), setDue: d => { dlg.querySelector('[name=due]').value = d.n; if (dlg.querySelector('.exts')) paintExtend(); }, extend: d => extendForm(d.id),
     paste: () => pasteForm(), copyMeet, exportMonth, mode: d => { ui.mode = d.v; render(); top(); }, meet: d => { ui.view = 'meet'; ui.meet = d.id; render(); top(); },
@@ -3168,7 +3207,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
   addEventListener('beforeunload', e => { if (saveFailed) e.preventDefault(); });
   /* 萬一資料讓畫面畫不出來，至少要能把資料拿出來 */
   try { render(); } catch (e) { noteErr(e, '開啟'); $('#view').innerHTML = '<div class="note bad"><b>畫面打不開，但資料還在這台。</b><p>請先下載原本的資料檔，再把問題告訴做網站的人。</p><button data-a="rawFile">下載原本的資料檔</button></div>'; }
-  takeLink(); Cloud.start(); Backup.init(); loadIssues().then(() => sendIssues());
+  takeLink(); Cloud.start(); takePc(); Backup.init(); loadIssues().then(() => sendIssues());
   /* 請瀏覽器不要在空間不足時自動清掉資料 */
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

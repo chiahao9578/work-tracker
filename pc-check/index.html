@@ -1,30 +1,6 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
-<title>電腦安心檢查</title><link rel="icon" href="../icon.png">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#fff;color:#17324d;font:17px/1.75 "Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif}
-.w{max-width:960px;margin:0 auto;padding:0 24px}h1,h2,p,ol,ul{margin:0}h1{font-size:40px;line-height:1.25}h2{font-size:22px;margin:0 0 10px}
-.top{background:linear-gradient(#a9d7f2,#e6f5fc)}.top .w{display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:end;padding-top:44px}.top p{margin:8px 0 22px;font-size:18px}.txt{padding-bottom:36px}svg{display:block;width:100%}
-.get{display:inline-block;background:#1553b7;color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:13px 28px;border-radius:12px}.get:hover{background:#0f3f8e}.get:focus-visible,a:focus-visible{outline:3px solid #e4572e;outline-offset:3px}
-p,li{text-wrap:pretty}.sub{color:#4d6072;font-size:15px}.top .sub{margin:10px 0 0;font-size:15px}
-.warn{background:#ffeecb;border-radius:14px;padding:18px 22px;margin:30px 0 0}.warn b{display:block;font-size:18px}
-section{padding:30px 0 0}ol,ul{padding-left:1.4em}li{margin:7px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
-code{font:14px/1.6 Consolas,monospace;overflow-wrap:anywhere;background:#eaf3fa;border-radius:8px;padding:8px 12px;display:block;margin-top:6px}a{color:#1553b7}footer{padding:34px 0 60px}
-@media(max-width:700px){.top .w{grid-template-columns:1fr;padding-top:28px;gap:0}h1{font-size:31px}.txt{padding-bottom:18px}.top svg{max-width:230px;margin:0 auto}.two{grid-template-columns:1fr}.get{display:block;text-align:center}}
-</style></head><body>
-<header class="top"><div class="w"><div class="txt"><h1>電腦安心檢查</h1><p>檢查 Windows 電腦有沒有可疑的程式和設定，再用白話告訴你要不要處理。</p>
-<a class="get" href="pc-check-1.3.0.zip" download="電腦安心檢查_v1.3.0.zip">下載 1.3.0 版</a><p class="sub">壓縮檔，約 24 KB。只能在 Windows 電腦上用。</p></div>
-<svg viewBox="0 0 300 210" aria-hidden="true"><path fill="#cbdce8" d="M0 198h300v12H0z"/><rect x="34" y="42" width="196" height="126" rx="10" fill="#17324d"/><rect x="44" y="52" width="176" height="106" rx="4" fill="#fff"/><path fill="#24435f" d="M116 168h32l6 24h-44z"/><rect x="92" y="190" width="80" height="8" rx="4" fill="#17324d"/>
-<g fill="#b7c7d6"><rect x="78" y="70" width="80" height="8" rx="4"/><rect x="78" y="94" width="62" height="8" rx="4"/><rect x="78" y="118" width="72" height="8" rx="4"/></g><g fill="#2fa57c"><circle cx="62" cy="74" r="7"/><circle cx="62" cy="98" r="7"/></g><circle cx="62" cy="122" r="7" fill="#f2b632"/>
-<path d="M222 88l44 16v34c0 30-20 46-44 56-24-10-44-26-44-56v-34z" fill="#1553b7"/><path d="M222 88l44 16v34c0 30-20 46-44 56z" fill="#0f3f8e"/><path d="M202 140l14 14 26-28" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div></header>
-<main class="w">
-<div class="warn"><b>還沒在真的 Windows 電腦上測過</b>可能會有檢查不到、判斷錯誤或顯示不正常的地方。</div>
-<section><h2>怎麼用</h2><ol><li>按上面的「下載 1.3.0 版」。</li><li>在下載的壓縮檔上按右鍵，選「解壓縮全部」。</li><li>打開解壓縮後的資料夾，在「開始檢查」上按兩下。</li><li>等幾分鐘，檢查完會跳出清單視窗。先看「需要處理」的項目就好，「僅供參考」可以不用看。</li><li>想看全部內容，按「看完整報告」。</li></ol><p class="sub">這個網頁不會檢查你的電腦，每次都要在電腦上執行下載的程式。</p></section>
-<div class="two"><section><h2>它會做什麼</h2><ul><li>查看防毒、防火牆、Windows 更新、自動啟動的程式、瀏覽器外掛，以及下載和桌面裡的檔名。</li><li>在解壓縮的資料夾存一份報告。</li><li>在電腦裡留一份紀錄，下次比較多了什麼。</li></ul></section>
-<section><h2>它不會做什麼</h2><ul><li>不會刪除、停用或更改你的東西。</li><li>不會上傳報告或你的檔案。</li><li>不能取代防毒軟體。沒有發現問題，也不保證絕對安全。</li></ul></section></div>
-<section><h2>Windows 跳出提醒時</h2><p>這個程式沒有購買發行者簽章，Windows 可能會提醒「無法辨識」。不確定的話就不要執行。如果防毒直接擋下來，請不要為了它關掉防護。</p></section>
-<section><h2>把報告傳給別人之前</h2><p>報告會列出電腦上的程式和部分網路位址。使用者名稱和像密碼的內容會盡量遮住，傳出去前請自己再看一次。公司的電腦請先問過資訊人員再用。</p></section>
-<section><h2>不想用了</h2><p>刪掉整個資料夾就可以，沒有安裝任何東西。想連紀錄一起刪，在檔案總管的位置列貼上 %LOCALAPPDATA%，再刪掉裡面的「電腦安心檢查」資料夾。</p></section>
-<footer><p class="sub">要核對檔案有沒有被換過，可以比對 SHA-256：</p><code>47f21aad4af794769cc75e11d3e1562c274c7259a4ba274266a4067e2d731e99</code></footer>
-</main></body></html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="refresh" content="0; url=../#pc"><title>電腦安心檢查</title>
+<style>body{margin:40px 24px;font:18px/1.7 "Microsoft JhengHei","PingFang TC",sans-serif;color:#17324d}a{color:#1553b7}</style></head>
+<body><p>電腦安心檢查已經移到工作追蹤裡面。</p><p><a href="../#pc">打開電腦安心檢查</a></p></body></html>
