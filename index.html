@@ -1234,7 +1234,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
 </script>
 <script>(() => {
   /* 網站版：每個 Google 帳號在這台裝置上各有一份副本，互不混用。正式上線時把 TEST 改成 false */
-  const VERSION = '4.2', VERSION_DATE = '2026-12-31';
+  const VERSION = '4.2.1', VERSION_DATE = '2026-12-31';
   const INAPP = /Line\/|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(navigator.userAgent);   // 聊天軟體裡的瀏覽器
   const TEST = false, CLIENT_ID = window.CLIENT_ID || '';
   let WHO = null; try { WHO = JSON.parse(localStorage.getItem('wtw-who')); } catch (e) { /* 尚未登入 */ }
@@ -2972,6 +2972,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
      寫法：[[按鈕名稱]] 是畫面上真的有的字，build 時會檢查；對不上、漏了功能或沒寫改版紀錄，就不會產生網站。
      手機系統或別的程式上的字，寫一般的「」，並加到 help-check.mjs 的 OUTSIDE。 */
   const CHANGES = [
+    ['4.2.1', '2026-12-31', ['網址變短了：chiahao9578.github.io。原本的網址一樣能用，資料也是同一份。']],
     ['4.2', '2026-12-31', ['「更多」裡加上電腦安心檢查，可以下載工具，檢查 Windows 電腦有沒有可疑的程式。', '說明和下載都在同一個網站，不用記別的網址，也不用先登入。']],
     ['4.1', '2026-12-30', ['正式開放，可以放真的資料了。', '從空白開始，測試時的假資料不會帶過來。']],
     ['4.0.1', '2026-12-29', ['修好電腦畫面最下面多出的橫捲軸。', '第一次打開和總覽會說明：正式開放時從空白開始，測試資料不會留著。', '回報問題可以用專屬連結，打開就帶好回報碼，不用自己填。']],
