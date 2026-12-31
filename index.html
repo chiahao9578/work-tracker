@@ -1300,7 +1300,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
 </script>
 <script>(() => {
   /* 網站版：每個 Google 帳號在這台裝置上各有一份副本，互不混用。正式上線時把 TEST 改成 false */
-  const VERSION = '5.0.1', VERSION_DATE = '2026-12-31';
+  const VERSION = '5.0.2', VERSION_DATE = '2026-12-31';
   const INAPP = /Line\/|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(navigator.userAgent);   // 聊天軟體裡的瀏覽器
   const TEST = false, CLIENT_ID = window.CLIENT_ID || '';
   let WHO = null; try { WHO = JSON.parse(localStorage.getItem('wtw-who')); } catch (e) { /* 尚未登入 */ }
@@ -3055,6 +3055,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
      寫法：[[按鈕名稱]] 是畫面上真的有的字，build 時會檢查；對不上、漏了功能或沒寫改版紀錄，就不會產生網站。
      手機系統或別的程式上的字，寫一般的「」，並加到 help-check.mjs 的 OUTSIDE。 */
   const CHANGES = [
+    ['5.0.2', '2026-12-31', ['電腦安心檢查的說明改成：已在一台 Windows 電腦上跑過。']],
     ['5.0.1', '2026-12-31', ['說明書寫的加號顏色，改成和新畫面一樣。']],
     ['5.0', '2026-12-31', ['整個網站換新外觀：柔和的顏色、圓角卡片。', '首頁改成像手機桌面，功能是圖示，角落寫今天要先處理幾件。', '登出移到首頁右上角。']],
     ['4.3.1', '2026-12-31', ['修好：一次貼上多件工作之後，不會再跳回首頁。']],
@@ -3153,7 +3154,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
      換新版：看過全部內容，換 site/pc-check 裡的壓縮檔，並改這三個值 */
   const PC = { v: '1.3.0', file: 'pc-check/pc-check-1.3.0.zip', kb: 24, sha: '47f21aad4af794769cc75e11d3e1562c274c7259a4ba274266a4067e2d731e99' };
   const pcBody = () => { const win = /Windows NT/.test(navigator.userAgent); return `<div class="pcc">
-    <div class="note warn"><b>還沒在真的 Windows 電腦上測過</b><p>可能會有檢查不到、判斷錯誤或顯示不正常的地方。</p></div>
+    <div class="note warn"><b>已在一台 Windows 電腦上跑過</b><p>可能會有檢查不到、判斷錯誤或顯示不正常的地方。</p></div>
     ${win ? '' : '<p>這台不是 Windows 電腦，不能執行。請在 Windows 電腦打開這個網站，再到這裡下載。</p>'}
     <div class="row"><button${win ? ' class="main"' : ''} data-a="pcGet">下載 Windows 版（${PC.v}）</button><span class="sub">壓縮檔，約 ${PC.kb} KB</span></div>
     <h2>怎麼用</h2><ol><li>按「下載 Windows 版（${PC.v}）」。</li><li>在下載的壓縮檔上按右鍵，選「解壓縮全部」。</li><li>打開解壓縮後的資料夾，在「開始檢查」上按兩下。</li><li>等幾分鐘，會跳出清單視窗。先看「需要處理」就好，「僅供參考」可以不用看。</li></ol>
