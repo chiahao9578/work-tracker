@@ -1250,7 +1250,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
 </script>
 <script>(() => {
   /* 網站版：每個 Google 帳號在這台裝置上各有一份副本，互不混用。正式上線時把 TEST 改成 false */
-  const VERSION = '4.3', VERSION_DATE = '2026-12-31';
+  const VERSION = '4.3.1', VERSION_DATE = '2026-12-31';
   const INAPP = /Line\/|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(navigator.userAgent);   // 聊天軟體裡的瀏覽器
   const TEST = false, CLIENT_ID = window.CLIENT_ID || '';
   let WHO = null; try { WHO = JSON.parse(localStorage.getItem('wtw-who')); } catch (e) { /* 尚未登入 */ }
@@ -1929,10 +1929,10 @@ if (typeof module !== 'undefined') module.exports = Merge;
     if (over) { if (!h.o) history.pushState(now, ''); } else if (!h.v || h.o) { if (h.v !== now.v || h.p !== now.p) history.replaceState(now, ''); } else history.pushState(now, '');
   }
   let backing = false;   // 關視窗時自己退回的那一步，不是使用者按返回
-  const untrail = () => setTimeout(() => { if (!leaving && history.state && history.state.o && !dlg.open && !document.body.classList.contains('adding')) { backing = true; history.back(); } }, 0);
+  const untrail = () => setTimeout(() => { if (!leaving && !backing && history.state && history.state.o && !dlg.open && !document.body.classList.contains('adding')) { backing = true; history.back(); } }, 0);
   addEventListener('popstate', e => {
     const h = e.state; if (!h || !h.v) return;
-    if (backing) { backing = false; if (dlg.open || (document.body.classList.contains('adding'))) trail(true); return; }   // 這時剛好又開了視窗，不要關掉它
+    if (backing) { backing = false; if (dlg.open || (document.body.classList.contains('adding'))) trail(true); else trail(); return; }   // 這時剛好又開了視窗，不要關掉它
     if (dlg.open) return dlg.close();
     if (document.body.classList.contains('adding')) return quickHide();
     const pg = h.v[0] === '@' ? h.v.slice(1) : '';
@@ -3007,6 +3007,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
      寫法：[[按鈕名稱]] 是畫面上真的有的字，build 時會檢查；對不上、漏了功能或沒寫改版紀錄，就不會產生網站。
      手機系統或別的程式上的字，寫一般的「」，並加到 help-check.mjs 的 OUTSIDE。 */
   const CHANGES = [
+    ['4.3.1', '2026-12-31', ['修好：一次貼上多件工作之後，不會再跳回首頁。']],
     ['4.3', '2026-12-31', ['網站改名叫工作平台網，打開先看到首頁，選要用哪個功能。', '首頁的入口會寫今天有幾件要先處理。', '在工作追蹤裡，左上角隨時可以按一下回首頁。', '登出和電腦安心檢查都在首頁。']],
     ['4.2.3', '2026-12-31', ['修好按了登出卻沒有登出的問題。網路慢的時候才會發生。', '登出前會先把還沒上傳的修改存到雲端。存不上去時，可以先下載備份檔。']],
     ['4.2.2', '2026-12-31', ['「更多」裡可以直接登出，不用再進設定找。', '電腦安心檢查不管有沒有登入，都用同一個名稱，在第一個畫面和「更多」都找得到。']],
