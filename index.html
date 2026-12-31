@@ -8,9 +8,9 @@
 <meta name="format-detection" content="telephone=no,date=no,address=no">
 <meta name="theme-color" content="#1553B7">
 <meta name="robots" content="noindex">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="工作追蹤">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="工作平台網">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
-<title>工作追蹤</title>
+<title>工作平台網</title>
 <style>:root{color-scheme:light;--ink:#14171a;--ink2:#565d63;--line:#d5d8d8;--plane:#ecedeb;--blue:#1f4fd8;--blue-soft:#e6ecfd;
 --red:#b3261e;--red-bg:#fbe5e2;--amber:#7a4b00;--amber-bg:#ffedc7;--green:#17663a;--green-bg:#dff3e6;--s1:#2a78d6;--s2:#c7651d}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -325,11 +325,9 @@ nav{height:calc(64px + env(safe-area-inset-bottom))}nav button,nav button[aria-c
 .head:not(:has(button,select,.sub)){display:none}}
 .sets.sets .fold,.sets.sets>.fold{padding:0}details.fold.mrep{padding:0}.fold.fold>summary .sub{margin-left:auto}.fold.fold>summary b{flex:none}.fold.fold>summary:not(:has(.sub))::after{margin-left:auto}.chip .tag{font-size:inherit}.ponly{display:none}@media(max-width:640px){.ponly{display:block}.stack.msum.msum td.xc{display:none}}
 @media print{.fold{box-shadow:none;border:0;margin:0}.fold>summary::after{display:none}.fold>summary,.fb{padding-inline:0}.send{display:none}main,[data-view] main{max-width:none}}
-#more .two{display:grid;line-height:1.3;text-align:left}#more .two small{font-size:13px;font-weight:400;color:var(--ink2)}#more [data-a=pcCheck]{padding-block:8px;border-top:1px solid var(--line);border-radius:0 0 9px 9px;margin-top:4px}
 .more #more{max-height:calc(100dvh - 90px);overflow-y:auto}
 .pcc{max-width:760px}.pcc h2{font-size:20px;margin:26px 0 8px}.pcc ol{margin:0 0 24px}.pcc li{margin:6px 0}.pcc .note p{margin:2px 0 0}.pcc .sha{font-family:Consolas,monospace;font-size:14px;overflow-wrap:anywhere}
-#gate:has(.pcc){max-width:720px;padding-top:6vh}.pcc>.row{margin:18px 0}
-#more [data-a=pcCheck]:not(:last-child){border-radius:0}
+.pcc>.row{margin:18px 0}
 
 /* ===== 4.0 外觀：清單排法，白底、深藍字、藍色主色，插圖只放在頁首和空白畫面 ===== */
 :root{--ink:#14263a;--ink2:#506378;--line:#dde5ec;--plane:#eef4f9;--ground:#fff;--blue:#1553b7;--blue-d:#114596;--blue-soft:#eaf3fa;--navy:#17324d;--red:#b3261e;--red-bg:#fde8e5;--amber:#7f4a00;--amber-bg:#fff0cf;--green:#14663a;--s1:#1553b7;--s2:#7fb0e0;--late:#e4572e;--r:12px;--sh:none}
@@ -338,7 +336,7 @@ body{background:#fff}button{border-color:#c5d1dc;border-radius:8px;background:#f
 main,[data-view=home] main,[data-view=assign] main{max-width:1160px;padding:0 32px 100px}[data-view=week] main{max-width:1320px}
 #sync:not(:empty),#alerts:not(:empty){padding-top:14px}#sync .note:last-child,#alerts .note:last-child{margin-bottom:14px}.testbar{margin:0 0 12px}
 /* 頂列 */
-.top{border-bottom:1px solid var(--line);box-shadow:none;padding:0 32px}.top strong{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:19px}.top strong::before{content:"";width:30px;height:30px;border-radius:8px;flex:none;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.6'%3E%3Cpath d='M15 10h8M15 20h8' stroke='%23fff'/%3E%3Cpath d='M7 10l1.700 1.700L12 8' stroke='%23fff'/%3E%3Cpath d='M7 20l1.700 1.700L12 18' stroke='%23ff8a65'/%3E%3C/svg%3E")}
+.top{border-bottom:1px solid var(--line);box-shadow:none;padding:0 32px}.top strong{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:19px}
 nav{align-items:center;gap:4px}nav button,nav button[aria-current=page]{min-height:40px;border-radius:8px;padding-inline:16px}nav button:hover{background:var(--blue-soft)}nav button[aria-current=page]{background:var(--blue);color:#fff;box-shadow:none;font-weight:700}
 .find input,.find input:focus{background-color:#fff;border:1px solid #c5d1dc}
 /* 總覽的橫幅 */
@@ -389,10 +387,27 @@ main,[data-view=home] main,[data-view=assign] main{padding:0 16px calc(96px + en
 @media screen and (min-width:721px) and (max-width:1000px){.scene{inset:auto 0 0 auto;height:172px;width:826px}.hi h1{font-size:35px}}
 @media screen and (max-width:720px){body:not([data-view=home]) .head h1{display:block}.testbar{background:none}.head{padding:10px 0}.head .sub{font-size:14px;text-wrap:balance}}
 html,body{overflow-x:clip}
+
+/* 首頁 */
+.hubbed .top,.hubbed main,.hubbed #gate,.hubbed #gatehome,.hubbed #savebar,.hubbed #more{display:none!important}
+.hubm{max-width:1160px;margin:0 auto;padding:0 32px 60px}.hubm .hi{margin-bottom:34px}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:20px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;gap:4px 16px;text-align:left;white-space:normal;height:auto;min-height:172px;padding:20px 16px 20px 26px;border:1px solid #c5d6e6;border-radius:16px;background:#fff}.app:hover{background:var(--blue-soft);border-color:var(--blue)}
+.app .art{grid-column:2;grid-row:1/4;width:176px;height:110px;align-self:center}.app b{font-size:24px;line-height:1.3;align-self:end}.app .ad{color:var(--ink2);font-weight:400;font-size:16px}
+.app .as{justify-self:start;align-self:start;margin-top:8px;font-size:15px;font-weight:400;color:var(--ink2)}.app .as.bad{font-weight:700;color:var(--red);background:var(--red-bg);border-radius:6px;padding:4px 10px}
+.hubwho{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}.hubwho p{margin:0;overflow-wrap:anywhere}.hubwho button,.hubtop button{min-height:44px;padding-inline:20px}.hubfoot{margin:22px 0 0}
+.hubtop{padding:9px max(32px,calc(50% - 548px))}.hubtop button,.tohub{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--blue)}
+.tohub{flex:none;min-height:40px;padding:0 14px 0 10px;white-space:nowrap}.tohub .ic,.hubtop .ic{width:20px;height:20px}
+#gatehome{display:none}.gated #gatehome{display:block;padding:9px max(16px,calc(50% - 548px))}.gated #gate{padding-top:4vh}
+@media screen and (min-width:701px) and (max-width:1100px){.top strong{display:none}}
+@media screen and (max-width:700px){.hubm{padding:0 16px 40px}.hubm .hi{margin-bottom:22px}.apps{gap:14px}.app{min-height:136px;padding:16px 8px 16px 18px;gap:2px 8px}.app b{font-size:21px}.app .ad{font-size:15px}.app .art{width:112px;height:70px}.hubtop{padding:8px 16px}.tohub{padding:0 12px 0 8px}.top strong{font-size:18px;margin-left:10px}}
+@media(pointer:coarse){.tohub{min-height:44px}}
 </style>
 </head>
 <body>
-<header class="top"><strong id="ttl">工作追蹤</strong><nav id="nav" aria-label="主選單"></nav><div class="find"><input id="q" type="search" placeholder="搜尋人或工作" aria-label="搜尋人、工作或紀錄" autocomplete="off"><div id="hits" hidden></div></div><button id="cloud" data-a="cloudInfo"></button><button class="main" data-a="addTask">新增工作</button></header>
+<div id="hub" hidden></div>
+<header class="top"><button class="tohub" data-a="hub"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>首頁</span></button><strong id="ttl">工作追蹤</strong><nav id="nav" aria-label="主選單"></nav><div class="find"><input id="q" type="search" placeholder="搜尋人或工作" aria-label="搜尋人、工作或紀錄" autocomplete="off"><div id="hits" hidden></div></div><button id="cloud" data-a="cloudInfo"></button><button class="main" data-a="addTask">新增工作</button></header>
+<div id="gatehome"><button class="tohub" data-a="hub"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>首頁</span></button></div>
 <div id="gate" hidden></div>
 <main><div id="sync" class="noprint" role="status"></div><section id="qa" class="noprint" aria-label="新增工作"></section><div id="alerts" class="noprint"></div><div id="view"></div></main>
 <div id="more" role="menu"></div>
@@ -1235,7 +1250,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
 </script>
 <script>(() => {
   /* 網站版：每個 Google 帳號在這台裝置上各有一份副本，互不混用。正式上線時把 TEST 改成 false */
-  const VERSION = '4.2.3', VERSION_DATE = '2026-12-31';
+  const VERSION = '4.3', VERSION_DATE = '2026-12-31';
   const INAPP = /Line\/|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(navigator.userAgent);   // 聊天軟體裡的瀏覽器
   const TEST = false, CLIENT_ID = window.CLIENT_ID || '';
   let WHO = null; try { WHO = JSON.parse(localStorage.getItem('wtw-who')); } catch (e) { /* 尚未登入 */ }
@@ -1310,7 +1325,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
     if (msg) toast(msg, prev === lastJSON ? null : () => { S = Merge.merge3(JSON.parse(after), JSON.parse(prev), S).state; if (back) { drafts = JSON.parse(back); keepDrafts(); } save('已復原'); });
   }
   /* 重新載入整頁。要先擋住「關視窗時自動退回一步」：兩個同時發生，瀏覽器會取消重新載入，畫面就停在原地（登出沒反應） */
-  let leaving = false;
+  let leaving = false, page = '';   // page：'hub' 首頁、'pc' 電腦安心檢查、空的就是工作追蹤
   const restart = () => { leaving = true; location.reload(); };
   /* 切到別的程式或關掉網頁前，把打到一半的評語也存起來。開著視窗時不併別的分頁，免得視窗裡的對不上 */
   function flush() {
@@ -1353,7 +1368,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
   ];
   const on = k => !S.settings['off_' + k];
   const viewOn = v => ({ week: on('week'), assign: on('assign'), routines: on('routine'), report: on('report'), meet: on('meet') || on('month') }[v] ?? true);
-  const viewName = v => v === 'pc' ? '電腦安心檢查' : (v !== 'meet' || (on('meet') && on('month')) ? VIEWS[v] : on('meet') ? '週會重點' : '月報');
+  const viewName = v => (v !== 'meet' || (on('meet') && on('month')) ? VIEWS[v] : on('meet') ? '週會重點' : '月報');
   /* 給計算用的資料：關掉的功能當作沒有。原本的 S 不動 */
   const vp = p => (on('leave') ? p : { ...p, leaves: [] });
   const V = () => (on('routine') && on('leave') ? S : { ...S, routines: on('routine') ? S.routines : [], people: S.people.map(vp) });
@@ -1633,7 +1648,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
   const mag = (id, big) => `<span class="mag${big ? ' big' : ''}" aria-hidden="true">${esc([...pname(id)].pop())}</span>`;
   /* 收起來的區塊。打開過的，換頁回來還是開著 */
   const fold = (k, title, note, body, cls = '') => `<details class="fold ${cls}" data-f="${k}"${(ui.f || {})[k] ? ' open' : ''}><summary><b>${title}</b>${note ? `<span class="sub">${note}</span>` : ''}</summary><div class="fb">${body}</div></details>`;
-  const ICON = { out: 'M10 4H5v16h5M14 8l4 4-4 4M18 12H9', flag: 'M6 21V4h11l-2 4 2 4H6', home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', update: 'M4 7h9M4 12h6M4 17h5M13 17l2.5 2.5L21 13', week: 'M4 6h16v14H4zM4 10.5h16M8.5 3.5v4M15.5 3.5v4', assign: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.5 2.5-5.5 6-5.5s6 2 6 5.5M18 8v6M15 11h6', meet: 'M4 5h16v11h-8l-4 4v-4H4zM8 9h8M8 12h5', routines: 'M5 12a7 7 0 0 1 12-5l2 2M19 4v5h-5M19 12a7 7 0 0 1-12 5l-2-2M5 20v-5h5', report: 'M5 20V11M12 20V4M19 20v-6', settings: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5', help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.8h.01', pc: 'M3 5h18v11H3zM8 20h8M12 16v4M9 10.5l2 2 4-4', more: 'M5 12h.01M12 12h.01M19 12h.01', plus: 'M12 5v14M5 12h14' };
+  const ICON = { flag: 'M6 21V4h11l-2 4 2 4H6', house: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', home: 'M4 5h16v5H4zM4 14h7v5H4zM15 14h5v5h-5z', update: 'M4 7h9M4 12h6M4 17h5M13 17l2.5 2.5L21 13', week: 'M4 6h16v14H4zM4 10.5h16M8.5 3.5v4M15.5 3.5v4', assign: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.5 2.5-5.5 6-5.5s6 2 6 5.5M18 8v6M15 11h6', meet: 'M4 5h16v11h-8l-4 4v-4H4zM8 9h8M8 12h5', routines: 'M5 12a7 7 0 0 1 12-5l2 2M19 4v5h-5M19 12a7 7 0 0 1-12 5l-2-2M5 20v-5h5', report: 'M5 20V11M12 20V4M19 20v-6', settings: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5', help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.8h.01', more: 'M5 12h.01M12 12h.01M19 12h.01', plus: 'M12 5v14M5 12h14' };
   const icon = k => `<svg class="ic ic-${k}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
   const plink = id => `<button class="plink" data-a="person" data-id="${id}">${mag(id)}${esc(pname(id))}</button>`;
   const head = (t, sub, btn = '') => `<div class="head"><div class="ht"><h1>${t}</h1>${sub ? `<p class="sub">${sub}</p>` : ''}</div>${art(ui.view)}</div>${btn ? `<div class="tools row noprint">${btn}</div>` : ''}`;
@@ -1909,7 +1924,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
   /* 手機的「返回」鍵：先關掉打開的視窗，再回上一頁，不會一按就離開網站 */
   function trail(over) {
     if (window.PREVIEW) return;
-    const h = history.state || {}, now = { v: ui.view, p: ui.person, o: !!over };
+    const h = history.state || {}, now = { v: page ? '@' + page : ui.view, p: ui.person, o: !!over };
     if (h.v === now.v && (now.v !== 'person' || h.p === now.p) && !!h.o === now.o) return;
     if (over) { if (!h.o) history.pushState(now, ''); } else if (!h.v || h.o) { if (h.v !== now.v || h.p !== now.p) history.replaceState(now, ''); } else history.pushState(now, '');
   }
@@ -1920,7 +1935,9 @@ if (typeof module !== 'undefined') module.exports = Merge;
     if (backing) { backing = false; if (dlg.open || (document.body.classList.contains('adding'))) trail(true); return; }   // 這時剛好又開了視窗，不要關掉它
     if (dlg.open) return dlg.close();
     if (document.body.classList.contains('adding')) return quickHide();
-    if (h.v !== ui.view || h.p !== ui.person) { ui.view = h.v; ui.person = h.p; ui.sel = ''; render(); scrollTo(0, 0); }
+    const pg = h.v[0] === '@' ? h.v.slice(1) : '';
+    if (pg) { if (pg !== page) { page = pg; render(); scrollTo(0, 0); } return; }
+    if (page || h.v !== ui.view || h.p !== ui.person) { page = ''; ui.view = h.v; ui.person = h.p; ui.sel = ''; render(); scrollTo(0, 0); }
   });
   function render() {
     const urgent = todo().urgent;
@@ -1932,9 +1949,9 @@ if (typeof module !== 'undefined') module.exports = Merge;
     const slot = ['assign', 'meet', 'week', 'routines', 'report', 'settings'].find(viewOn), EXTRA = ['week', 'meet', 'routines', 'report', 'settings'].filter(k => k !== slot && viewOn(k)), NAV = Object.keys(VIEWS).filter(viewOn);
     document.body.classList.remove('more');
     document.body.dataset.view = ui.view;
-    $('#nav').innerHTML = NAV.map(k => [k, viewName(k)]).map(([k, l]) => `<button data-a="go" data-v="${k}"${EXTRA.includes(k) ? ' class="x"' : k === slot ? ' class="slot"' : ''}${cur === k ? ' aria-current="page"' : ''}>${icon(k)}<span class="l">${l}</span><span class="s">${{ update: '進度', assign: '分配', meet: on('meet') ? '週會' : '月報', routines: '例行', report: '年報' }[k] || l}</span></button>`).join('') + `<button class="plus" data-a="addTask" aria-label="新增工作">${icon('plus')}</button><button class="morebtn"${[...EXTRA, 'help', 'issues', 'pc'].includes(cur) ? ' aria-current="page"' : ''} data-a="more" aria-expanded="false">${icon('more')}<span class="m1">更多</span><i class="chev"></i></button>`;
-    $('#more').innerHTML = EXTRA.map(k => `<button data-a="go" data-v="${k}"${cur === k ? ' aria-current="page"' : ''}>${icon(k)}${viewName(k)}</button>`).join('') + `<button data-a="issue">${icon('flag')}回報問題</button><button data-a="help"${cur === 'help' ? ' aria-current="page"' : ''}>${icon('help')}使用說明</button><button data-a="pcCheck"${cur === 'pc' ? ' aria-current="page"' : ''}>${icon('pc')}<span class="two"><span>電腦安心檢查</span><small>給 Windows 電腦用</small></span></button>${WHO && !isLocal() ? `<button data-a="signOut">${icon('out')}登出</button>` : ''}`;
-    document.title = urgent ? `(${urgent}) 工作追蹤` : '工作追蹤';
+    $('#nav').innerHTML = NAV.map(k => [k, viewName(k)]).map(([k, l]) => `<button data-a="go" data-v="${k}"${EXTRA.includes(k) ? ' class="x"' : k === slot ? ' class="slot"' : ''}${cur === k ? ' aria-current="page"' : ''}>${icon(k)}<span class="l">${l}</span><span class="s">${{ update: '進度', assign: '分配', meet: on('meet') ? '週會' : '月報', routines: '例行', report: '年報' }[k] || l}</span></button>`).join('') + `<button class="plus" data-a="addTask" aria-label="新增工作">${icon('plus')}</button><button class="morebtn"${[...EXTRA, 'help', 'issues'].includes(cur) ? ' aria-current="page"' : ''} data-a="more" aria-expanded="false">${icon('more')}<span class="m1">更多</span><i class="chev"></i></button>`;
+    $('#more').innerHTML = EXTRA.map(k => `<button data-a="go" data-v="${k}"${cur === k ? ' aria-current="page"' : ''}>${icon(k)}${viewName(k)}</button>`).join('') + `<button data-a="issue">${icon('flag')}回報問題</button><button data-a="help"${cur === 'help' ? ' aria-current="page"' : ''}>${icon('help')}使用說明</button>`;
+    document.title = (urgent ? `(${urgent}) ` : '') + (page === 'pc' ? '電腦安心檢查｜' : page ? '' : '工作追蹤｜') + '工作平台網';
     const al = [];
     if (!canStore) al.push('<div class="note bad"><b>這裡無法儲存資料，關掉就會不見。</b>請把檔案下載到電腦，再用 Edge 或 Chrome 打開。</div>');
     if (saveFailed) al.push('<div class="note bad row"><span><b>剛才的變更沒有存成功，這台裝置的空間可能滿了。</b>先不要關掉網頁，請立刻下載備份檔。</span><button class="sm" data-a="backup">下載備份檔</button></div>');
@@ -1947,7 +1964,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
     }
     $('#alerts').innerHTML = al.join(''); trail();
     $('#view').innerHTML = views[ui.view]();
-    paintFit(); paintDirty(); paintQuick(); dressVoice($('#view'));
+    paintFit(); paintDirty(); paintQuick(); dressVoice($('#view')); paintHub();
   }
 
   /* ---------- Excel ---------- */
@@ -2675,7 +2692,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
     /* 登出會清掉這台的副本，所以一定要先確定每個修改都在雲端 */
     function signOut() {
       const n = dirtyIds().length;
-      if (n) return ask('還有進度沒儲存', `更新進度裡有 ${n} 件改了還沒儲存。先儲存或放棄，再登出。`, '去看看', () => { ui.view = 'update'; render(); });
+      if (n) return ask('還有進度沒儲存', `更新進度裡有 ${n} 件改了還沒儲存。先儲存或放棄，再登出。`, '去看看', () => { ui.view = 'update'; goPage(''); });
       ask('登出這台裝置？', '資料會留在你的雲端硬碟，這台裝置上的副本會清掉。' + (issues.length ? '問題回報的清單會留在這台，不想留的話請先到「設定」裡刪除。' : ''), '登出', () => { setTimeout(leave, 60); });   // 等這個視窗關好，免得接著開的視窗一起被關掉
     }
     async function leave() {
@@ -2686,7 +2703,9 @@ if (typeof module !== 'undefined') module.exports = Merge;
     }
     function forget() {
       clearTimeout(timer); leaving = true;
-      Object.keys(localStorage).filter(k => k.startsWith(KEY)).forEach(k => LS.del(k)); drop(K.token); LS.del('wtw-who'); restart();
+      Object.keys(localStorage).filter(k => k.startsWith(KEY)).forEach(k => LS.del(k)); drop(K.token); LS.del('wtw-who');
+      try { sessionStorage.setItem('wtw-out', '1'); } catch (e) { /* 只是少一句提示 */ }
+      history.replaceState({ v: '@hub' }, ''); restart();
     }
 
     /* 只存這台裝置：不連雲端。之後改存雲端時，把這台的資料併進那個帳號 */
@@ -2694,7 +2713,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
       gate(`${art('gate')}<h1>工作追蹤</h1>${TEST ? '<p class="note warn">這是測試網站，請只放假資料，不要輸入真的同仁姓名和工作。正式開放時會從空白開始，測試資料不會留著。</p>' : ''}<p>先選資料要存在哪裡。</p>
         <button class="way" data-a="signIn"><b>存在我的 Google 雲端硬碟</b><span>用 Google 帳號登入。手機、平板和電腦會自動同步，看到同一份。</span></button>
         <button class="way" data-a="pickLocal"><b>只存在這台裝置</b><span>不用登入，資料不會上傳。別台看不到，要自己用檔案帶過去。</span></button>
-        <ul class="sub"><li>兩種都一樣，做網站的人看不到你的資料。只有你自己按「送出」的問題回報，會傳給做網站的人。</li><li>之後可以從「只存在這台」改成雲端。</li></ul><div class="row"><button class="link" data-a="gateHelp">先看使用說明</button><button class="link" data-a="pcCheck">電腦安心檢查</button><a href="privacy.html" target="_blank" rel="noopener">隱私權說明</a></div>`);
+        <ul class="sub"><li>兩種都一樣，做網站的人看不到你的資料。只有你自己按「送出」的問題回報，會傳給做網站的人。</li><li>之後可以從「只存在這台」改成雲端。</li></ul><div class="row"><button class="link" data-a="gateHelp">先看使用說明</button><a href="privacy.html" target="_blank" rel="noopener">隱私權說明</a></div>`);
     }
     function askLocal() {
       gate(`${art('gate')}<h1>只存在這台裝置</h1><ul><li>資料只在這台的這個瀏覽器裡，不會上傳。</li><li>清除瀏覽資料、換手機或裝置壞掉，<b>資料就會不見</b>。每 7 天會提醒你下載備份檔。</li><li>另一台不會自動更新，要用備份檔帶過去。</li></ul>${homeTip()}
@@ -2831,7 +2850,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
       gone: ['找不到資料檔', '雲端硬碟裡的資料檔被刪除或丟進垃圾桶了。可以先到雲端硬碟的垃圾桶還原，再按「再試一次」；或用這台裝置上的資料重新建立。'], stop: ['沒有存到雲端', '']
     };
     function paint() {
-      const [short, long] = TEXT[status], bad = ['offline', 'login', 'gone', 'stop'].includes(status), chip = $('#cloud');
+      const [short, long] = TEXT[status], bad = ['offline', 'login', 'gone', 'stop'].includes(status), chip = $('#cloud'); if (page) paintHub();
       chip.className = bad ? 'bad' : status; chip.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 10.1 4.25 4.25 0 0 0 7 18.5z"/></svg><i></i><span>${short}</span>`; chip.setAttribute('aria-label', '雲端狀態：' + short);
       const btn = { login: '<button class="sm main" data-a="signIn">按一下重新連線</button>', offline: '<button class="sm" data-a="syncNow">再試一次</button>', stop: '<button class="sm" data-a="syncNow">再試一次</button><button class="sm" data-a="backup">下載備份檔</button>', gone: '<button class="sm" data-a="syncNow">再試一次</button><button class="sm main" data-a="recreate">重新建立</button>' }[status] || '';
       $('#sync').innerHTML = bad ? `<div class="note warn row"><span>${esc(why && status !== 'offline' ? why : long)}</span>${btn}</div>` : '';
@@ -2865,7 +2884,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
       }
       const t = TEST ? '<p class="note warn">這是測試網站，裡面是假資料。請不要輸入真的同仁姓名和工作。正式開放時會從空白開始，測試資料不會留著。</p>' : '';
       if (!WHO) return choose();
-      if (!token() && navigator.onLine) gate(`${art('gate')}<h1>工作追蹤</h1>${t}<button class="main" data-a="signIn">打開最新資料</button><p class="sub">帳號：${esc(WHO.email)}</p><div class="row"><button class="link" data-a="gateSkip">先看這台上次的資料</button><button class="link" data-a="signInOther">換一個帳號</button><button class="link" data-a="pcCheck">電腦安心檢查</button></div>`);
+      if (!token() && navigator.onLine) gate(`${art('gate')}<h1>工作追蹤</h1>${t}<button class="main" data-a="signIn">打開最新資料</button><p class="sub">帳號：${esc(WHO.email)}</p><div class="row"><button class="link" data-a="gateSkip">先看這台上次的資料</button><button class="link" data-a="signInOther">換一個帳號</button></div>`);
       sync();
     }
     document.addEventListener('input', e => { if (e.target.closest('#view')) lastInput = Date.now(); });
@@ -2988,6 +3007,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
      寫法：[[按鈕名稱]] 是畫面上真的有的字，build 時會檢查；對不上、漏了功能或沒寫改版紀錄，就不會產生網站。
      手機系統或別的程式上的字，寫一般的「」，並加到 help-check.mjs 的 OUTSIDE。 */
   const CHANGES = [
+    ['4.3', '2026-12-31', ['網站改名叫工作平台網，打開先看到首頁，選要用哪個功能。', '首頁的入口會寫今天有幾件要先處理。', '在工作追蹤裡，左上角隨時可以按一下回首頁。', '登出和電腦安心檢查都在首頁。']],
     ['4.2.3', '2026-12-31', ['修好按了登出卻沒有登出的問題。網路慢的時候才會發生。', '登出前會先把還沒上傳的修改存到雲端。存不上去時，可以先下載備份檔。']],
     ['4.2.2', '2026-12-31', ['「更多」裡可以直接登出，不用再進設定找。', '電腦安心檢查不管有沒有登入，都用同一個名稱，在第一個畫面和「更多」都找得到。']],
     ['4.2.1', '2026-12-31', ['網址變短了：chiahao9578.github.io。原本的網址一樣能用，資料也是同一份。']],
@@ -3016,6 +3036,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
   /* [編號, 分類, 標題, 內容, 相關的頁, 要哪個功能開著才顯示] */
   const HELP = [
     ['start', '開始用', '第一次用，照這三步做', () => ol(`加入同仁：到總覽按 [[新增人員]]，填姓名${on('hours') ? '和每週可以安排的時數' : ''}。`, `記下工作：${plusBtn()}，打一句話，按 [[加入]]。`, `更新進度：到${where('update')}，寫一句做了什麼，最後按 [[全部儲存]]。`) + para('想先練習，可以在還沒有資料的時候按 [[示範：帶 2 人]] 或 [[示範：帶 5 人]]。看完按 [[清掉示範資料]]。'), 'home'],
+    ['hub', '開始用', '首頁，換到別的功能', () => ul('打開網站先看到首頁，按 [[工作追蹤]] 或 [[電腦安心檢查]] 進去。', '入口下面會寫今天有幾件要先處理。', '在工作追蹤裡，按左上角的 [[首頁]] 就會回來。')],
     ['daily', '開始用', '每天打開，先看總覽', () => ul('[[要先處理]] 排在最上面，順序是逾期、今天到期、卡住、還沒分配。', '其他的在 [[照進度]]，期限近的在前面。', '點工作名稱或 [[更新]] 就能改進度。', on('routine') && '打開 [[今天的例行工作]]，做完打勾。', '點下面同仁的名字，會看到這個人手上所有的事。') + para('沒有打開網頁就不會提醒，所以請每天打開看一次。'), 'home'],
     ['homescreen', '開始用', '放到手機或平板的主畫面', () => ul('<b>iPad 和 iPhone：</b>用 Safari 打開網址，按分享鈕，選「加入主畫面」。有專屬連結的，用那條連結打開再加。', '<b>安卓手機：</b>用 Chrome 打開網址，按右上角的選單，選「加到主畫面」。') + para('<b>iPad 和 iPhone 只存在這台裝置的話，一定要先加到主畫面，再從主畫面打開來輸入資料。</b>主畫面和 Safari 的資料是分開的，直接在 Safari 裡用，一陣子沒打開，資料可能會被清掉。')],
 
@@ -3047,19 +3068,19 @@ if (typeof module !== 'undefined') module.exports = Merge;
     ['backup', '資料和備份', '備份，還有把備份帶回來', () => ul(`備份：到${setAt('資料和備份')}，按 [[下載備份檔]]。只存在這台的話，超過 7 天沒備份，總覽會提醒。`, '帶回來：按 [[帶進備份檔]]，選那個檔案。') + para('這台已經有資料時，會和備份合在一起。已經帶過的舊備份，不會蓋掉後來的修改。真的想回到備份當時的樣子，才選 [[整份換成備份的內容]]。') + para('備份檔裡有同仁的資料，請收好，不要傳給別人。用電腦版 Edge 或 Chrome、又只存在這台時，可以按 [[選擇自動備份資料夾]]，之後有修改的日子會自動存一份。') + para('看到[[剛才的變更沒有存成功，這台裝置的空間可能滿了。]]時，先不要關網頁，按 [[下載備份檔]]，再清出這台裝置的空間。看到[[這台上次的資料讀不到。]]時，存在雲端的會自動拿回來，只存這台的請按 [[帶進備份檔]]。'), 'settings'],
     ['carry', '資料和備份', '只存這台時，帶到另一台', () => ol(`在這台：到${setAt('資料和備份')}，按 [[帶到另一台裝置]]，再按 [[傳送檔案]] 或 [[下載檔案]]。`, 'iPhone 和 iPad 之間用 AirDrop 傳，安卓之間用快速分享。不同廠牌的，用傳輸線接電腦轉。', '在另一台：打開同一個網址，按 [[帶進備份檔]]。') + para('兩台不會自動更新。最好固定用一台當主要的，要換一台改之前，先把資料帶過去。'), 'settings'],
     ['offline', '資料和備份', '沒有網路，或要重新連線', () => para('沒有網路也能繼續用，修改會先存在這台裝置。這台要先在有網路時打開過一次。') + para(`存在雲端的話，連上網路會自動上傳。Google 的登入大約一小時會到期，看到 [[請重新連線]] 時，按 [[按一下重新連線]] 就好，修改不會不見。右上角的雲朵是綠點，表示存好了。`)],
-    ['signout', '資料和備份', '登出，或換一個帳號', () => (WHO && !isLocal() ? para(`按${moreAt()}裡的 [[登出]]。資料會留在你的雲端硬碟，這台的副本會清掉。`) : para('存在 Google 雲端硬碟的人才需要登出。只存在這台裝置的，沒有登入，所以沒有這個按鈕。')) + para('登出後會回到第一個畫面，可以換別的帳號登入。')],
+    ['signout', '資料和備份', '登出，或換一個帳號', () => para('回首頁，按帳號旁邊的 [[登出]]。還沒上傳的修改會先存到雲端，再把這台的副本清掉。資料會留在你的雲端硬碟。') + para('只存在這台裝置的，沒有登入，所以沒有這個按鈕。')],
     ['conflict', '資料和備份', '兩邊改了同一個地方', () => para('最上面會並列兩邊寫的內容，看要留哪一個，按一下就好。還沒選之前，其他工作可以照常用。')],
 
     ['feats', '設定和回報', '關掉用不到的功能', () => para(`到${setAt('功能開關')}，把不用的關掉，畫面會比較簡單。只是收起來，資料都還在，再打開就會回來。關掉的功能，這裡的說明也會跟著收起來。`), 'settings'],
     ['remind', '設定和回報', '調整提醒的天數', () => para(`到${setAt('提醒')}，填幾天內算快到期、幾天沒更新要提醒，再按 [[儲存提醒設定]]。`), 'settings'],
     ['issue', '設定和回報', '回報問題', () => ol(`按${moreAt()}裡的 [[回報問題]]，寫下做了什麼、看到什麼。`, '要附截圖就按 [[選檔案]]。截圖裡有同仁姓名或公司資料的話，按 [[只送文字]] 就不會附上。', '按 [[送出]]。用專屬連結打開過的，回報碼已經帶好。沒帶到的話會請你填，把回報碼或整條專屬連結貼上就好。') + para(`沒有網路時會先留著，連上後自動送。到${setAt('問題回報')}，按 [[看回報清單]]，可以看送出了沒、處理到哪裡。`)],
-    ['pccheck', '設定和回報', '檢查 Windows 電腦', () => ol(`在 Windows 電腦打開工作追蹤，按${moreAt()}裡的 [[電腦安心檢查]]。`, '按 [[下載 Windows 版]]，再照畫面上的步驟執行。') + para('還沒登入時，在第一個畫面最下面也有 [[電腦安心檢查]]。平板和手機看得到說明，但不能執行。'), 'pc'],
+    ['pccheck', '設定和回報', '檢查 Windows 電腦', () => ol('在 Windows 電腦打開這個網站，按首頁的 [[電腦安心檢查]]，不用登入。', '按 [[下載 Windows 版]]，再照畫面上的步驟執行。') + para('平板和手機看得到說明，但不能執行。')],
     ['wipe', '設定和回報', '清除全部資料', () => para(`到${setAt('清除資料')}，按 [[清除全部資料]]。人員、工作和紀錄都會刪掉，刪之前會先下載一份備份檔。存在雲端的話，其他裝置也會一起清掉。`), 'settings']
   ];
   const helpText = s => s.replace(/\[\[(.+?)\]\]/g, '<b class="lb">「$1」</b>').replace(/<b>(<b class="lb">.*?<\/b>)(.*?)<\/b>/g, '$1<b>$2</b>').replace(/<p><\/p>/g, '');
   const helpOn = h => !h[5] || h[5].every(on);
   /* 在某一頁打開說明，就先看到那一頁的 */
-  const HELP_FOR = { home: 'daily', update: 'update', week: 'week', assign: 'assign', meet: 'meet', routines: 'routine', report: 'report', settings: 'store', issues: 'issue', pc: 'pccheck', person: 'people' };
+  const HELP_FOR = { home: 'daily', update: 'update', week: 'week', assign: 'assign', meet: 'meet', routines: 'routine', report: 'report', settings: 'store', issues: 'issue', person: 'people' };
   function helpBody(gated) {
     const list = HELP.filter(helpOn), hid = HELP.filter(h => !helpOn(h)), opened = ui.help || (ui.help = { start: true });
     return [...new Set(list.map(h => h[1]))].map(g => `<section class="sheet hgrp"><header><h2>${g}</h2></header>${list.filter(h => h[1] === g).map(([id, , t, f, v]) => `<details class="hp" id="h-${id}" data-h="${id}"${opened[id] ? ' open' : ''}><summary>${t}</summary><div>${helpText(f())}${v && !gated && viewOn(v) ? `<button class="sm" data-a="go" data-v="${v}">打開${viewName(v)}</button>` : ''}</div></details>`).join('')}</section>`).join('') +
@@ -3082,32 +3103,58 @@ if (typeof module !== 'undefined') module.exports = Merge;
   const PC = { v: '1.3.0', file: 'pc-check/pc-check-1.3.0.zip', kb: 24, sha: '47f21aad4af794769cc75e11d3e1562c274c7259a4ba274266a4067e2d731e99' };
   const pcBody = () => { const win = /Windows NT/.test(navigator.userAgent); return `<div class="pcc">
     <div class="note warn"><b>還沒在真的 Windows 電腦上測過</b><p>可能會有檢查不到、判斷錯誤或顯示不正常的地方。</p></div>
-    ${win ? '' : '<p>這台不是 Windows 電腦，不能執行。請在 Windows 電腦打開工作追蹤，再到這裡下載。</p>'}
+    ${win ? '' : '<p>這台不是 Windows 電腦，不能執行。請在 Windows 電腦打開這個網站，再到這裡下載。</p>'}
     <div class="row"><button${win ? ' class="main"' : ''} data-a="pcGet">下載 Windows 版（${PC.v}）</button><span class="sub">壓縮檔，約 ${PC.kb} KB</span></div>
     <h2>怎麼用</h2><ol><li>按「下載 Windows 版（${PC.v}）」。</li><li>在下載的壓縮檔上按右鍵，選「解壓縮全部」。</li><li>打開解壓縮後的資料夾，在「開始檢查」上按兩下。</li><li>等幾分鐘，會跳出清單視窗。先看「需要處理」就好，「僅供參考」可以不用看。</li></ol>
     ${fold('pc-do', '它會做什麼、不會做什麼', '', '<ul><li>查看防毒、防火牆、Windows 更新、自動啟動的程式、瀏覽器外掛，以及下載和桌面裡的檔名。</li><li>報告存在解壓縮的資料夾，另外在那台電腦留一份紀錄，下次比較多了什麼。</li><li>不會刪除、停用或更改東西，不會上傳報告或檔案，也不會讀取這裡記的工作。</li><li>不能取代防毒軟體。沒有發現問題，也不保證絕對安全。</li></ul>')}
     ${fold('pc-warn', 'Windows 跳出提醒時', '', '<p>這個程式沒有購買發行者簽章，Windows 可能會提醒「無法辨識」。不確定的話就不要執行。如果防毒直接擋下來，請不要為了它關掉防護。</p>')}
     ${fold('pc-share', '把報告傳給別人之前', '', '<p>報告會列出電腦上的程式和部分網路位址。使用者名稱和像密碼的內容會盡量遮住，傳出去前請自己再看一次。公司的電腦請先問過資訊人員再用。</p>')}
     ${fold('pc-off', '不想用了，或要核對檔案', '', `<p>刪掉整個資料夾就可以，沒有安裝任何東西。想連紀錄一起刪，在檔案總管的位置列貼上 %LOCALAPPDATA%，再刪掉裡面的「電腦安心檢查」資料夾。</p><p>核對檔案用的 SHA-256：</p><p class="sha">${PC.sha}</p>`)}</div>`; };
-  views.pc = () => head('電腦安心檢查', '檢查 Windows 電腦有沒有可疑的程式和設定') + pcBody();
   const pcActs = {
-    /* 還沒選資料存哪裡的電腦也看得到，不用先登入 */
-    pcCheck: () => {
-      if (document.body.classList.contains('gated')) { helpBack = $('#gate').innerHTML; Cloud.gate(`<button class="link" data-a="gateHelpBack">回上一步</button><h1>電腦安心檢查</h1><p>檢查 Windows 電腦有沒有可疑的程式和設定。</p>${pcBody()}`); return top(); }
-      hush(); quickClose(); ui.view = 'pc'; ui.sel = ''; render(); top();
-    },
     pcGet: () => {
       if (window.PREVIEW) return toast('試看版不能下載');
       if (!navigator.onLine) return toast('要有網路才能下載');
       const a = document.createElement('a'); a.href = PC.file; a.download = `電腦安心檢查_v${PC.v}.zip`; document.body.append(a); a.click(); a.remove();
     }
   };
-  /* 先前給過的網址 /pc-check/ 會轉到這裡的 #pc */
-  function takePc() {
-    if (location.hash !== '#pc') return;
-    history.replaceState(history.state, '', location.pathname + location.search); pcActs.pcCheck();
+
+  /* ---------- 首頁：選要用哪個功能。登入前後都一樣；之後加功能，在 APPS 多加一項就好 ---------- */
+  const APPS = [
+    { act: 'enter', art: 'update', name: '工作追蹤', desc: '交辦工作、追進度，看誰還有空', state: trackerState },
+    { act: 'pcCheck', art: 'pc', name: '電腦安心檢查', desc: '檢查 Windows 電腦有沒有可疑的程式', state: () => ['', '不用登入就能下載'] }
+  ];
+  /* 每天的提醒原本一打開就看得到，現在先寫在入口上，不會漏看 */
+  function trackerState() {
+    if (!WHO && !window.PREVIEW) return ['', '第一次使用，進去選資料存在哪裡'];
+    if (saveFailed || readKey(DAMAGED)) return ['bad', '資料有狀況，請進去看'];
+    const w = todo(), n = w.urgent, r = on('routine') ? active().reduce((k, p) => k + lateRoutine(p).length, 0) : 0, late = Cloud.status === 'login' ? '，進去按一下就會更新' : '';
+    const say = [n ? `今天先處理 ${n} 件` : '', r ? `例行還有 ${r} 項沒勾` : ''].filter(Boolean).join('，');
+    return [n ? 'bad' : '', (say || (empty() ? '還沒有工作' : '今天沒有急件')) + late];
   }
-  addEventListener('hashchange', takePc);
+  function hubHtml() {
+    if (page === 'pc') return `<div class="hubtop"><button data-a="hub">${icon('house')}首頁</button></div>
+      <div class="hubm"><div class="head"><div class="ht"><h1>電腦安心檢查</h1><p class="sub">檢查 Windows 電腦有沒有可疑的程式和設定</p></div>${art('pc')}</div>${pcBody()}</div>`;
+    const who = !WHO || window.PREVIEW ? '' : isLocal() ? '<p>資料只存在這台裝置，不用登入。</p>' : `<p>登入帳號：${esc(WHO.email)}</p><button data-a="signOut">登出</button>`;
+    return `<div class="hubm"><div class="hi">${scene()}<div class="hi-t"><h1>工作平台網</h1><p>選一個功能開始</p></div></div>
+      <div class="apps">${APPS.map(a => { const [c, t] = a.state(); return `<button class="app" data-a="${a.act}">${art(a.art)}<b>${a.name}</b><span class="ad">${a.desc}</span><span class="as ${c}">${t}</span></button>`; }).join('')}</div>
+      ${who ? `<div class="hubwho">${who}</div>` : ''}<p class="hubfoot"><a href="privacy.html" target="_blank" rel="noopener">隱私權說明</a></p></div>`;
+  }
+  let hubNow = '';
+  function paintHub() {
+    const h = page ? hubHtml() : ''; document.body.classList.toggle('hubbed', !!page); $('#hub').hidden = !page;
+    if (h !== hubNow) { hubNow = h; $('#hub').innerHTML = h; }
+  }
+  const goPage = p => { hush(); quickClose(); document.body.classList.remove('more'); page = p; ui.sel = ''; render(); top(); };
+  const hubActs = { hub: () => goPage('hub'), pcCheck: () => goPage('pc'), enter: () => { ui.view = 'home'; goPage(''); } };
+  /* 新打開網址先看到首頁；重新整理、登入後重新載入，留在原本的地方。舊網址 /pc-check/ 會轉到 #pc */
+  (() => {
+    if (window.PREVIEW) return;
+    const v = (history.state || {}).v || '';   // 新打開的網址沒有這個記號
+    page = v ? (v[0] === '@' ? v.slice(1) : '') : 'hub';
+    if (location.hash === '#pc') page = 'pc';
+  })();
+  const dropPc = () => { if (location.hash === '#pc') history.replaceState(history.state, '', location.pathname + location.search); };
+  addEventListener('hashchange', () => { if (location.hash === '#pc') { dropPc(); goPage('pc'); } });
 
   /* ---------- 事件 ---------- */
   const top = () => scrollTo(0, 0);
@@ -3117,12 +3164,12 @@ if (typeof module !== 'undefined') module.exports = Merge;
     paintDirty();
   }
   const A = {
-    ...issueActs, ...helpActs, ...dayActs, ...pcActs,
+    ...issueActs, ...helpActs, ...dayActs, ...pcActs, ...hubActs,
     rawFile: () => download(`工作追蹤-原本的資料檔-${today}.json`, readKey(DAMAGED) || readKey(KEY) || '', 'application/json'), dropRaw: () => ask('刪除讀不到的那份？', '刪掉就拿不回來了。已經用備份檔或雲端把資料救回來，再刪。', '刪除', () => { LS.del(DAMAGED); render(); }),
     voice: (d, b) => voice(b), voiceYes: (d, b) => voiceYes(b), qWho: d => qWho(d.v), qName: d => qName(d.v, d.n), qDue: d => qDue(d.v), dueForm: d => dueForm(d.id), setDue: d => { dlg.querySelector('[name=due]').value = d.n; if (dlg.querySelector('.exts')) paintExtend(); }, extend: d => extendForm(d.id),
     paste: () => pasteForm(), copyMeet, exportMonth, mode: d => { ui.mode = d.v; render(); top(); }, meet: d => { ui.view = 'meet'; ui.meet = d.id; render(); top(); },
     more: () => { hush(); const on = document.body.classList.toggle('more'), b = $('.morebtn'); b.setAttribute('aria-expanded', on); $('#more').style.left = PHONE.matches ? '' : b.getBoundingClientRect().left + 'px'; if (on) $('#more button').focus({ preventScroll: true }); }, tip: d => { if (d.t) toast(d.t); },
-    go: d => { hush(); quickClose(); ui.view = d.v; ui.sel = ''; render(); top(); }, person: d => { quickClose(); ui.view = 'person'; ui.person = d.id; close(); render(); top(); }, close,
+    go: d => { hush(); quickClose(); page = ''; ui.view = d.v; ui.sel = ''; render(); top(); }, person: d => { quickClose(); ui.view = 'person'; ui.person = d.id; close(); render(); top(); }, close,
     addPerson: () => personForm(), editPerson: d => personForm(d.id), reopen: d => reopenForm(d.id), personOff: d => personOff(d.id), personOn: d => { person(d.id).active = true; close(); save('已恢復使用'); },
     quickHide: () => quickHide(),
     openRow: d => { const r = document.querySelector(`[data-row="${d.id}"]`), on = r.classList.toggle('open'); ui.openRow[d.id] = on; r.querySelector('.sr-x').setAttribute('aria-expanded', on); },
@@ -3187,7 +3234,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
     if (e.target.id === 'setForm') { e.preventDefault(); if (!(+d.soon >= 1 && +d.stale >= 1)) return toast('請填 1 以上的天數'); S.settings = { ...S.settings, soonDays: Math.round(+d.soon), staleDays: Math.round(+d.stale) }; save('已儲存'); }
   });
   document.addEventListener('keydown', e => {
-    if (e.isComposing) return;               // 注音、倉頡選字時不攔 Enter
+    if (e.isComposing || page) return;               // 注音、倉頡選字時不攔 Enter
     const x = e.target, typing = /^(INPUT|TEXTAREA|SELECT)$/.test(x.tagName);
     if (e.key === 'Enter' && x.tagName === 'INPUT' && x.closest('.prow,.fill')) return e.preventDefault();   // 改到一半按 Enter 不要直接送出
     if ((e.ctrlKey || e.metaKey) && e.key === 's' && dirtyIds().length && !dlg.open) { e.preventDefault(); saveDrafts(); }
@@ -3227,7 +3274,8 @@ if (typeof module !== 'undefined') module.exports = Merge;
   addEventListener('beforeunload', e => { if (saveFailed) e.preventDefault(); });
   /* 萬一資料讓畫面畫不出來，至少要能把資料拿出來 */
   try { render(); } catch (e) { noteErr(e, '開啟'); $('#view').innerHTML = '<div class="note bad"><b>畫面打不開，但資料還在這台。</b><p>請先下載原本的資料檔，再把問題告訴做網站的人。</p><button data-a="rawFile">下載原本的資料檔</button></div>'; }
-  takeLink(); Cloud.start(); takePc(); Backup.init(); loadIssues().then(() => sendIssues());
+  dropPc(); takeLink(); Cloud.start(); Backup.init(); loadIssues().then(() => sendIssues());
+  try { if (sessionStorage.getItem('wtw-out')) { sessionStorage.removeItem('wtw-out'); toast('已登出，這台的副本清掉了'); } } catch (e) { /* 只是少一句提示 */ }
   /* 請瀏覽器不要在空間不足時自動清掉資料 */
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
