@@ -433,6 +433,11 @@ button{border-color:var(--edge);border-radius:99px}button.main,button.main:hover
 .seg button:first-child{border-radius:99px 0 0 99px}.seg button:last-child{border-radius:0 99px 99px 0}
 nav button[aria-current=page]:hover,nav button.on:hover{background:var(--blue-d);color:#fff}nav button[aria-current=page] .chev{color:inherit}
 .hgrp.hgrp{padding-inline:12px}.hgrp.hgrp>header{padding-inline:20px}.help{max-width:none}.atts button{border-radius:16px}.atts img{border-radius:10px}
+/* 日期欄：iPad、iPhone 內建的樣子不理會寬度，會蓋到旁邊的欄位，改用一般輸入框的樣子 */
+input[type=date]{-webkit-appearance:none;appearance:none;box-sizing:border-box;min-width:0;max-width:100%;min-height:42px;line-height:1.5}input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.5em;margin:0}input[type=date]::-webkit-datetime-edit{padding:0}
+/* 例行工作：什麼時候完成 */
+.dayw.dayw{display:block}.dayw .lb{display:block;font-size:14px;color:var(--ink2);margin-bottom:3px}#dayBox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;align-items:center}.wh2{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}.wh2 label{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 16px;border:1px solid #c6bcb4;border-radius:14px;cursor:pointer}.wh2 label:has(:checked){border-color:var(--blue);background:var(--blue-soft);font-weight:700}.wh2 input{width:20px;height:20px;min-height:0;margin:0;padding:0;flex:none;accent-color:var(--blue)}.f .wh2 label>span{font-size:16px;color:var(--ink);margin:0}#dayHint{margin:0;color:var(--ink2)}#dayBox:not(:has(.wh2))>*{grid-column:auto}#dayHint:nth-child(2){grid-column:1/-1}
+@media(max-width:560px){#dayBox,.wh2{grid-template-columns:minmax(0,1fr)}}
 /* 首頁：手機桌面 */
 #hub{min-height:100vh;min-height:100dvh}.desk{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow:hidden}.desk .hills{position:absolute;inset:0;width:100%;height:100%;max-width:none}
 .deskbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:26px 48px}.deskbar h1{font-size:28px;margin:0}.deskbar p{margin:0 0 0 auto;font-size:15px;overflow-wrap:anywhere}.deskbar button{min-height:44px;padding-inline:20px;border-color:transparent;background:#fffb}.deskbar button:hover{background:#fff}
@@ -544,6 +549,18 @@ const Core = (() => {
   const DEFAULT_DAY = { daily: '', weekly: '5', biweekly: '5', monthly: '31', quarterly: '3/31', halfyear: '6/30', yearly: '12/31' };
 
   /* ---------- 例行工作 ---------- */
+  /* whole：那個月內完成就好。day 仍存月底（舊版讀到會當成月底那天），應做日一律算那個月的最後一天 */
+  const STEP = { monthly: 1, quarterly: 3, halfyear: 6, yearly: 12 };
+  const isWhole = r => !!r.whole && r.freq in STEP;
+  const monthEnd = s => `${s.slice(0, 8)}${pad(lastDay(+s.slice(0, 4), +s.slice(5, 7)))}`;
+  /* 要做的月份，從小到大 */
+  function monthsOf(freq, day) { const k = STEP[freq], m = freq === 'monthly' ? 1 : parseInt(day, 10) || 12; return Array.from({ length: 12 / k }, (_, i) => (m - 1 + i * k) % 12 + 1).sort((a, b) => a - b); }
+  /* 那個月的最後一天寫成 day，挑同一組裡有 31 天的月份，這樣還沒更新的舊版讀到，每一次也都落在月底 */
+  const wholeDay = (freq, m) => { if (freq === 'monthly') return '31'; const ms = monthsOf(freq, `${+m}/1`), k = ms.find(x => lastDay(2024, x) === 31) || ms[0]; return `${k}/${lastDay(2024, k)}`; };
+  /* 這一次做了沒：整個月的，那個月裡哪天勾都算 */
+  const isDone = (r, date) => (isWhole(r) ? r.done.some(d => d.slice(0, 7) === date.slice(0, 7)) : r.done.includes(date));
+  /* 整個月的工作從哪天開始可以做 */
+  const wholeFrom = (r, end) => max(`${end.slice(0, 8)}01`, r.start || '');
   function occursOn(r, s) {
     if (r.start && s < r.start) return false;
     if (r.end && s > r.end) return false;
@@ -555,6 +572,7 @@ const Core = (() => {
       return Math.round((monday(s) - monday(r.anchor || r.start || '2024-01-01')) / 7) % 2 === 0;
     }
     const y = +s.slice(0, 4), m = +s.slice(5, 7), d = +s.slice(8, 10), end = lastDay(y, m);
+    if (isWhole(r)) return d === end && monthsOf(r.freq, r.day).includes(m);
     if (r.freq === 'monthly') return d === Math.min(+r.day, end);
     const [rm, rd] = r.day.split('/').map(Number);
     const step = { quarterly: 3, halfyear: 6, yearly: 12 }[r.freq];
@@ -569,9 +587,21 @@ const Core = (() => {
   function dayLabel(r) {
     if (r.freq === 'daily') return '每個上班日';
     if (r.freq === 'weekly' || r.freq === 'biweekly') return `${FREQ[r.freq]}${WEEK[+r.day]}`;
+    if (isWhole(r)) return r.freq === 'monthly' ? '每月，當月內完成' : `${FREQ[r.freq]}：${monthsOf(r.freq, r.day).join('、')} 月內完成`;
     if (r.freq === 'monthly') return +r.day >= 31 ? '每月月底' : `每月 ${r.day} 日`;
     if (r.freq === 'yearly') return `每年 ${r.day}`;
-    return `${FREQ[r.freq]}（${r.day} 起算）`;
+    return `${FREQ[r.freq]}（${daysOf(r.freq, r.day)}）`;
+  }
+  /* 指定某一天的，寫出一年會落在哪幾天 */
+  const daysOf = (freq, day) => (freq === 'monthly' ? '' : monthsOf(freq, day).map(m => `${m}/${Math.min(+day.split('/')[1], lastDay(2024, m))}`).join('、'));
+  /* 換規則。從整個月改成指定某一天時，勾過的那個月不用重勾 */
+  function setRule(r, v) {
+    const was = isWhole(r), old = r.done.slice().sort();
+    Object.assign(r, v); if (!r.whole) delete r.whole;
+    if (was && !isWhole(r) && r.freq in STEP && old.length) {
+      const hit = new Map(occurrences({ ...r, start: '' }, `${old[0].slice(0, 8)}01`, monthEnd(old[old.length - 1])).map(d => [d.slice(0, 7), d]));
+      r.done = [...new Set(old.map(d => hit.get(d.slice(0, 7)) || d))].sort();
+    }
   }
   function parseFreq(v) {
     const s = String(v ?? '').replace(/\s/g, '').replace(/周|星期|禮拜/g, '週').replace(/一次$/, '');
@@ -602,6 +632,15 @@ const Core = (() => {
     }
     const m = s.match(/^(?:\d{4}[-\/年])?(\d{1,2})[-\/月](\d{1,2})日?$/);
     return m && +m[1] >= 1 && +m[1] <= 12 && +m[2] >= 1 && +m[2] <= lastDay(2024, +m[1]) ? `${+m[1]}/${+m[2]}` : null;
+  }
+  /* 匯入的執行日寫「月內」或只寫月份，就是那個月內完成；回傳 day，不是這種寫法就回傳空字串 */
+  function parseWhole(freq, v) {
+    if (!(freq in STEP)) return '';
+    const s = String(v ?? '').replace(/\s/g, '').replace(/(以?內|底前)?(做完|完成)?(就好|即可)?$/, '');
+    if (freq === 'monthly') return /^(每月|當月|整月|整個月|那個月|這個月|月)$/.test(s) ? '31' : '';
+    const ms = (s.match(/^(\d{1,2}(?:[、,，和\/]\d{1,2})*)月份?$/) || [])[1]; if (!ms) return '';
+    const xs = ms.split(/\D/).map(Number), all = monthsOf(freq, `${xs[0]}/1`);
+    return xs.every(m => m >= 1 && m <= 12 && all.includes(m)) ? wholeDay(freq, xs[0]) : '';
   }
   function parseDate(v) {
     const s = String(v ?? '').trim().replace(/[ T]+\d{1,2}:\d{2}.*$/, '');
@@ -654,7 +693,9 @@ const Core = (() => {
       it.freq = parseFreq(get(row, 'freq'));
       if (!it.freq) it.errors.push(`頻率「${get(row, 'freq') || '空白'}」看不懂，請填每日、每週、隔週、每月、每季、每半年或每年`);
       else {
-        it.day = parseDay(it.freq, get(row, 'day'));
+        const w = parseWhole(it.freq, get(row, 'day'));
+        it.blank = !get(row, 'day'); it.whole = !!w || (it.blank && it.freq in STEP);
+        it.day = w || parseDay(it.freq, get(row, 'day'));
         if (it.day === null) it.errors.push(`執行日「${get(row, 'day')}」和頻率對不上`);
         else if (it.freq !== 'daily' && !get(row, 'day')) it.warns.push(`未填執行日，先用「${dayLabel(it)}」`);
       }
@@ -723,6 +764,7 @@ const Core = (() => {
 
   /* 該做的日子：每日例行遇到整天請假就不算，除非當天有勾選 */
   const dueDates = (r, p, from, to) => {
+    if (isWhole(r)) return occurrences(r, from, monthEnd(to)).filter(d => d <= to || isDone(r, d));   // 月底前先做完的，也算進應做次數
     const xs = occurrences(r, from, to).filter(d => !(r.freq === 'daily' && p && onLeave(p, d)) || r.done.includes(d));
     return r.freq === 'daily' ? [...new Set([...xs, ...r.done.filter(d => d >= from && d <= to)])].sort() : xs;   // 放假日還是做了的，也算進應做次數
   };
@@ -749,9 +791,11 @@ const Core = (() => {
   /* 停止一項例行工作，或從今天起交給別人。舊的紀錄留在原本的人名下；今天已勾選就從明天開始交接 */
   function handOver(st, r, toId, today, id) {
     if (r.end && r.end < today) return;
+    /* 整個月的工作這個月已經做完：從下個月開始交接，新的人不用再做一次 */
+    const last = isWhole(r) && isDone(r, today) ? monthEnd(today) : '';
     if (toId && !r.done.length && r.start >= today) { r.personId = toId; return; }
-    const doneToday = r.done.includes(today), next = doneToday ? add(today, 1) : today, end = r.end || '';
-    r.end = add(next, -1);
+    const doneToday = r.done.includes(today), next = last ? add(last, 1) : doneToday ? add(today, 1) : today, end = r.end || '';
+    r.end = end && end < next ? end : add(next, -1);
     if (toId && (!end || end >= next)) st.routines.push({ ...r, id, personId: toId, start: max(next, r.start || next), end, anchor: r.anchor || r.start, done: [] });
   }
 
@@ -769,11 +813,17 @@ const Core = (() => {
       blocked: open.filter(t => t.blocked && (!t.due || t.due > soonEnd)).sort(byDue),
       stale: open.filter(t => !t.blocked && (!t.due || t.due > soonEnd) && diff(lastUpdate(t), today) >= st.settings.staleDays),
       leaveDue: open.filter(t => t.due >= today && dueOnLeave(st, t)).sort(byDue),
-      routineToday: [], routineLate: [],
+      routineToday: [], routineLate: [], routineMonth: [],
       pending: st.tasks.filter(t => isOpen(t) && !t.personId && t.due && t.due <= soonEnd).sort(byDue)
     };
     for (const r of st.routines) {
       if (!act.has(r.personId)) continue;
+      if (isWhole(r)) {   // 1 號起可以做，剩一週才催，過了月底才算逾期
+        const end = monthEnd(today), prev = occurrences(r, add(today, -366), add(`${today.slice(0, 8)}01`, -1)).pop(), left = diff(today, end);
+        if (prev && !isDone(r, prev)) g.routineLate.push({ r, date: prev, whole: true });
+        if (today >= (r.start || '') && occursOn(r, end) && !isDone(r, end)) g.routineMonth.push({ r, date: today, whole: true, left, calm: left >= 7 });
+        continue;
+      }
       if (r.freq === 'daily') {   // 前一個該做的日子漏勾，隔天補提醒
         const p = st.people.find(x => x.id === r.personId), prev = dueDates(r, p, add(today, -31), add(today, -1)).pop();
         if (prev && !r.done.includes(prev)) g.routineLate.push({ r, date: prev });
@@ -784,7 +834,7 @@ const Core = (() => {
       const past = occurrences(r, add(today, -31), add(today, -1)).pop();
       if (past && !r.done.includes(past)) g.routineLate.push({ r, date: past });
     }
-    g.total = g.overdue.length + g.today.length + g.soon.length + g.blocked.length + g.stale.length + g.routineToday.length + g.routineLate.length + g.pending.length + g.leaveDue.length;
+    g.total = g.overdue.length + g.today.length + g.soon.length + g.blocked.length + g.stale.length + g.routineToday.length + g.routineLate.length + g.routineMonth.filter(x => !x.calm).length + g.pending.length + g.leaveDue.length;
     return g;
   }
 
@@ -812,6 +862,13 @@ const Core = (() => {
     for (const r of st.routines) {
       if (r.personId !== p.id || (r.end && r.end < today)) continue;
       if (!r.hours) missing++;
+      if (isWhole(r)) {   // 工時平均分在那個月剩下的上班日
+        for (const e of occurrences(r, today, monthEnd(to))) {
+          const a = max(today, wholeFrom(r, e)), all = workdays(p, a, e);
+          if (!isDone(r, e) && a <= to) routine += e <= to ? r.hours : all ? r.hours * workdays(p, a, to) / all : 0;
+        }
+        continue;
+      }
       const occ = occurrences(r, today, to).filter(d => !r.done.includes(d) && !(r.freq === 'daily' && onLeave(p, d)));
       routine += occ.length * r.hours;
     }
@@ -883,6 +940,17 @@ const Core = (() => {
     const put = (s, h) => { if (map[s]) map[s].load += h; };
     for (const r of st.routines) {
       if (r.personId !== p.id) continue;
+      if (isWhole(r)) {
+        for (const e of occurrences(r, from, monthEnd(to))) {
+          if (map[e]) map[e].routines.push(r);
+          if (e < today || isDone(r, e)) continue;
+          const ds = [];
+          for (let n = num(max(today, wholeFrom(r, e))); n <= num(e); n++) { const s = str(n), w = isWorkday(s) ? 1 - leaveShare(p, s) : 0; if (w > 0) ds.push([s, w]); }
+          const sum = ds.reduce((a, d) => a + d[1], 0);
+          for (const [s, w] of ds) put(s, r.hours * w / sum);
+        }
+        continue;
+      }
       for (const s of occurrences(r, from, to)) {
         if (r.freq === 'daily' && onLeave(p, s)) continue;
         if (r.freq !== 'daily') { map[s].routines.push(r); if (s >= today && isWorkday(s) && onLeave(p, s) && !r.done.includes(s)) map[s].leaveHit = true; }
@@ -1216,7 +1284,7 @@ const Core = (() => {
     return `${rep.y} 年 ${rep.m} 月工作月報${when}\n共完成 ${len('done')} 件，準時 ${n('onTime')} 件、逾期 ${n('late')} 件；還沒做完 ${len('open')} 件。\n\n${rows.map(x => `■ ${x.p.name}\n${one(x)}`).join('\n')}`.trimEnd();
   }
 
-  return { extendDays, parseQuick, nameHint, quickDays, outcome, stateAt, dueMoves, monthReport, monthText, months, parseTasks, weekly, weeklyText, dueOnLeave, beforeDone, handOver, dueDates, dayLoads, conflicts, projected, monthly, highlights, isWorkday, holiday, official, HOLIDAYS, setCalendar, leaveShare, FREQ, WEEK, DEFAULT_DAY, add, diff, dow, localToday, validDate, occursOn, occurrences, dayLabel, parseFreq, parseDay, parseDate, parseRoutineRows, parseLeaveRows, parseCSV, recompute, isOpen, lastUpdate, digest, onLeave, workdays, capacity, suggest, annual, years, round };
+  return { STEP, isWhole, isDone, monthsOf, wholeDay, daysOf, setRule, parseWhole, monthEnd, extendDays, parseQuick, nameHint, quickDays, outcome, stateAt, dueMoves, monthReport, monthText, months, parseTasks, weekly, weeklyText, dueOnLeave, beforeDone, handOver, dueDates, dayLoads, conflicts, projected, monthly, highlights, isWorkday, holiday, official, HOLIDAYS, setCalendar, leaveShare, FREQ, WEEK, DEFAULT_DAY, add, diff, dow, localToday, validDate, occursOn, occurrences, dayLabel, parseFreq, parseDay, parseDate, parseRoutineRows, parseLeaveRows, parseCSV, recompute, isOpen, lastUpdate, digest, onLeave, workdays, capacity, suggest, annual, years, round };
 })();
 if (typeof module !== 'undefined') module.exports = Core;
 </script>
@@ -1230,7 +1298,7 @@ const Merge = (() => {
   const KIND = {
     people: { list: 'leaves', groups: [['weeklyHours'], ['active'], ['name']] },
     tasks: { list: 'logs', more: 'blocks', skip: ['progress', 'completedAt', 'blocks'], groups: [['personId', 'assignedAt']] },
-    routines: { set: 'done', groups: [['freq', 'day'], ['start', 'anchor']] }
+    routines: { set: 'done', groups: [['freq', 'day', 'whole'], ['start', 'anchor']] }
   };
   const pickOf = (o, ks) => ks.map(k => (o ? o[k] : undefined));
   function fields(b, l, r, groups, skip, clash) {
@@ -1300,7 +1368,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
 </script>
 <script>(() => {
   /* 網站版：每個 Google 帳號在這台裝置上各有一份副本，互不混用。正式上線時把 TEST 改成 false */
-  const VERSION = '5.0.2', VERSION_DATE = '2026-12-31';
+  const VERSION = '5.1', VERSION_DATE = '2027-01-01';
   const INAPP = /Line\/|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(navigator.userAgent);   // 聊天軟體裡的瀏覽器
   const TEST = false, CLIENT_ID = window.CLIENT_ID || '';
   let WHO = null; try { WHO = JSON.parse(localStorage.getItem('wtw-who')); } catch (e) { /* 尚未登入 */ }
@@ -1587,11 +1655,24 @@ if (typeof module !== 'undefined') module.exports = Merge;
     });
   }
 
-  function dayInput(freq, day) {
+  /* 每月到每年的：那個月內完成就好，或指定某一天。m 是選到的月份 */
+  const wholePick = (freq, day) => (freq === 'monthly' ? '' : `<select name="month" aria-label="哪個月">${Array.from({ length: Core.STEP[freq] }, (_, i) => Core.monthsOf(freq, `${i + 1}/1`)).map(ms => opt(ms[0], ms.join('、') + ' 月', Core.monthsOf(freq, day)[0])).join('')}</select>`);
+  function dayHint(freq, day, whole) {
+    if (whole) return '那個月 1 號起出現在總覽，剩一週會再提醒，過了月底才算逾期。';
+    const d = Core.parseDay(freq, day); if (!day || !d) return '填月／日，例如 3/31';
+    return freq === 'monthly' ? `會在${d === '31' ? '每月月底' : `每月 ${d} 日`}提醒` : `會在 ${Core.daysOf(freq, d)} 提醒`;
+  }
+  const paintDayHint = () => { const h = $('#dayHint'); if (h) h.textContent = dayHint(dlg.querySelector('[name=freq]').value, dlg.querySelector('[name=day]').value, false); };
+  function dayInput(freq, day, whole) {
+    if (!(freq in Core.STEP)) return dayField(freq, day);
+    return `<div class="wh2" role="radiogroup" aria-label="什麼時候完成">${[['month', '那個月內完成就好'], ['day', '指定某一天']].map(([v, l]) => `<label><input type="radio" name="when" value="${v}" data-c="when"${(v === 'month') === !!whole ? ' checked' : ''}><span>${l}</span></label>`).join('')}</div>
+      ${whole ? wholePick(freq, day) : dayField(freq, day)}<p class="sub" id="dayHint" aria-live="polite">${esc(dayHint(freq, day, whole))}</p>`;
+  }
+  function dayField(freq, day) {
     if (freq === 'daily') return '<input value="週一至週五" disabled>';
     if (freq === 'weekly' || freq === 'biweekly') return `<select name="day">${[1, 2, 3, 4, 5, 6, 0].map(i => opt(i, '週' + Core.WEEK[i], day)).join('')}</select>`;
-    if (freq === 'monthly') return `<select name="day">${Array.from({ length: 31 }, (_, i) => opt(i + 1, i === 30 ? '月底' : `${i + 1} 日`, day)).join('')}</select>`;
-    return `<input name="day" value="${esc(day)}" placeholder="例如 3/31">`;
+    if (freq === 'monthly') return `<select name="day" data-c="dayHint" aria-label="哪一天">${Array.from({ length: 31 }, (_, i) => opt(i + 1, i === 30 ? '月底' : `${i + 1} 日`, day)).join('')}</select>`;
+    return `<input name="day" value="${esc(day)}" placeholder="例如 3/31" aria-label="哪一天，寫成月／日">`;
   }
   function routineForm(id, pid) {
     const r = routine(id) || { personId: pid || '', title: '', freq: 'weekly', day: '5', hours: '', start: today, end: '', note: '' };
@@ -1602,29 +1683,33 @@ if (typeof module !== 'undefined') module.exports = Merge;
       ${field('負責人 *', `<select name="person">${r.personId || people.length < 2 ? '' : opt('', '請選人', '')}${people.map(p => opt(p.id, p.name, r.personId)).join('')}</select>`)}
       ${field('每次工時（小時）', `<input name="hours" type="number" min="0" step="0.25" value="${r.hours || ''}" placeholder="例如 1.5">`).replace('<label>', '<label class="x-hours">')}
       ${field('頻率 *', `<select name="freq" data-c="freq">${Object.entries(Core.FREQ).map(([k, v]) => opt(k, v, r.freq)).join('')}</select>`)}
-      <label><span>哪天做 <b class="star">*</b></span><div id="dayBox">${dayInput(r.freq, r.day)}</div></label>
+      <div class="w f dayw"><span class="lb">什麼時候完成 <b class="star">*</b></span><div id="dayBox">${dayInput(r.freq, r.day, r.whole)}</div></div>
       ${field('開始日期 *', `<input name="start" type="date" value="${r.start}">`)}${field('結束日期（持續進行就留空）', `<input name="end" type="date" value="${r.end || ''}">`)}
       ${field('備註', `<input name="note" data-voice value="${esc(r.note)}" placeholder="例如 下班前寄給主管">`, 1)}
     </div>${acts('儲存', id ? `<button type="button" class="danger" data-a="delRoutine" data-id="${id}">刪除</button>` : '')}`, d => {
       if (!d.title) return '請填工作名稱。';
       if (!d.person) return '請選負責人。';
       const h = hoursOf(d.hours, 100); if (h === null) return '每次工時請填 0 到 100 的數字。';
-      const day = Core.parseDay(d.freq, d.day); if (day === null) return '執行日請用「月/日」，例如 3/31。';
+      const whole = d.freq in Core.STEP && d.when === 'month', day = whole ? Core.wholeDay(d.freq, d.month) : Core.parseDay(d.freq, d.day); if (day === null || (!whole && d.freq !== 'daily' && !d.day)) return '請填哪一天，寫成月/日，例如 3/31。';
       if (!d.start) return '請填開始日期。'; if (d.end && d.end < d.start) return '結束日期不能早於開始日期。';
-      const v = { title: d.title, personId: d.person, freq: d.freq, day, hours: h, start: d.start, end: d.end, note: d.note };
-      if (id) { if (r.start !== v.start || r.freq !== v.freq) delete r.anchor; Object.assign(r, v); } else S.routines.push({ id: uid(), done: [], ...v });
+      const v = { title: d.title, personId: d.person, freq: d.freq, day, whole, hours: h, start: d.start, end: d.end, note: d.note };
+      if (id) { if (r.start !== v.start || r.freq !== v.freq) delete r.anchor; Core.setRule(r, v); } else { const n = { id: uid(), done: [] }; Core.setRule(n, v); S.routines.push(n); }
       save('已儲存');
     });
   }
   function ticksForm(id, year = +today.slice(0, 4)) {
     const r = routine(id), from = `${year}-01-01`, to = `${year}-12-31` < today ? `${year}-12-31` : today;
-    const occ = [...new Set([...Core.occurrences(r, from, to), ...r.done.filter(d => d >= from && d <= to)])].sort().reverse();
+    const inY = r.done.filter(d => d >= from && d <= to), one = (v, ok, t) => `<label><input type="checkbox" value="${v}"${ok ? ' checked' : ''}>${t}</label>`;
+    /* 整個月的：一個月一格，沒勾過的勾起來，這個月記今天、以前的記月底 */
+    const months = !Core.isWhole(r) ? null : Core.occurrences(r, from, Core.monthEnd(to)).map(e => { const ds = inY.filter(d => d.slice(0, 7) === e.slice(0, 7)); return [e, ds]; });
+    const occ = months ? [...months.map(([e, ds]) => [e, one(ds.join() || (e > today ? today : e), ds.length, `${+e.slice(5, 7)} 月${ds.length ? `（${ds.map(d => `${+d.slice(5, 7)}/${+d.slice(8)}`).join('、')}）` : ''}`)]), ...inY.filter(d => !months.some(m => m[1].includes(d))).map(d => [d, one(d, true, md(d))])].sort((a, b) => (a[0] < b[0] ? 1 : -1)).map(x => x[1])
+      : [...new Set([...Core.occurrences(r, from, to), ...inY])].sort().reverse().map(d => one(d, r.done.includes(d), md(d)));
     const ys = Core.years({ tasks: [], routines: [r] }, today);
     open(`<h2>${esc(r.title)}：完成紀錄</h2><div class="row"><span>${esc(pname(r.personId))}・${Core.dayLabel(r)}</span>
       <select style="width:auto" data-c="tickYear" data-id="${id}" aria-label="年度">${ys.map(y => opt(y, y + ' 年', year)).join('')}</select>
       <button type="button" class="sm" data-a="tickAll">全部勾選</button><button type="button" class="sm" data-a="tickNone">全部取消</button></div>
-      <div class="ticks">${occ.map(d => `<label><input type="checkbox" value="${d}"${r.done.includes(d) ? ' checked' : ''}>${md(d)}</label>`).join('') || '<p class="sub">這一年還沒有該執行的日期。</p>'}</div>${acts('儲存紀錄')}`, () => {
-      const on = [...dlg.querySelectorAll('.ticks input:checked')].map(x => x.value);
+      <div class="ticks">${occ.join('') || '<p class="sub">這一年還沒有該執行的日期。</p>'}</div>${acts('儲存紀錄')}`, () => {
+      const on = [...dlg.querySelectorAll('.ticks input:checked')].flatMap(x => x.value.split(','));
       r.done = [...r.done.filter(d => d < from || d > to), ...on].sort(); save('已儲存');
     });
   }
@@ -1713,8 +1798,9 @@ if (typeof module !== 'undefined') module.exports = Merge;
   }
   const until = l => l.to;
   const leaveNow = p => vp(p).leaves.filter(l => l.from <= today && l.to >= today && !l.hours).sort((a, b) => (until(a) < until(b) ? 1 : -1))[0];
-  function lateRoutine(p) { const g = Core.digest({ ...V(), routines: V().routines.filter(r => r.personId === p.id), tasks: [] }, today); return [...g.routineToday, ...g.routineLate]; }
-  const tickBox = x => `<label class="tick"><input type="checkbox" data-c="tick" data-id="${x.r.id}" data-d="${x.date}">${esc(x.r.title)}${x.date === today ? '' : `<span class="tag amber">${md(x.date)}</span>`}</label>`;
+  function lateRoutine(p) { const g = Core.digest({ ...V(), routines: V().routines.filter(r => r.personId === p.id), tasks: [] }, today); return [...g.routineToday, ...g.routineLate, ...g.routineMonth]; }
+  const urgeRoutine = p => lateRoutine(p).filter(x => !x.calm);   // 整個月的，剩一週才算進「還沒勾」
+  const tickBox = x => `<label class="tick"><input type="checkbox" data-c="tick" data-id="${x.r.id}" data-d="${x.date}">${esc(x.r.title)}${x.whole ? x.left == null ? `<span class="tag red">${x.date.slice(0, 4) === today.slice(0, 4) ? '' : x.date.slice(0, 4) + ' 年 '}${+x.date.slice(5, 7)} 月，逾期</span>` : x.calm ? `<span class="tag">${+today.slice(5, 7)} 月內</span>` : `<span class="tag amber">${x.left ? `剩 ${x.left} 天` : '今天到期'}</span>` : x.date === today ? '' : `<span class="tag amber">${md(x.date)}</span>`}</label>`;
 
   /* 一件工作現在最該知道的一件事，只說一件 */
   function why(t) {
@@ -1771,11 +1857,11 @@ if (typeof module !== 'undefined') module.exports = Merge;
       const away = t => !t.blocked && t.due && t.due >= today && Core.dueOnLeave(V(), t);
       const item = t => { const a = !t.personId ? 'pickAssign' : 'progress', h = hint(t);
         return `<div class="jr"><button class="ti" data-a="${a}" data-id="${t.id}"><b>${esc(t.title)}</b>${h ? `<span class="sub">${h}</span>` : ''}</button><span class="jw">${t.personId ? esc(pname(t.personId)) : '還沒分配'}</span><span class="jd">${due(t)}</span><span class="jp"><i class="pbar"><i style="width:${t.progress}%"></i></i>${t.progress}%</span><span class="ja">${!t.personId ? `<button class="sm" data-a="pickAssign" data-id="${t.id}">分配</button>` : isLate(t) ? lateBtn(t) : t.due && away(t) ? `<button class="sm" data-a="dueForm" data-id="${t.id}">改期限</button>` : t.due ? `<button class="sm" data-a="progress" data-id="${t.id}">更新</button>` : `<button class="sm" data-a="dueForm" data-id="${t.id}">定期限</button>`}</span></div>`; };
-      const lim = 12, rts = act.map(p => [p, lateRoutine(p)]).filter(x => x[1].length), rtN = rts.reduce((n, x) => n + x[1].length, 0);
+      const lim = 12, rts = act.map(p => [p, lateRoutine(p)]).filter(x => x[1].length), rtN = rts.reduce((n, x) => n + x[1].filter(y => !y.calm).length, 0), rtM = rts.reduce((n, x) => n + x[1].filter(y => y.calm).length, 0), rtS = rts.reduce((n, x) => n + x[1].filter(y => y.whole && !y.calm).length, 0);
       const row = p => { const c = capOf(p, windowEnd()), lv = leaveNow(p); return `<button class="mate" data-a="person" data-id="${p.id}">${mag(p.id, 1)}<span><b>${esc(p.name)}</b><span class="sub">${lv ? `請假到 ${md(lv.to)}` : `手上 ${openOf(p.id).length} 件${on('hours') ? c.free < 0 ? `，<span class="tag red">${freeText(c)}</span>` : `，空 ${Math.round(c.free)} 小時` : ''}`}</span></span></button>`; };
       return `<section class="hi"><div class="hi-t"><h1>${w.urgent ? `今天先處理 ${w.urgent} 件` : '今天沒有急件'}</h1><p>${+today.slice(5, 7)} 月 ${+today.slice(8)} 日　星期${Core.WEEK[Core.dow(today)]}${Core.holiday(today) ? `　${Core.holiday(today)}` : ''}</p>${hot.length + rest.length ? '<button class="main noprint" data-a="go" data-v="update">更新進度</button>' : ''}</div></section>
         <div class="home">${hot.length ? `<section class="jobs"><h2>要先處理</h2>${hot.map(item).join('')}</section>` : ''}
-        ${on('routine') && rtN ? fold('rt', '今天的例行工作', `還有 ${rtN} 項沒勾`, rts.map(([p, xs]) => `<div class="rg"><b>${esc(p.name)}</b>${xs.map(tickBox).join('')}</div>`).join('') + (w.g.routineToday.length ? '<button class="sm" data-a="tickToday">今天的全部勾選</button>' : '')) : ''}
+        ${on('routine') && rtN + rtM ? fold('rt', rtN ? '今天的例行工作' : '這個月的例行工作', `${[rtN && `還有 ${rtN} 項沒勾`, rtM && `${rtN ? '這個月內' : '還有'} ${rtM} 項`].filter(Boolean).join('，')}${rtS ? `，<span class="tag amber">${rtS} 項快過月底或已逾期</span>` : ''}`, rts.map(([p, xs]) => `<div class="rg"><b>${esc(p.name)}</b>${xs.map(tickBox).join('')}</div>`).join('') + (w.g.routineToday.length ? '<button class="sm" data-a="tickToday">今天的全部勾選</button>' : '')) : ''}
         ${rest.length ? `<section class="jobs"><h2>照進度</h2>${rest.slice(0, ui.all ? 999 : lim).map(item).join('')}${rest.length > lim ? `<button class="link seeall" data-a="toggleAll">${ui.all ? '收起' : `看全部 ${rest.length} 件`}</button>` : ''}</section>` : ''}
         ${hot.length + rest.length ? '' : `<div class="blank">${art('done')}<div><h2>${S.tasks.some(t => t.completedAt) ? '工作都做完了' : '還沒有工作'}</h2><p class="sub">有新的工作，按「新增工作」記下來。</p></div></div>`}
         <section class="mates"><div class="row between"><h2>同仁</h2><button class="link" data-a="addPerson">新增人員</button></div><div class="mg">${act.map(row).join('') || '<p class="sub">還沒有同仁，先按「新增人員」。</p>'}</div></section></div>`;
@@ -1797,7 +1883,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
       const lv = p.leaves.filter(l => l.to >= today).sort((a, b) => (a.from < b.from ? -1 : 1)), tick = lateRoutine(p);
       return `<div class="head"><div class="ht"><h1>${esc(p.name)}</h1><p class="sub">${[esc(p.title), p.active ? '' : '已停用', `手上 ${ts.length} 件`, on('hours') ? `未來 ${ui.weeks} 週${freeText(c)}` : '', lv.length ? `${md(lv[0].from)}${lv[0].to !== lv[0].from ? `到 ${md(lv[0].to)}` : ''}請假` : ''].filter(Boolean).join('・')}</p></div>${art('person')}</div><div class="tools row noprint">${p.active && viewOn('meet') ? `<button data-a="meet" data-id="${p.id}">${viewName('meet')}</button>` : ''}<button class="x-leave" data-a="leave" data-id="${p.id}">請假</button><button data-a="editPerson" data-id="${p.id}">編輯人員</button>${p.active ? `<button class="main" data-a="addTask" data-p="${p.id}">加工作給${esc(p.name)}</button>` : ''}</div>
         <section class="sheet">${ts.map(sheetRow).join('') || '<p class="sub pad">手上沒有交辦工作。</p>'}</section>
-        ${fold('prt', '例行工作', `${rs.length} 項${tick.length ? `，${tick.length} 項還沒勾` : ''}`, `${tick.length ? `<div class="row">${tick.map(tickBox).join('')}</div>` : ''}${rs.map(routineRow).join('')}${p.active ? `<button class="sm" data-a="addRoutine" data-p="${p.id}">新增</button>` : ''}`, 'x-routine')}
+        ${fold('prt', '例行工作', `${rs.length} 項${urgeRoutine(p).length ? `，${urgeRoutine(p).length} 項還沒勾` : ''}`, `${tick.length ? `<div class="row">${tick.map(tickBox).join('')}</div>` : ''}${rs.map(routineRow).join('')}${p.active ? `<button class="sm" data-a="addRoutine" data-p="${p.id}">新增</button>` : ''}`, 'x-routine')}
         ${on('hours') ? fold('pcap', '空檔', freeText(c), `${loadBar(c)}<p class="sub">可用 ${c.cap} 小時${on('routine') ? `，例行 ${c.routine}` : ''}，交辦 ${c.tasks}。</p>${missTag(c)}`) : ''}
         ${lv.length ? fold('plv', '接下來的請假', `${lv.length} 筆`, `<p>${lv.map(l => `${md(l.from)}${l.to !== l.from ? `到 ${md(l.to)}` : ''} ${esc(l.type)}${l.hours ? ` ${l.hours} 小時` : ''}`).join('<br>')}</p>`, 'x-leave') : ''}
         ${done.length ? fold('pdone', '已完成', `${done.length} 件`, `${ys.length > 1 ? `<select data-c="doneYear" style="width:auto" aria-label="完成年度">${ys.map(v => opt(v, v + ' 年', y)).join('')}</select>` : ''}${done.filter(t => t.completedAt.startsWith(y)).map(t => `<div class="line"><div><button class="link t" data-a="editTask" data-id="${t.id}">${esc(t.title)}</button><div class="m">${md(t.completedAt)}完成${lastNote(t) ? `，${esc(lastNote(t))}` : ''}</div></div><button class="link" data-a="reopen" data-id="${t.id}">改回進行中</button></div>`).join('')}`) : ''}`;
@@ -1812,7 +1898,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
       const warns = info.flatMap(({ p, k }) => [
         ...(k.over.length ? [`<b>${esc(p.name)}</b> 有 ${k.over.length} 天排太滿：${runs(k.over)}，最多一天 ${Math.max(...k.over.map(d => d.load))} 小時`] : []),
         ...k.due.map(t => `<b>${esc(p.name)}</b> 的「${esc(t.title)}」${md(t.due)}到期，那天請假`),
-        ...k.routines.map(d => `<b>${esc(p.name)}</b> ${md(d.date)}請假，但有例行工作「${d.routines.filter(r => !r.done.includes(d.date)).map(r => esc(r.title)).join('、')}」`)]);
+        ...k.routines.map(d => `<b>${esc(p.name)}</b> ${md(d.date)}請假，但有例行工作「${d.routines.filter(r => !Core.isWhole(r) && !r.done.includes(d.date)).map(r => esc(r.title)).join('、')}」`)]);
       const barOf = t => {
         const s = t.assignedAt || t.createdAt, end = t.completedAt || (!t.due || t.due < today ? today : t.due); if (s > to || end < from) return '';
         const a = s < from ? from : s, b = end > to ? to : end, L = x(a), w = (Core.diff(a, b) + 1) * W, st = t.completedAt ? 'done' : t.due && t.due < today ? 'late' : t.blocked ? 'stuck' : '';
@@ -1825,10 +1911,10 @@ if (typeof module !== 'undefined') module.exports = Merge;
         <div class="scroll"><div class="cal${ui.span > 4 ? ' long' : ui.span === 1 ? ' one' : ''}" style="--n:${n}"><div class="cr"><div></div><div class="days">${days.map((d, i) => `<div class="dh${Core.isWorkday(d) ? '' : ' off'}${d === today ? ' now' : ''}">${ui.span > 4 ? (Core.dow(d) === 1 ? `<span>${+d.slice(5, 7)}/${+d.slice(8)}</span>` : '') : `${i === 0 || d.slice(8) === '01' ? `${+d.slice(5, 7)}/` : ''}${+d.slice(8)}<br>${Core.WEEK[Core.dow(d)]}`}</div>`).join('')}</div></div>
         ${info.map(({ p, k }) => {
           const ts = S.tasks.filter(t => t.personId === p.id).sort((a, b) => ((a.assignedAt || a.createdAt) < (b.assignedAt || b.createdAt) ? -1 : 1)).map(barOf).join('');
-          const rd = k.days.filter(d => d.routines.length);
-          return `<div class="cr"><div class="cp">${plink(p.id)}</div><div class="cb"><div class="bg">${k.days.map(d => `<i class="${d.work ? (d.leave >= 1 ? 'lv' : '') : 'off'}${d.date === today ? ' now' : ''}"></i>`).join('')}</div><div class="days">${k.days.map(cell).join('')}</div>${rd.length ? `<div class="lane dots">${rd.map(d => { const ok = d.routines.every(r => r.done.includes(d.date)); return `<button class="${ok ? 'ok' : ''}" style="left:${x(d.date) + W / 2}%" data-a="ticks" data-id="${d.routines[0].id}" title="${md(d.date)} 例行：${d.routines.map(r => esc(r.title)).join('、')}${ok ? '（已勾選）' : ''}" aria-label="${md(d.date)} 例行：${d.routines.map(r => esc(r.title)).join('、')}"></button>`; }).join('')}</div>` : ''}${ts || '<p class="sub none">沒有交辦工作</p>'}</div></div>`;
+          const rd = k.days.filter(d => d.routines.length), rName = (d, e) => d.routines.map(r => e(r.title) + (Core.isWhole(r) ? '（這個月內完成）' : '')).join('、');
+          return `<div class="cr"><div class="cp">${plink(p.id)}</div><div class="cb"><div class="bg">${k.days.map(d => `<i class="${d.work ? (d.leave >= 1 ? 'lv' : '') : 'off'}${d.date === today ? ' now' : ''}"></i>`).join('')}</div><div class="days">${k.days.map(cell).join('')}</div>${rd.length ? `<div class="lane dots">${rd.map(d => { const ok = d.routines.every(r => Core.isDone(r, d.date)); return `<button class="${ok ? 'ok' : ''}" style="left:${x(d.date) + W / 2}%" data-a="ticks" data-id="${d.routines[0].id}" title="${md(d.date)} 例行：${rName(d, esc)}${ok ? '（已勾選）' : ''}" aria-label="${md(d.date)} 例行：${rName(d, esc)}"></button>`; }).join('')}</div>` : ''}${ts || '<p class="sub none">沒有交辦工作</p>'}</div></div>`;
         }).join('')}</div></div>
-        ${noDays(to) ? `<p class="sub">${noDays(to)}</p>` : ''}${fold('wk', '這張圖怎麼看', '', `<ul><li>一條橫的是一件工作，從開始那天到期限。紅色是逾期，黃色是卡住。</li><li class="x-routine">圓圈是例行工作，每天做的不畫。</li><li class="x-leave">「假」是請假。</li><li class="x-holiday">「休」是國定假日或公司放假。</li><li class="x-hours">「滿」是那天排的工作超過可用時數，點一下看幾小時。工作剩下的時間會平均分到期限前的上班日，逾期的分到接下來 5 個上班日。沒填時數或沒定期限的不會算進去。</li></ul>`)}` : '<div class="note">先新增人員，才看得到週曆。</div>');
+        ${noDays(to) ? `<p class="sub">${noDays(to)}</p>` : ''}${fold('wk', '這張圖怎麼看', '', `<ul><li>一條橫的是一件工作，從開始那天到期限。紅色是逾期，黃色是卡住。</li><li class="x-routine">圓圈是例行工作，每天做的不畫。那個月內完成就好的，畫在月底。</li><li class="x-leave">「假」是請假。</li><li class="x-holiday">「休」是國定假日或公司放假。</li><li class="x-hours">「滿」是那天排的工作超過可用時數，點一下看幾小時。工作剩下的時間會平均分到期限前的上班日，逾期的分到接下來 5 個上班日。沒填時數或沒定期限的不會算進去。</li></ul>`)}` : '<div class="note">先新增人員，才看得到週曆。</div>');
     },
 
     assign() {
@@ -1845,10 +1931,10 @@ if (typeof module !== 'undefined') module.exports = Merge;
 
     routines() {
       const y = today.slice(0, 4);
-      return head('例行工作', '會在當天出現在總覽', '<button class="main" data-a="addRoutine">新增</button>') +
+      return head('例行工作', '輪到的時候會出現在總覽', '<button class="main" data-a="addRoutine">新增</button>') +
         (S.routines.length ? S.people.map(p => {
           const rs = S.routines.filter(r => r.personId === p.id); if (!rs.length) return '';
-          const h = Core.round(rs.filter(r => !r.end || r.end >= today).reduce((s, r) => s + Core.occurrences(r, today, Core.add(today, 27)).length * r.hours, 0) / 4);
+          const h = Core.round(rs.filter(r => !r.end || r.end >= today).reduce((s, r) => s + (Core.isWhole(r) ? Core.occurrences(r, today, Core.add(today, 364)).length * r.hours / 52 : Core.occurrences(r, today, Core.add(today, 27)).length * r.hours / 4), 0));
           return `<section class="sheet"><header>${plink(p.id)}<span class="sub x-hours">每週約 ${h} 小時</span></header>${rs.map(routineRow).join('')}</section>`;
         }).join('') : `<div class="blank">${art('empty')}<div><h2>還沒有例行工作</h2><p class="sub">按「新增」，或打開下面用 Excel 一次加。</p></div></div>`) + fold('xls', '用 Excel 一次加很多項', '', '<p>下載範本，填好後再上傳。</p><div class="row"><button data-a="template">下載範本</button><button data-a="upload">上傳 Excel</button></div>') + `<p class="sub">每日的例行工作算週一到週五${on('holiday') ? '，國定假日不用做' : '，國定假日也算'}。勾選次數是 ${y} 年到今天。</p>`;
     },
@@ -2051,7 +2137,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
     for (let i = 2; i <= 300; i++) ws.getCell(`C${i}`).dataValidation = { type: 'list', allowBlank: true, formulae: ['"每日,每週,隔週,每月,每季,每半年,每年"'] };
     sheet(wb, '填寫說明', [['欄位', 14], ['怎麼填', 60], ['例子', 30]], [
       ['姓名', '必填。系統沒有的名字會自動新增成人員', '示範人員甲'], ['工作名稱', '必填', '整理部門週報'], ['頻率', '必填：每日、每週、隔週、每月、每季、每半年、每年', '每週'],
-      ['執行日', '每日：留空。每週、隔週：週一到週日。每月：1 到 31 或月底。每季、每半年、每年：月/日', '週五、15、月底、3/31'],
+      ['執行日', '每日：留空。每週、隔週：週一到週日。每月：1 到 31、月底，或寫「月內」。每季、每半年、每年：月/日，或只寫月份，例如「6月」。寫月內或月份，就是那個月內完成就好', '週五、15、月底、月內、3/31、6月'],
       ['每次工時', '做一次要幾小時，用來算人力餘裕', '1.5'], ['開始日期', '從哪天開始算。留空的話，上傳時可以統一指定', '2026/1/1'], ['備註', '可留空', '']]);
     download('例行工作範本.xlsx', await wb.xlsx.writeBuffer(), XLSX);
   }
@@ -2113,6 +2199,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
     const rows = await loadRows(file, Core.parseRoutineRows, '「姓名」、「工作名稱」和「頻率」', 'template'); if (!rows) return;
     const ok = rows.filter(r => !r.errors.length), bad = rows.length - ok.length;
     const find = it => { const p = S.people.find(x => x.name === it.person); return p && S.routines.find(r => r.personId === p.id && r.title === it.title && r.freq === it.freq && (!r.end || r.end >= today)); };
+    ok.forEach(it => { const ex = it.blank && it.freq !== 'daily' && find(it); if (ex) { it.day = ex.day; it.whole = ex.whole; it.warns = it.warns.map(w => (w.startsWith('未填執行日') ? '未填執行日，照原本的' : w)); } });
     const fresh = [...new Set(ok.map(r => r.person))].filter(n => !S.people.some(p => p.name === n));
     const off = [...new Set(ok.map(r => r.person))].filter(n => S.people.some(p => p.name === n && !p.active));
     const upd = ok.filter(find).length;
@@ -2126,10 +2213,10 @@ if (typeof module !== 'undefined') module.exports = Merge;
       ok.forEach(it => {
         const ex = find(it);
         const p = ensurePerson(it.person); p.active = true;
-        const v = { day: it.day, hours: it.hours, note: it.note };
+        const v = { ...(ex && it.blank ? {} : { day: it.day, whole: it.whole }), hours: it.hours, note: it.note };   // 執行日留空：原本就有的照舊
         if (ex && it.start && it.start !== ex.start) delete ex.anchor;
-        if (ex) Object.assign(ex, v, it.start ? { start: it.start } : {});
-        else S.routines.push({ id: uid(), personId: p.id, title: it.title, freq: it.freq, ...v, start: it.start || d.start || today, end: '', done: [] });
+        if (ex) Core.setRule(ex, { ...v, ...(it.start ? { start: it.start } : {}) });
+        else { const n = { id: uid(), personId: p.id, title: it.title, freq: it.freq, done: [] }; Core.setRule(n, { ...v, start: it.start || d.start || today, end: '' }); S.routines.push(n); }
       });
       ui.view = 'routines'; save(`已匯入 ${ok.length} 筆例行工作`);
     }, true);
@@ -2907,7 +2994,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
     /* 兩邊改了同一個地方，讓使用者選 */
     const NAME = { title: '工作名稱', due: '應完成日期', hours: '時數', priority: '優先順序', note: '說明', personId: '負責人', blocked: '卡住原因', name: '姓名', weeklyHours: '每週工時', active: '是否使用中', freq: '頻率', start: '開始日期', end: '結束日期', createdAt: '建立日期', soonDays: '快到期天數', staleDays: '沒更新天數' };
     const label = k => (k.startsWith('hol_') ? `${md(k.slice(4))}放不放假` : k === 'me' ? '「這是我自己」' : k.startsWith('off_') ? `「${(FEATURES.find(f => f[0] === k.slice(4)) || ['', ''])[1]}」開關` : NAME[k] || '內容');
-    const show = (c, v) => { const k = c.keys[0], x = v[0]; return k.startsWith('hol_') ? (x === 'off' ? '放假' : x === 'work' ? '上班' : '照政府公告') : k === 'me' ? (x ? '是' : '不是') : k.startsWith('off_') ? (x ? '關' : '開') : k === 'personId' ? pname(x) : k === 'freq' ? Core.dayLabel({ freq: v[0], day: v[1] }) : k === 'active' ? (x ? '使用中' : '停用') : x === '' || x == null ? '（空白）' : String(x); };
+    const show = (c, v) => { const k = c.keys[0], x = v[0]; return k.startsWith('hol_') ? (x === 'off' ? '放假' : x === 'work' ? '上班' : '照政府公告') : k === 'me' ? (x ? '是' : '不是') : k.startsWith('off_') ? (x ? '關' : '開') : k === 'personId' ? pname(x) : k === 'freq' ? Core.dayLabel({ freq: v[0], day: v[1], whole: v[2] }) : k === 'active' ? (x ? '使用中' : '停用') : x === '' || x == null ? '（空白）' : String(x); };
     function alerts() {
       return (get(K.conf) || []).map((c, i) => (c.file ? `<div class="note warn"><b>這台和帶進來的備份，「${esc(c.title)}」的${label(c.keys[0])}不一樣</b><div class="row" style="margin-top:6px"><button class="sm" data-a="keepCloud" data-n="${i}">用這台的：${esc(show(c, c.theirs))}</button><button class="sm" data-a="keepMine" data-n="${i}">用備份的：${esc(show(c, c.mine))}</button></div><p class="sub">選之前先用這台的。</p></div>` : c.kind === 'note' ? `<div class="note warn row"><span>${esc(c.text)}</span><button class="sm" data-a="keepCloud" data-n="${i}">知道了</button></div>`
         : `<div class="note warn"><b>兩台裝置都改了「${esc(c.title)}」的${label(c.keys[0])}</b><div class="row" style="margin-top:6px"><button class="sm" data-a="keepCloud" data-n="${i}">用另一台的：${esc(show(c, c.theirs))}</button><button class="sm" data-a="keepMine" data-n="${i}">用這台的：${esc(show(c, c.mine))}</button></div><p class="sub">選之前先用另一台的。</p></div>`));
@@ -3055,6 +3142,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
      寫法：[[按鈕名稱]] 是畫面上真的有的字，build 時會檢查；對不上、漏了功能或沒寫改版紀錄，就不會產生網站。
      手機系統或別的程式上的字，寫一般的「」，並加到 help-check.mjs 的 OUTSIDE。 */
   const CHANGES = [
+    ['5.1', '2027-01-01', ['例行工作可以選當月完成就好，不用指定哪一天。每月、每季、每半年、每年都能選。', '指定某一天的，旁邊會寫出一年會在哪幾天提醒。', '修正平板上日期的框疊在一起。']],
     ['5.0.2', '2026-12-31', ['電腦安心檢查的說明改成：已在一台 Windows 電腦上跑過。']],
     ['5.0.1', '2026-12-31', ['說明書寫的加號顏色，改成和新畫面一樣。']],
     ['5.0', '2026-12-31', ['整個網站換新外觀：柔和的顏色、圓角卡片。', '首頁改成像手機桌面，功能是圖示，角落寫今天要先處理幾件。', '登出移到首頁右上角。']],
@@ -3101,7 +3189,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
     ['due', '記工作', '改期限、改內容或刪除', () => ol(`${openTask()}。`, '改好後按 [[儲存]]。改日期時可以寫原因，之後查得到改過幾次。') + para('不要這件工作了，按 [[刪除工作]]，進度紀錄會一起刪掉。做完的工作不用刪，年度統計才算得到。')],
     ['extend', '記工作', '工作逾期了，要往後延', () => ol(`在總覽的 [[要先處理]] 裡，按逾期工作旁邊的 [[展延]]。`, '選延 1 天、延 1 週，或自己選日期。原因可以寫，也可以留空。', '按 [[確定展延]]。') + para(`天數從今天開始算。遇到週末、${on('holiday') ? '國定假日' : '假日'}${on('leave') ? '或負責人請假' : ''}，會自動再往後排。`) + para('還沒分配給人的，到 [[分配工作]] 頁按 [[展延]]。') + para(`原本的日期和原因都會留在這件工作的紀錄裡${on('month') ? '，月報也會算進當月延期' : ''}。按錯了，馬上按 [[復原]] 就好。`)],
     ['reopen', '記工作', '按錯完成了', () => para('剛按完的話，直接按畫面下方跳出來的 [[復原]]。') + para('已經過了一段時間，就到總覽點那位同仁，打開 [[已完成]] 找到工作，按 [[改回進行中]]。'), 'home'],
-    ['routine', '記工作', '例行工作', () => ul(`一項一項加：到${where('routines')}，按 [[新增]]，選每天、每週或每月。`, '很多項一起加：在同一頁打開 [[用 Excel 一次加很多項]]，按 [[下載範本]]，用 Excel 填好，再按 [[上傳 Excel]]。', '輪到的那天會出現在總覽，做完打勾。漏勾的可以按那一項的 [[紀錄]] 補。', '不再做了就按 [[編輯]] 填結束日期，不要刪除，以前的紀錄才會留著。') + para(`每天要做的會排在週一到週五${on('holiday') ? '，國定假日會跳過' : '，國定假日也照排'}。`), 'routines', ['routine']],
+    ['routine', '記工作', '例行工作', () => ul(`一項一項加：到${where('routines')}，按 [[新增]]，選每天、每週、每月到每年。`, '每月到每年的，可以選 [[那個月內完成就好]] 或 [[指定某一天]]。那個月內完成的，1 號起出現在總覽，哪天做完就哪天勾。剩一週會再提醒，過了月底才算逾期。', '很多項一起加：在同一頁打開 [[用 Excel 一次加很多項]]，按 [[下載範本]]，用 Excel 填好，再按 [[上傳 Excel]]。', '輪到的那天會出現在總覽，做完打勾。漏勾的可以按那一項的 [[紀錄]] 補。', '不再做了就按 [[編輯]] 填結束日期，不要刪除，以前的紀錄才會留著。') + para(`每天要做的會排在週一到週五${on('holiday') ? '，國定假日會跳過' : '，國定假日也照排'}。`), 'routines', ['routine']],
     ['leave', '記工作', '登記請假', () => ul('一筆一筆加：在總覽點同仁，按 [[請假]]，填日期後按 [[加入請假]]。', `很多筆一起加：到${setAt('人員')}，按 [[下載請假表範本]]，填好後按 [[上傳請假表]]。`) + para(`工作的期限撞到請假，總覽會提醒。${on('hours') ? '請假的時間也會從空檔裡扣掉。' : ''}`), 'home', ['leave']],
     ['holiday', '記工作', '國定假日和公司放假', () => para('國定假日會自動扣掉，那天不算上班日。') + ul(`公司多放一天，或放假日要上班：到${setAt('放假日')}，按 [[看放假日]]，選日期後按 [[加入這一天]]。`, '政府公告的日子要照常上班，在清單裡按 [[改成上班]]。', '放假日全部都要上班的話，在設定打開 [[功能開關]]，把 [[國定假日]] 關掉。') + para(`現在放進來的是 ${Object.keys(Core.HOLIDAYS).join('、')} 年，依行政院人事行政總處的公告。更後面的年度要等公告後改版才會有，之前只扣週六、週日。`), 'settings', ['holiday']],
     ['hours', '記工作', '預估時數怎麼填', () => para('抓大概就好，半天填 4，一天填 8，之後可以改。') + para(`填了才算得出誰還有空。算法是每週可以安排的時數，減掉${on('routine') ? '例行工作、' : ''}${on('leave') ? '請假和' : ''}手上工作剩下的時間。沒填的不會算進去，空檔會看起來比較多。`), '', ['hours']],
@@ -3179,7 +3267,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
   function trackerState() {
     if (!WHO && !window.PREVIEW) return ['', '第一次使用，進去選資料存在哪裡'];
     if (saveFailed || readKey(DAMAGED)) return ['請先看', '資料有狀況，請進去看'];
-    const n = todo().urgent, r = on('routine') ? active().reduce((k, p) => k + lateRoutine(p).length, 0) : 0;
+    const n = todo().urgent, r = on('routine') ? active().reduce((k, p) => k + urgeRoutine(p).length, 0) : 0;
     const say = [r ? `例行還有 ${r} 項沒勾` : n ? '' : empty() ? '還沒有工作' : '今天沒有急件', Cloud.status === 'login' ? '進去按一下就會更新' : ''].filter(Boolean).join('，');
     return [n ? `先處理 ${n} 件` : '', say || '交辦工作、追進度'];
   }
@@ -3260,6 +3348,7 @@ if (typeof module !== 'undefined') module.exports = Merge;
     const x = e.target, k = x.dataset.d, id = x.dataset.id;
     if (x.id === 'q') return paintHits();
     if (x.name === 'progress') { $('#pv').textContent = x.value + '%'; return; }
+    if (x.name === 'day') return paintDayHint();
     if (x.name === 'due' && dlg.querySelector('.exts')) return paintExtend();
     if (x.dataset.review) { S.reviews[x.dataset.review] = x.value; return; }
     if (k === 'p') { paintRow(id, +x.value); setDraft(id, { p: +x.value }); }
@@ -3274,7 +3363,9 @@ if (typeof module !== 'undefined') module.exports = Merge;
     if (!k) return;
     if (k === 'feat') { const f = x.dataset.v; S.settings['off_' + f] = !x.checked; save(`${x.checked ? '已打開' : '已關掉'}「${FEATURES.find(y => y[0] === f)[1]}」`); const y = document.querySelector(`[data-c=feat][data-v=${f}]`); if (y) y.focus({ preventScroll: true }); return; }
     if (k === 'tick') { const r = routine(id); if (!r.done.includes(x.dataset.d)) r.done.push(x.dataset.d); return save(`已勾選「${r.title}」`); }
-    if (k === 'freq') { $('#dayBox').innerHTML = dayInput(v, Core.DEFAULT_DAY[v]); return; }
+    if (k === 'freq') { const w = dlg.querySelector('[name=when]:checked'); $('#dayBox').innerHTML = dayInput(v, Core.DEFAULT_DAY[v], !w || w.value === 'month'); return; }
+    if (k === 'when') { const f = dlg.querySelector('[name=freq]').value, m = dlg.querySelector('[name=month]'), y = dlg.querySelector('[name=day]'); $('#dayBox').innerHTML = dayInput(f, m ? Core.wholeDay(f, m.value) : y && Core.parseDay(f, y.value) || Core.DEFAULT_DAY[f], v === 'month'); dlg.querySelector('[name=when]:checked').focus(); return; }
+    if (k === 'dayHint') return paintDayHint();
     if (k === 'fillWho' || k === 'fillDue') return pasteFill(k === 'fillWho' ? 'who' : 'due', v);
     if (k === 'pasteOn') { x.closest('.pr').classList.toggle('off', !x.checked); return pasteCount(); }
     if (k === 'heirAll') { dlg.querySelectorAll('select[name^=heir_]').forEach(s => { s.value = v; }); return; }
